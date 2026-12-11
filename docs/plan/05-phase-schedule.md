@@ -12,10 +12,10 @@ Phases follow the document's structure, adjusted where verification changed the 
 | **P3 Mission framework + QR/Steps/Math** (W8–10) | Mission interface+runner, routine editor, QR reg+mission, steps, math, fallback | G2 | **G3**: full routine QR+steps+math dismisses; mid-mission leave re-rings ≤60 s | Internal build 0.3 |
 | **P4 Face + Dance** (W11–13) | Productionize spikes B/C, low-light, haptics, a11y pass | G3 | **G4**: adjusted spike gates pass on production code, all test devices | Internal build 0.4 |
 | **P5 Reliability + onboarding** (W14–15) | Setup checklist, OEM guides, self-test, morning diagnostics, streaks/history/settings/backup | G4 | **G5**: §6 matrix subset green; overnight farm running 14 days clean | Internal build 0.5 |
-| **P6 Monetization + compliance** (W16–17) | Billing, paywall, declarations, privacy policy, listing, localization, a11y | G5 | **G6**: internal-track review green incl. USE_EXACT_ALARM + FSI + FGS declarations; crash-free ≥99.5% on internal | Internal build 0.9 |
+| **P6 Compliance + localization** (W16–17) | Declarations, privacy policy, listing, **6-language localization**, a11y (billing removed — D-03) | G5 | **G6**: internal-track review green incl. USE_EXACT_ALARM + FSI + FGS declarations; crash-free ≥99.5% on internal | Internal build 0.9 |
 | **P7 Beta + launch** (W18–20) | 30–100 beta × 2 wks, fix sprint, staged rollout | G6 | **G7**: on-time ≥99% beta (per 06 adjusted measure); <5% stuck >5 min; staged rollout live | Release build 1.0 |
 
-## Week-by-week — Team A: 1 developer (≈20–22 weeks)
+## Week-by-week — Team A: 1 developer — **OPERATIVE SCHEDULE (decided: solo dev, ≈19–21 weeks)**
 
 | Wk | Work |
 |---|---|
@@ -31,10 +31,10 @@ Phases follow the document's structure, adjusted where verification changed the 
 | 11–12 | Face tuning on devices; T-0706 dance build; T-0801/0802 anti-cheat batteries |
 | 13 | **G4** production gates re-run; T-0707 warm-up; T-1401/1402 a11y+haptics |
 | 14–15 | T-0901–0905 permissions+OEM+diagnostics; T-1001–1003 streaks/history; T-1101–1103 settings/backup; **G5** + farm formal launch |
-| 16 | T-1201–1202 billing+paywall; T-1601–1603 compliance pack |
-| 17 | T-1301/1302 localization; T-0210 a11y pass; internal-track submission → **G6** |
+| 16 | T-1601–1603 compliance pack (declarations, privacy, listing); T-1301 strings/RTL audit |
+| 17 | T-1302 five-locale translation + review; T-0210 a11y pass; internal-track submission → **G6** |
 | 18–19 | Closed beta (T-1801) + fix sprint (T-1803); farm report |
-| 20–22 | **G7** → staged rollout (T-1804), monitoring (T-1901) |
+| 19–21 | **G7** → staged rollout (T-1804), monitoring (T-1901) |
 
 ## Week-by-week — Team B: 2 devs + part-time QA (≈16–17 weeks — matches doc's 14–16 with buffer)
 

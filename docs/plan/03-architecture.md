@@ -46,7 +46,7 @@ Single-app-module → multi-module is justified here because test spikes and the
 | DI | Hilt (standard for this size) | Added — doc silent |
 | Async | Coroutines + Flow everywhere; no RxJava | Doc-consistent |
 | Crash/analytics | Crashlytics (crash) + local-first event log in Room | Analytics = local EventStore; any network analytics is opt-in and aggregate-only (privacy promise) |
-| Billing | Play Billing Library 8.x | One-time vs subscription = decision D-03 in doc 11 |
+| Billing | `EntitlementProvider` stub — all unlocked in v1 (D-03: free at launch; Play Billing deferred) | Keeps future paywall as config, not surgery |
 | Feature flags | Local `FeatureFlags` object in `core:common` (build-time + settings-toggleable); **no remote config in v1** | Remote config would violate "nothing leaves the device" unless opt-in — deferred (decision D-07) |
 
 ## 3. Alarm state machine
@@ -256,7 +256,7 @@ settings(DataStore — not Room)
 ## 12. Accessibility & localization
 
 - **Accessibility:** TalkBack labels + announce-for-accessibility on state changes; voice prompts optional (TTS locale); ≥48 dp targets; large-text layouts tested at 200% font scale; seated alternative mission pack (REQ-094); no color-only signals (energy meter = shape + fill).
-- **Localization:** all strings via `strings.xml` (ES/SW/FR/HA/YO candidates queued per market — decision D-04); `%1$s` placeholders; plural rules via `plurals`; RTL-safe layouts; localized math-problem generator (digit sets per locale).
+- **Localization:** launch set **EN, AR, ES, SO, UR, ZH** (D-04, worldwide market); all strings via `strings.xml`; `%1$s` placeholders; `plurals`; **RTL-safe layouts mandatory** (AR/UR — `layoutDirection` tested, mirrored icons where directional, Arabic-Indic digit support in math problems via locale-aware generator); ZH = Simplified.
 
 ## 13. Changes from the document (rolled up)
 

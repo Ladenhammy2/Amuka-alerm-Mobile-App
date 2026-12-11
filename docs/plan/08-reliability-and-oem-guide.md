@@ -18,7 +18,7 @@ OEM battery managers are the #1 cause of missed alarms (doc §8). There is **no 
 
 | Setting | Path (verify per OS version) |
 |---|---|
-| Autostart | Settings → Apps → Manage apps → WakeUp Missions → **Autostart** ON |
+| Autostart | Settings → Apps → Manage apps → Amuka → **Autostart** ON |
 | Battery | Same page → Battery saver → **No restrictions** |
 | Other permissions | "Show on Lock screen", "Display pop-up windows while running in background" → Allow |
 | Recents lock | Long-press app card → padlock (prevents aggressive cleanup) |
@@ -28,7 +28,7 @@ OEM battery managers are the #1 cause of missed alarms (doc §8). There is **no 
 
 | Setting | Path |
 |---|---|
-| Unrestricted battery | Settings → Apps → WakeUp Missions → Battery → **Unrestricted** |
+| Unrestricted battery | Settings → Apps → Amuka → Battery → **Unrestricted** |
 | Sleeping apps | Settings → Battery/Device care → Background usage limits → **Never sleeping apps** → add |
 | Deep sleep check | Remove app from "Sleeping apps"/"Deep sleeping apps" lists if user added it |
 | Adaptive battery | Optional; unrestricted covers it |
@@ -46,7 +46,7 @@ OEM battery managers are the #1 cause of missed alarms (doc §8). There is **no 
 
 | Setting | Path |
 |---|---|
-| Battery unrestricted | Settings → Apps → WakeUp Missions → Battery → Unrestricted (usually unnecessary) |
+| Battery unrestricted | Settings → Apps → Amuka → Battery → Unrestricted (usually unnecessary) |
 | Nothing else required | setAlarmClock is honored |
 
 ### Others in target markets (secondary)

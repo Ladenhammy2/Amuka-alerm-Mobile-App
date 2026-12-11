@@ -59,7 +59,7 @@
 | AndroidX (Room, CameraX, WorkManager, Compose, DataStore, Hilt) | Apache 2.0 | fine |
 | ML Kit face/pose/barcode (bundled) | proprietary — free to bundle, Google ToS | on-device only; ToS prohibits uploading frames to own servers — compatible |
 | Firebase Crashlytics | proprietary | privacy disclosed; disable in FOSS flavor if ever needed |
-| Play Billing | proprietary | standard |
+| Play Billing | proprietary | **deferred (D-03 — free at launch); add with monetization** |
 | Timber | Apache 2.0 | fine |
 | Pose SDK is **beta** (18.0.0-beta5) | no SLA — can break on upgrade | isolated behind `Mission` iface; pinned; contingency REQ-066 |
 

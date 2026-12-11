@@ -141,22 +141,25 @@
 | REQ-123 | In-app delete-all-data and export-alarms controls | §7 | Must | Settings (none yet) |
 | REQ-124 | Store listing states on-device processing plainly | §1, §7 | Must | Listing |
 
-## M. Monetization
+## M. Monetization — **DEFERRED post-launch (D-03: app ships fully free)**
 
 | ID | Requirement | Doc § | Priority | Screen |
 |---|---|---|---|---|
-| REQ-130 | Free: ≤2 missions per routine and no dance; Paid: unlimited missions, dance, multi-step routines (wording conflicts — CON-03) | §1 | Must | none yet (paywall) |
-| REQ-131 | Play Billing integration; one-time vs subscription undecided | §1, §3-P6 | Must | none yet |
-| REQ-132 | Mobile-money payment path if the target market requires it | §1, §3-P6 | Could | none yet |
-| REQ-133 | Upgrade prompt inside routine builder when free limits are hit | §1, §3-P6 implied | Must | none yet |
-| REQ-134 | Purchase restore + offline license caching (doc silent — gap) | gap | Should | none yet |
+| REQ-130 | Free: ≤2 missions per routine and no dance; Paid: unlimited missions, dance, multi-step routines (wording conflicts — CON-03) | §1 | Deferred | none yet (paywall) |
+| REQ-131 | Play Billing integration; one-time vs subscription undecided | §1, §3-P6 | Deferred | none yet |
+| REQ-132 | Mobile-money payment path if the target market requires it | §1, §3-P6 | Deferred | none yet |
+| REQ-133 | Upgrade prompt inside routine builder when free limits are hit | §1, §3-P6 implied | Deferred | none yet |
+| REQ-134 | Purchase restore + offline license caching (doc silent — gap) | gap | Deferred | none yet |
+| REQ-135 | *(added)* `EntitlementProvider` abstraction kept so monetization = config change later | D-03 | Must | none |
+
+*Trace note (post-decision): all mission types and unlimited routine steps are unlocked for everyone in v1; REQ-130–134 re-activate when monetization returns.*
 
 ## N. Accessibility & localization
 
 | ID | Requirement | Doc § | Priority | Screen |
 |---|---|---|---|---|
 | REQ-140 | Voice prompts, large text, alternative missions, TalkBack/screen-reader support, one-handed use | §3-P4, §6 | Must | All mission screens |
-| REQ-141 | English first; add local languages for target markets | §3-P6 | Should | All |
+| REQ-141 | Localization launch set **EN, AR, ES, SO, UR, ZH** (D-04); AR+UR are RTL → launch-blocking | §3-P6 | Must | All |
 | REQ-142 | Wall-clock local times, locale date/time formats; DST-safe next-trigger computation (gap — GAP-15) | gap | Should | All |
 
 ## O. Analytics, telemetry & quality gates

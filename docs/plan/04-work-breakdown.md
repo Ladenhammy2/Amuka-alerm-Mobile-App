@@ -31,7 +31,7 @@ Total: 20 epics, 121 tasks.
 | T-0201 | Design system: M3 theme, type scale, 48dp min targets, dark scheme, edge-to-edge insets helper | Theme applied app-wide; screenshot tests pass 200% font scale | T-0101 | 16 M | DES+DEV | REQ-140, H3 |
 | T-0202 | Alarm list screen (+empty state, next-alarm chip) | Renders alarms sorted; toggle calls scheduler; empty state copy approved | T-0201 | 8 M | DEV | REQ-010 |
 | T-0203 | New/edit alarm screen: time, days, label, tone, emergency minutes, ramp | Saves valid alarm; invalid inputs blocked | T-0202 | 12 M | DEV | REQ-010, 092 |
-| T-0204 | Routine builder: add/reorder/remove steps; per-step config sheets (QR spot, step count, math difficulty, dance seconds, face challenge count) | Drag-reorder persists order; free-tier cap enforced w/ upsell hook | T-0203 | 24 L | DEV | REQ-030–033, 133 |
+| T-0204 | Routine builder: add/reorder/remove steps; per-step config sheets (QR spot, step count, math difficulty, dance seconds, face challenge count) | Drag-reorder persists order; entitlement hook wired to T-1200 stub | T-0203 | 24 L | DEV | REQ-030–033, 135 |
 | T-0205 | Ring screen shell: alarm info, mission host area, "I can't do this now", emergency-off affordance | Matches prototype; buttons reachable at 200% font | T-0201 | 8 M | DEV | REQ-044, 092, 093 |
 | T-0206 | Mission screens: Face (preview frame, challenge prompt, progress row), Dance (energy meter, timer, "step back"), QR (viewfinder, reticle), Steps (count ring), Math (problem + keypad) | Each renders loading/active/success/error states; TalkBack labels present | T-0205 | 40 L | DES+DEV | REQ-045, 050, 060, 071, 080, 082 |
 | T-0207 | Success + streak screen | Shows outcome, duration, streak per semantics | T-0205 | 6 S | DEV | REQ-111, 115 |
@@ -122,20 +122,21 @@ Total: 20 epics, 121 tasks.
 | T-1102 | Export alarms (JSON) + import/restore + schema-versioned file | Round-trip preserves alarms+routine steps | T-0303 | 8 M | DEV | REQ-114, 123 |
 | T-1103 | Delete-all-local-data control (DB wipe + salt reset) | Post-delete DB empty; onboarding re-offered | T-1101 | 4 S | DEV | REQ-123 |
 
-## EP-12 · Billing & paywall
+## EP-12 · Billing & paywall — **DEFERRED post-launch (D-03: free at launch)**
 
 | ID | Task | Acceptance criteria | Deps | Est | Owner | REQs |
 |---|---|---|---|---|---|---|
-| T-1201 | Play Billing 8.x wrapper + `EntitlementProvider`; free cap = 2 steps & no dance & no rotation | Free user blocked at 3rd step/dance w/ upsell; paid unlocks all | T-0204 | 16 M | DEV | REQ-130–133 |
-| T-1202 | Paywall screen + purchase + restore + offline license cache | Sandbox purchase round-trips; airplane-mode entitlement persists | T-1201 | 12 M | DEV | REQ-131, 134 |
-| T-1203 | Mobile-money path (conditional on D-08 market decision) | Payment deeplink flow works in sandbox | T-1202, D-08 | 24 L | DEV | REQ-132 |
+| T-1200 | `EntitlementProvider` stub returning "all unlocked" (+ debug flag to simulate limits for future paywall testing) | Routine builder reads entitlement; all features unlocked in v1 | T-0204 | 2 S | DEV | REQ-135 |
+| T-1201 | *Deferred:* Play Billing 8.x wrapper + entitlement rules | — post-launch | T-0204 | 16 M | DEV | REQ-130–133 |
+| T-1202 | *Deferred:* Paywall + purchase + restore + offline license cache | — post-launch | T-1201 | 12 M | DEV | REQ-131, 134 |
+| T-1203 | *Deferred:* Mobile-money path (needs D-08/D-10 market decision at monetization time) | — post-launch | T-1202, D-08 | 24 L | DEV | REQ-132 |
 
 ## EP-13 · Localization
 
 | ID | Task | Acceptance criteria | Deps | Est | Owner | REQs |
 |---|---|---|---|---|---|---|
-| T-1301 | Strings externalization audit + plurals + RTL pass | 0 hardcoded strings lint hits; RTL screenshot test | T-0201 | 8 M | DEV | REQ-141, 142 |
-| T-1302 | First-wave translations (decision D-04 languages) | Strings reviewed; pseudo-locale build verified | T-1301 | 12 M | DEV+PO | REQ-141 |
+| T-1301 | Strings externalization audit + plurals + **RTL pass (launch-blocking: AR/UR)** | 0 hardcoded strings lint hits; RTL screenshot tests green on AR | T-0201 | 12 M | DEV | REQ-141, 142 |
+| T-1302 | Translations: AR, ES, SO, UR, ZH-Hans (source EN) — incl. native review for Somali/Urdu/Arabic + localized math digits | All 5 locales shipped; pseudo-locale build verified | T-1301 | 24 L | DEV+PO | REQ-141 |
 
 ## EP-14 · Accessibility
 

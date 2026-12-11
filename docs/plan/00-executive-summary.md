@@ -1,13 +1,13 @@
 # 00 — Executive Summary
 
-**Product:** WakeUp Missions — an Android alarm that rings until the user completes a routine of missions (face check → dance → sink-QR → steps → math fallback). Android-first, fully on-device camera/motion processing, emergency dismiss always available, watchdog re-rings if the user escapes.
+**Product:** **Amuka** (formerly "WakeUp Missions") — an Android alarm that rings until the user completes a routine of missions (face check → dance → sink-QR → steps → math fallback). Android-first, fully on-device camera/motion processing, emergency dismiss always available, watchdog re-rings if the user escapes. **Free at launch** (monetization deferred), **worldwide**, **6 languages**: EN, AR, ES, SO, UR, ZH (Arabic + Urdu = RTL).
 
 **Verdict on the source document:** good draft by a non-expert — the architecture shape is right, the phased approach is right, and its humility markers ("proposed", "verify") were warranted. Verified claims held up ~85%; the corrections below are meaningful but not fatal.
 
 ## Recommended approach
 
 - **1 app, gated phases, spikes first.** The three feasibility spikes (alarm reliability, face, dance) run weeks 1–4 on 5 real devices before any production code — the whole product stands on Spike A.
-- **Team: 2 Android devs + part-time QA ≈ 16–17 weeks** to staged launch; **1 dev ≈ 20–22 weeks**. The doc's 14–16-week estimate only fits the 2-dev option.
+- **Team: 1 Android dev ≈ 19–21 weeks** to staged launch (decided: solo dev). The 2-dev+QA alternative ≈16–17 wks is in doc 05 if staffing changes. Removing billing from v1 trims ~1 week off the earlier 20–22 estimate.
 - **Stack:** Kotlin, Compose (BOM 2026.11.01), Room 2.8.5, CameraX 1.7.0, ML Kit **bundled** models, `setAlarmClock` + `mediaPlayback` FGS + FSI; minSdk 29, targetSdk 36.
 
 ## Three biggest corrections to the document
@@ -29,13 +29,14 @@
 9. "Didn't ring" review storm even at 99% reliability.
 10. Schedule slip on the 14-night reliability matrix (longest dependency — starts week 1).
 
-## Decide this week (gate G0)
+## Decisions — locked 2026-12-11 (doc 11)
 
-- **D-01** Android-only first (recommended) — iOS/AlarmKit is a reduced feature set.
-- **D-03** One-time unlock ≈$3–5 local-adjusted.
-- **D-10** ≤2 target markets — drives language, payments, legal.
-- **D-12** Brand + package name **before first Play upload** (immutable).
-- **D-15** Free tier = ≤2 steps, no dance, fallback free.
+- **D-01** Android-only first; iOS/AlarmKit re-evaluated at beta exit.
+- **D-03/D-08/D-15** Free at launch; billing+paywall deferred post-launch (entitlement abstraction kept).
+- **D-10** Worldwide market; **D-04** EN/AR/ES/SO/UR/ZH — RTL support is launch-blocking.
+- **D-12** Brand = **Amuka**; package `com.amuka.alarm` pending availability check.
+- **Team** 1 developer; **D-13** minSdk 29; **D-14** no backend.
+- Still open (non-blocking): package availability confirm, Chinese Traditional variant need.
 
 ## Go / No-Go
 
