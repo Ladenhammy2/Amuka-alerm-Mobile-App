@@ -14,10 +14,16 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.designsystem.theme.AmukaTheme
 import com.amuka.alarm.feature.alarm.AlarmScheduler
 import com.amuka.alarm.feature.alarm.Watchdog
+import com.amuka.alarm.feature.alarm.ui.AlarmEditScreen
 import com.amuka.alarm.feature.alarm.ui.AlarmListScreen
 import kotlinx.coroutines.launch
 
@@ -35,22 +41,46 @@ class MainActivity : ComponentActivity() {
         setContent {
             AmukaTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    Column(Modifier.fillMaxSize()) {
-                        AlarmListScreen(db, scheduler, Modifier.weight(1f))
-                        if (BuildConfig.DEBUG) {
-                            OutlinedButton(
-                                onClick = {
-                                    runCatching {
-                                        startActivity(
-                                            Intent().setClassName(
-                                                packageName,
-                                                "com.amuka.alarm.spikes.SpikeActivity",
-                                            ),
-                                        )
-                                    }
-                                },
-                                modifier = Modifier.padding(16.dp),
-                            ) { Text("Spike A harness") }
+                    val nav = rememberNavController()
+                    NavHost(nav, startDestination = "alarms") {
+                        composable("alarms") {
+                            Column(Modifier.fillMaxSize()) {
+                                AlarmListScreen(
+                                    db,
+                                    scheduler,
+                                    Modifier.weight(1f),
+                                    onEdit = { id -> nav.navigate("edit/$id") },
+                                    onAdd = { nav.navigate("edit/0") },
+                                )
+                                if (BuildConfig.DEBUG) {
+                                    OutlinedButton(
+                                        onClick = {
+                                            runCatching {
+                                                startActivity(
+                                                    Intent().setClassName(
+                                                        packageName,
+                                                        "com.amuka.alarm.spikes.SpikeActivity",
+                                                    ),
+                                                )
+                                            }
+                                        },
+                                        modifier = Modifier.padding(16.dp),
+                                    ) { Text("Spike A harness") }
+                                }
+                            }
+                        }
+                        composable(
+                            "edit/{alarmId}",
+                            arguments = listOf(
+                                navArgument("alarmId") { type = NavType.LongType },
+                            ),
+                        ) { entry ->
+                            AlarmEditScreen(
+                                db = db,
+                                scheduler = scheduler,
+                                alarmId = entry.arguments?.getLong("alarmId") ?: 0L,
+                                onBack = { nav.popBackStack() },
+                            )
                         }
                     }
                 }

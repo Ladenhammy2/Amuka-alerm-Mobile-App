@@ -40,34 +40,43 @@ class SettingsStore(private val context: Context) {
     val queuedAlarmAtMs: Flow<Long> =
         context.settingsStore.data.map { it[KEY_QUEUED_ALARM_AT_MS] ?: 0L }
 
-    suspend fun setOnboardingDone(done: Boolean) =
+    // Note: explicit Unit returns — Preferences is an `implementation` dep, so
+    // inferred `edit {}` result types would leak it onto consumers' classpath.
+    suspend fun setOnboardingDone(done: Boolean) {
         context.settingsStore.edit { it[KEY_ONBOARDING_DONE] = done }
+    }
 
-    suspend fun setDiagnosticsOptIn(optIn: Boolean) =
+    suspend fun setDiagnosticsOptIn(optIn: Boolean) {
         context.settingsStore.edit { it[KEY_DIAGNOSTICS_OPT_IN] = optIn }
+    }
 
-    suspend fun setDefaultEmergencyOffMinutes(minutes: Int) =
+    suspend fun setDefaultEmergencyOffMinutes(minutes: Int) {
         context.settingsStore.edit { it[KEY_EMERGENCY_OFF_MIN] = minutes.coerceIn(1, 120) }
+    }
 
-    suspend fun setDefaultLanguage(tag: String?) =
+    suspend fun setDefaultLanguage(tag: String?) {
         context.settingsStore.edit { prefs ->
             if (tag == null) prefs.remove(KEY_LANGUAGE) else prefs[KEY_LANGUAGE] = tag
         }
+    }
 
-    suspend fun setLastSelfCheckAt(ms: Long) =
+    suspend fun setLastSelfCheckAt(ms: Long) {
         context.settingsStore.edit { it[KEY_LAST_SELF_CHECK_MS] = ms }
+    }
 
-    suspend fun enqueueAlarm(alarmId: Long, atMs: Long = System.currentTimeMillis()) =
+    suspend fun enqueueAlarm(alarmId: Long, atMs: Long = System.currentTimeMillis()) {
         context.settingsStore.edit { prefs ->
             prefs[KEY_QUEUED_ALARM_ID] = alarmId
             prefs[KEY_QUEUED_ALARM_AT_MS] = atMs
         }
+    }
 
-    suspend fun clearQueuedAlarm() =
+    suspend fun clearQueuedAlarm() {
         context.settingsStore.edit { prefs ->
             prefs.remove(KEY_QUEUED_ALARM_ID)
             prefs.remove(KEY_QUEUED_ALARM_AT_MS)
         }
+    }
 
     private companion object {
         val KEY_ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")

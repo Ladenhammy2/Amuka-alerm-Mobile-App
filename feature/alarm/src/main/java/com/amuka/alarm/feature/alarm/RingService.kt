@@ -27,6 +27,7 @@ import com.amuka.alarm.core.data.repository.RunRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -89,9 +90,23 @@ class RingService : Service() {
      * thread; the ceiling is measured from the live run's start (or now —
      * RingActivity may not have written the run row yet).
      */
-    private suspend fun guardThenCeiling(alarmId: Long) = withContext(Dispatchers.IO) {
+    private suspend fun guardThenCeiling(rawAlarmId: Long) = withContext(Dispatchers.IO) {
         val db = AmukaDatabase.getInstance(this@RingService)
         val active = db.alarmRunDao().active()
+        // START_STICKY restart arrives with a null intent — adopt the persisted
+        // run's alarmId (T-0504). No run and no alarmId → nothing to ring for.
+        var alarmId = rawAlarmId
+        if (alarmId <= 0) {
+            if (active == null) {
+                withContext(Dispatchers.Main) { stopSelf() }
+                return@withContext
+            }
+            alarmId = active.alarmId
+            withContext(Dispatchers.Main) {
+                getSystemService(NotificationManager::class.java)
+                    .notify(NOTIFICATION_ID, buildNotification(alarmId))
+            }
+        }
         if (active != null && active.alarmId != alarmId) {
             SettingsStore(this@RingService).enqueueAlarm(alarmId)
             EventStore(db.localEventDao()).log(
