@@ -6,11 +6,24 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 @Database(
-    entities = [LocalEventEntity::class],
+    entities = [
+        AlarmEntity::class,
+        RoutineEntity::class,
+        RoutineStepEntity::class,
+        QrRegistrationEntity::class,
+        AlarmEventEntity::class,
+        AlarmRunEntity::class,
+        LocalEventEntity::class,
+    ],
     version = 1,
     exportSchema = true,
 )
 abstract class AmukaDatabase : RoomDatabase() {
+    abstract fun alarmDao(): AlarmDao
+    abstract fun routineDao(): RoutineDao
+    abstract fun qrRegistrationDao(): QrRegistrationDao
+    abstract fun alarmEventDao(): AlarmEventDao
+    abstract fun alarmRunDao(): AlarmRunDao
     abstract fun localEventDao(): LocalEventDao
 
     companion object {
