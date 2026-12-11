@@ -68,6 +68,8 @@ fun AlarmEditScreen(
     scheduler: AlarmScheduler,
     alarmId: Long,
     onBack: () -> Unit,
+    onManageSpots: () -> Unit = {},
+    onEditRoutine: (Long) -> Unit = {},
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -279,6 +281,12 @@ fun AlarmEditScreen(
         if (routineSummary.isNotEmpty()) {
             SectionCard(title = "Wake-up routine") {
                 Text(routineSummary, style = MaterialTheme.typography.bodyLarge)
+                Spacer(Modifier.height(8.dp))
+                existing?.let { a ->
+                    SecondaryButton("Edit routine", onClick = { onEditRoutine(a.routineId) })
+                    Spacer(Modifier.height(8.dp))
+                }
+                SecondaryButton("Manage QR spots", onClick = onManageSpots)
             }
         }
 

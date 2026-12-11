@@ -29,6 +29,7 @@ import com.amuka.alarm.core.data.local.AlarmOutcome
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.data.repository.AlarmRepository
 import com.amuka.alarm.core.data.repository.RunRepository
+import com.amuka.alarm.core.data.repository.QrSpotRepository
 import com.amuka.alarm.core.designsystem.theme.AmukaTheme
 import com.amuka.alarm.feature.missions.MissionRegistry
 import com.amuka.alarm.feature.missions.MissionRunner
@@ -36,6 +37,9 @@ import com.amuka.alarm.feature.missions.math.MathMission
 import com.amuka.alarm.feature.missions.steps.SensorStepSource
 import com.amuka.alarm.feature.missions.steps.StepsMission
 import com.amuka.alarm.feature.missions.ui.MissionHost
+import com.amuka.alarm.feature.missions.vision.qr.QrCameraController
+import com.amuka.alarm.feature.missions.vision.qr.QrMission
+import com.amuka.alarm.feature.missions.vision.qr.QrMissionScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -49,6 +53,7 @@ class RingActivity : ComponentActivity() {
 
     private var runner by mutableStateOf<MissionRunner?>(null)
     private var noRoutine by mutableStateOf(false)
+    private lateinit var qrController: QrCameraController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setShowWhenLocked(true)
@@ -68,9 +73,18 @@ class RingActivity : ComponentActivity() {
                 noRoutine = true
                 return@launch
             }
+            qrController = QrCameraController(this@RingActivity)
+            val qrSpots = QrSpotRepository(db.qrRegistrationDao())
             val registry = MissionRegistry()
                 .register(MathMission())
                 .register(StepsMission(SensorStepSource(this@RingActivity)))
+                .register(
+                    QrMission(
+                        source = qrController,
+                        match = { payload, spot -> qrSpots.match(payload)?.label },
+                        hasPermission = { qrController.permissionGranted },
+                    ),
+                )
             val r = MissionRunner(
                 registry,
                 runs,
@@ -100,6 +114,9 @@ class RingActivity : ComponentActivity() {
                         runner = r,
                         onDone = { stopRinging() },
                         onEmergency = { emergencyOff(alarmId) },
+                        extraScreens = mapOf(
+                            "qr" to { ctx, m -> QrMissionScreen(ctx, qrController, m) },
+                        ),
                     )
                     else -> RingScreen(
                         alarmId = alarmId,

@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
+import com.amuka.alarm.feature.missions.MissionContext
 import com.amuka.alarm.feature.missions.MissionRunner
 
 /**
@@ -32,6 +33,9 @@ import com.amuka.alarm.feature.missions.MissionRunner
  * onDone: chain completed — caller stops the ring. onEmergency: user bails.
  * "I can't do this now" (REQ-093 affordance) + emergency control stay visible
  * on every mission screen per GAP-22.
+ *
+ * [extraScreens] maps step types to screens living in modules this one can't
+ * see (e.g. camera missions in :feature:missions-vision).
  */
 @Composable
 fun MissionHost(
@@ -39,6 +43,7 @@ fun MissionHost(
     onDone: () -> Unit,
     onEmergency: () -> Unit,
     modifier: Modifier = Modifier,
+    extraScreens: Map<String, @Composable (MissionContext, Modifier) -> Unit> = emptyMap(),
 ) {
     val state by runner.state.collectAsState()
     val ctx = runner.currentContext
@@ -75,7 +80,14 @@ fun MissionHost(
                     when (s.type) {
                         "math" -> ctx?.let { MathMissionScreen(it, Modifier.weight(1f)) }
                         "steps" -> ctx?.let { StepsMissionScreen(it, Modifier.weight(1f)) }
-                        else -> CenteredText("Mission: ${s.type}", Modifier.weight(1f))
+                        else -> {
+                            val screen = extraScreens[s.type]
+                            if (screen != null && ctx != null) {
+                                screen(ctx, Modifier.weight(1f))
+                            } else {
+                                CenteredText("Mission: ${s.type}", Modifier.weight(1f))
+                            }
+                        }
                     }
                     BailBar(
                         onFallback = { runner.currentContext?.requestFallback() },

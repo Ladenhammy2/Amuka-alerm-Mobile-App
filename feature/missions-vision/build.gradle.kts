@@ -27,6 +27,7 @@ android {
 
 dependencies {
     implementation(project(":core:common"))
+    implementation(project(":core:data"))
     implementation(project(":feature:missions"))
     implementation(project(":core:designsystem"))
 
@@ -35,6 +36,7 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.activity.compose)
 
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
@@ -42,4 +44,6 @@ dependencies {
     implementation(libs.mlkit.face.detection)
     implementation(libs.mlkit.barcode.scanning)
     implementation(libs.mlkit.pose.detection)
+
+    testImplementation(libs.junit)
 }

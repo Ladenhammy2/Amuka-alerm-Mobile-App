@@ -19,6 +19,18 @@ interface RoutineDao {
     @Delete
     suspend fun delete(routine: RoutineEntity)
 
+    @Query("DELETE FROM routine_step WHERE routineId = :routineId")
+    suspend fun deleteSteps(routineId: Long)
+
+    @Transaction
+    suspend fun replaceSteps(routineId: Long, steps: List<RoutineStepEntity>) {
+        deleteSteps(routineId)
+        insertSteps(steps)
+    }
+
+    @Query("UPDATE routine SET name = :name WHERE routineId = :id")
+    suspend fun rename(id: Long, name: String)
+
     @Transaction
     @Query("SELECT * FROM routine WHERE routineId = :id")
     suspend fun withSteps(id: Long): RoutineWithSteps?

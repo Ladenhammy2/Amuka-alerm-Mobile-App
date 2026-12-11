@@ -27,6 +27,23 @@ class RoutineRepository(private val routineDao: RoutineDao) {
 
     suspend fun stepsFor(routineId: Long): List<RoutineStepEntity> = routineDao.stepsFor(routineId)
 
+    /** Replaces the routine's step list atomically; positions renumbered 0..n. */
+    suspend fun replaceSteps(routineId: Long, steps: List<StepSpec>) {
+        routineDao.replaceSteps(
+            routineId,
+            steps.mapIndexed { i, s ->
+                RoutineStepEntity(
+                    routineId = routineId,
+                    position = i,
+                    type = s.type,
+                    paramsJson = s.paramsJson,
+                )
+            },
+        )
+    }
+
+    suspend fun rename(routineId: Long, name: String) = routineDao.rename(routineId, name)
+
     suspend fun delete(routine: RoutineEntity) = routineDao.delete(routine)
 
     data class StepSpec(val type: String, val paramsJson: String? = null)

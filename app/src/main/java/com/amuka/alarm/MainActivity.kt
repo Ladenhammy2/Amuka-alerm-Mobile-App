@@ -25,6 +25,8 @@ import com.amuka.alarm.feature.alarm.AlarmScheduler
 import com.amuka.alarm.feature.alarm.Watchdog
 import com.amuka.alarm.feature.alarm.ui.AlarmEditScreen
 import com.amuka.alarm.feature.alarm.ui.AlarmListScreen
+import com.amuka.alarm.feature.missions.vision.qr.QrSpotsScreen
+import com.amuka.alarm.feature.routine.ui.RoutineBuilderScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -79,6 +81,23 @@ class MainActivity : ComponentActivity() {
                                 db = db,
                                 scheduler = scheduler,
                                 alarmId = entry.arguments?.getLong("alarmId") ?: 0L,
+                                onBack = { nav.popBackStack() },
+                                onManageSpots = { nav.navigate("qr_spots") },
+                                onEditRoutine = { id -> nav.navigate("routine/$id") },
+                            )
+                        }
+                        composable("qr_spots") {
+                            QrSpotsScreen(db = db, onBack = { nav.popBackStack() })
+                        }
+                        composable(
+                            "routine/{routineId}",
+                            arguments = listOf(
+                                navArgument("routineId") { type = NavType.LongType },
+                            ),
+                        ) { entry ->
+                            RoutineBuilderScreen(
+                                db = db,
+                                routineId = entry.arguments?.getLong("routineId") ?: 0L,
                                 onBack = { nav.popBackStack() },
                             )
                         }
