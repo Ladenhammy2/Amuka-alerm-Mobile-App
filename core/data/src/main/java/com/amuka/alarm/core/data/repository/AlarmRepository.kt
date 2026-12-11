@@ -50,5 +50,22 @@ class AlarmRepository(
             ),
         )
 
+    /** Stamps the outcome onto the newest event row for this alarm. */
+    suspend fun completeLatest(
+        alarmId: Long,
+        outcome: AlarmOutcome,
+        stepsDone: Int = 0,
+        durationMs: Long? = null,
+    ) {
+        val latest = eventDao.latestFor(alarmId) ?: return
+        eventDao.complete(
+            eventId = latest.eventId,
+            outcome = outcome.name,
+            completedAt = System.currentTimeMillis(),
+            stepsDone = stepsDone,
+            durationMs = durationMs ?: (System.currentTimeMillis() - latest.firedAt),
+        )
+    }
+
     suspend fun recentEvents(limit: Int = 50): List<AlarmEventEntity> = eventDao.recent(limit)
 }

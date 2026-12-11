@@ -33,6 +33,13 @@ class SettingsStore(private val context: Context) {
     val lastSelfCheckAt: Flow<Long> =
         context.settingsStore.data.map { it[KEY_LAST_SELF_CHECK_MS] ?: 0L }
 
+    /** Alarm parked by the overlap policy (D-06): pending ring after the active run ends. */
+    val queuedAlarmId: Flow<Long> =
+        context.settingsStore.data.map { it[KEY_QUEUED_ALARM_ID] ?: -1L }
+
+    val queuedAlarmAtMs: Flow<Long> =
+        context.settingsStore.data.map { it[KEY_QUEUED_ALARM_AT_MS] ?: 0L }
+
     suspend fun setOnboardingDone(done: Boolean) =
         context.settingsStore.edit { it[KEY_ONBOARDING_DONE] = done }
 
@@ -50,11 +57,25 @@ class SettingsStore(private val context: Context) {
     suspend fun setLastSelfCheckAt(ms: Long) =
         context.settingsStore.edit { it[KEY_LAST_SELF_CHECK_MS] = ms }
 
+    suspend fun enqueueAlarm(alarmId: Long, atMs: Long = System.currentTimeMillis()) =
+        context.settingsStore.edit { prefs ->
+            prefs[KEY_QUEUED_ALARM_ID] = alarmId
+            prefs[KEY_QUEUED_ALARM_AT_MS] = atMs
+        }
+
+    suspend fun clearQueuedAlarm() =
+        context.settingsStore.edit { prefs ->
+            prefs.remove(KEY_QUEUED_ALARM_ID)
+            prefs.remove(KEY_QUEUED_ALARM_AT_MS)
+        }
+
     private companion object {
         val KEY_ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
         val KEY_DIAGNOSTICS_OPT_IN = booleanPreferencesKey("diagnostics_opt_in")
         val KEY_EMERGENCY_OFF_MIN = intPreferencesKey("default_emergency_off_min")
         val KEY_LANGUAGE = stringPreferencesKey("default_language")
         val KEY_LAST_SELF_CHECK_MS = longPreferencesKey("last_self_check_ms")
+        val KEY_QUEUED_ALARM_ID = longPreferencesKey("queued_alarm_id")
+        val KEY_QUEUED_ALARM_AT_MS = longPreferencesKey("queued_alarm_at_ms")
     }
 }

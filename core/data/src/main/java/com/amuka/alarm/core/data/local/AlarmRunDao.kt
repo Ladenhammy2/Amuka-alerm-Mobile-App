@@ -10,6 +10,9 @@ interface AlarmRunDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(run: AlarmRunEntity): Long
 
+    @Query("SELECT * FROM alarm_run WHERE runId = :runId")
+    suspend fun byId(runId: Long): AlarmRunEntity?
+
     @Query("SELECT * FROM alarm_run WHERE state != 'DONE' ORDER BY startedAt DESC LIMIT 1")
     suspend fun active(): AlarmRunEntity?
 

@@ -17,16 +17,41 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import com.amuka.alarm.core.data.EventStore
+import com.amuka.alarm.core.data.SettingsStore
+import com.amuka.alarm.core.data.local.AlarmOutcome
+import com.amuka.alarm.core.data.local.AmukaDatabase
+import com.amuka.alarm.core.data.repository.AlarmRepository
+import com.amuka.alarm.core.data.repository.RunRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * mediaPlayback FGS: the ringing authority. Posts the FSI to RingActivity,
- * plays alarm audio on USAGE_ALARM (looping), vibrates. Watchdog, state
- * persistence and volume ramp land in T-0503/T-0504.
+ * plays alarm audio on USAGE_ALARM (looping), vibrates.
+ *
+ * Also owns three ring-level policies:
+ *  - Overlap (T-0405, D-06): another alarm's run is live → enqueue self and
+ *    exit; the queue is drained in onDestroy — a queued alarm still inside
+ *    its own ceiling re-rings immediately, else it's logged MISSED.
+ *  - Emergency ceiling (T-0505): ring start + emergencyOffMinutes →
+ *    EMERGENCY_OFF outcome, run closed, service stops.
+ *  - Manual emergency stop: ACTION_STOP + EXTRA_OUTCOME=EMERGENCY_OFF writes
+ *    the same outcome before stopping.
  */
 class RingService : Service() {
 
     private var player: MediaPlayer? = null
     private var vibrator: Vibrator? = null
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var ceilingJob: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -34,11 +59,18 @@ class RingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val alarmId = intent?.getLongExtra(AlarmScheduler.EXTRA_ALARM_ID, -1L) ?: -1L
         if (intent?.action == ACTION_STOP) {
-            stopSelf()
+            if (intent.getStringExtra(EXTRA_OUTCOME) == AlarmOutcome.EMERGENCY_OFF.name) {
+                scope.launch {
+                    writeEmergencyOff(alarmId)
+                    stopSelf()
+                }
+            } else {
+                stopSelf()
+            }
             return START_NOT_STICKY
         }
-        val alarmId = intent?.getLongExtra(AlarmScheduler.EXTRA_ALARM_ID, -1L) ?: -1L
 
         ServiceCompat.startForeground(
             this,
@@ -48,7 +80,74 @@ class RingService : Service() {
         )
         startAudio()
         startVibration()
+        ceilingJob = scope.launch { guardThenCeiling(alarmId) }
         return START_STICKY
+    }
+
+    /**
+     * Overlap guard, then arm the emergency-off ceiling. Runs off the main
+     * thread; the ceiling is measured from the live run's start (or now —
+     * RingActivity may not have written the run row yet).
+     */
+    private suspend fun guardThenCeiling(alarmId: Long) = withContext(Dispatchers.IO) {
+        val db = AmukaDatabase.getInstance(this@RingService)
+        val active = db.alarmRunDao().active()
+        if (active != null && active.alarmId != alarmId) {
+            SettingsStore(this@RingService).enqueueAlarm(alarmId)
+            EventStore(db.localEventDao()).log(
+                "alarm_queued",
+                """{"alarmId":$alarmId,"activeAlarmId":${active.alarmId}}""",
+            )
+            withContext(Dispatchers.Main) { stopSelf() }
+            return@withContext
+        }
+        val alarm = db.alarmDao().byId(alarmId)
+        val ceilingMs = (alarm?.emergencyOffMinutes ?: DEFAULT_EMERGENCY_MIN) * 60_000L
+        val deadline = (active?.startedAt ?: System.currentTimeMillis()) + ceilingMs
+        val wait = deadline - System.currentTimeMillis()
+        if (wait > 0) delay(wait)
+        writeEmergencyOff(alarmId)
+        withContext(Dispatchers.Main) { stopSelf() }
+    }
+
+    private suspend fun writeEmergencyOff(alarmId: Long) = withContext(Dispatchers.IO) {
+        if (alarmId <= 0) return@withContext
+        val db = AmukaDatabase.getInstance(this@RingService)
+        AlarmRepository(db.alarmDao(), db.alarmEventDao())
+            .completeLatest(alarmId, AlarmOutcome.EMERGENCY_OFF)
+        db.alarmRunDao().active()
+            ?.takeIf { it.alarmId == alarmId }
+            ?.let { RunRepository(db.alarmRunDao()).finish(it.runId) }
+        EventStore(db.localEventDao()).log("emergency_off", """{"alarmId":$alarmId}""")
+    }
+
+    /**
+     * D-06 drain: runs on every teardown. A queued alarm still inside its own
+     * emergency ceiling re-rings right away; otherwise mark its event MISSED.
+     */
+    private suspend fun drainQueue() {
+        val settings = SettingsStore(this)
+        val queuedId = settings.queuedAlarmId.first()
+        if (queuedId <= 0) return
+        settings.clearQueuedAlarm()
+        val db = AmukaDatabase.getInstance(this)
+        val queuedAt = settings.queuedAlarmAtMs.first()
+        val queued = db.alarmDao().byId(queuedId)
+        val events = EventStore(db.localEventDao())
+        val windowMs = (queued?.emergencyOffMinutes ?: DEFAULT_EMERGENCY_MIN) * 60_000L
+        if (queued != null && System.currentTimeMillis() - queuedAt <= windowMs) {
+            events.log("alarm_dequeued", """{"alarmId":$queuedId}""")
+            ContextCompat.startForegroundService(
+                this,
+                Intent(this, RingService::class.java)
+                    .putExtra(AlarmScheduler.EXTRA_ALARM_ID, queuedId)
+                    .putExtra(AlarmScheduler.EXTRA_EXPECTED_AT, queuedAt),
+            )
+        } else {
+            AlarmRepository(db.alarmDao(), db.alarmEventDao())
+                .completeLatest(queuedId, AlarmOutcome.MISSED)
+            events.log("alarm_missed_overlap", """{"alarmId":$queuedId}""")
+        }
     }
 
     private fun ensureChannel() {
@@ -111,9 +210,13 @@ class RingService : Service() {
     }
 
     override fun onDestroy() {
+        ceilingJob?.cancel()
         player?.runCatching { stop(); release() }
         player = null
         vibrator?.cancel()
+        // Best-effort drain — outlives the service scope, dies with the process.
+        CoroutineScope(Dispatchers.IO).launch { runCatching { drainQueue() } }
+        scope.cancel()
         super.onDestroy()
     }
 
@@ -121,7 +224,9 @@ class RingService : Service() {
 
     companion object {
         const val ACTION_STOP = "com.amuka.alarm.action.STOP"
+        const val EXTRA_OUTCOME = "com.amuka.alarm.extra.OUTCOME"
         private const val CHANNEL_ID = "alarm_channel"
         private const val NOTIFICATION_ID = 1
+        private const val DEFAULT_EMERGENCY_MIN = 10
     }
 }

@@ -22,6 +22,8 @@ class RunRepository(private val runDao: AlarmRunDao) {
 
     suspend fun active(): AlarmRunEntity? = runDao.active()
 
+    suspend fun byId(runId: Long): AlarmRunEntity? = runDao.byId(runId)
+
     suspend fun transition(runId: Long, state: RunState, stepIndex: Int, progressJson: String? = null) {
         runDao.update(runId, state.name, stepIndex, progressJson, System.currentTimeMillis())
     }

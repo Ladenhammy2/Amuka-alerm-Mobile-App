@@ -19,8 +19,14 @@ private class FakeMission(
     }
 }
 
-private fun step(id: Long, type: String) =
-    RoutineStepEntity(stepId = id, routineId = 1, position = id.toInt(), type = type)
+private fun step(id: Long, type: String, params: String? = null) =
+    RoutineStepEntity(
+        stepId = id,
+        routineId = 1,
+        position = id.toInt(),
+        type = type,
+        paramsJson = params,
+    )
 
 class MissionRunnerTest {
 
@@ -38,12 +44,16 @@ class MissionRunnerTest {
     }
 
     @Test
-    fun `stops on first failure and reports step index`() = runBlocking {
+    fun `failure with no fallback configured reports step index`() = runBlocking {
         val a = FakeMission("a", MissionResult.Failed("nope"))
         val b = FakeMission("b")
         val runner = MissionRunner(MissionRegistry().register(a).register(b))
 
-        val result = runner.run(1, listOf(step(1, "a"), step(2, "b")))
+        val result = runner.run(
+            1,
+            listOf(step(1, "a"), step(2, "b")),
+            fallbackSteps = emptyList(),
+        )
 
         assertEquals(MissionResult.Failed("nope"), result)
         assertTrue(!b.ran)
@@ -51,10 +61,81 @@ class MissionRunnerTest {
     }
 
     @Test
-    fun `unknown mission type fails fast`() = runBlocking {
+    fun `primary failure routes to fallback chain and reports Fallback`() = runBlocking {
+        val a = FakeMission("a", MissionResult.Failed("nope"))
+        val math = FakeMission("math")
+        val runner = MissionRunner(MissionRegistry().register(a).register(math))
+
+        val result = runner.run(
+            1,
+            listOf(step(1, "a")),
+            fallbackSteps = listOf(step(9, "math")),
+        )
+
+        assertEquals(MissionResult.Fallback, result)
+        assertTrue(math.ran)
+        assertEquals(MissionRunner.State.Done, runner.state.value)
+    }
+
+    @Test
+    fun `unavailable mission routes to fallback`() = runBlocking {
+        val cam = FakeMission("face", MissionResult.Unavailable("camera_busy"))
+        val math = FakeMission("math")
+        val runner = MissionRunner(MissionRegistry().register(cam).register(math))
+
+        val result = runner.run(
+            1,
+            listOf(step(1, "face")),
+            fallbackSteps = listOf(step(9, "math")),
+        )
+
+        assertEquals(MissionResult.Fallback, result)
+    }
+
+    @Test
+    fun `unknown mission with no fallback reports terminal failure`() = runBlocking {
         val runner = MissionRunner(MissionRegistry())
-        val result = runner.run(1, listOf(step(1, "ghost")))
-        assertEquals(MissionResult.Failed("unknown_mission:ghost"), result)
+        val result = runner.run(
+            1,
+            listOf(step(1, "ghost")),
+            fallbackSteps = emptyList(),
+        )
+        assertEquals(MissionResult.Unavailable("unknown_mission:ghost"), result)
+    }
+
+    @Test
+    fun `step timeout fails the step`() = runBlocking {
+        val hanging = object : Mission {
+            override val type = "hang"
+            override suspend fun run(ctx: MissionContext): MissionResult = ctx.awaitInput().let {
+                MissionResult.Passed
+            }
+        }
+        val runner = MissionRunner(MissionRegistry().register(hanging))
+
+        val result = runner.run(
+            1,
+            listOf(step(1, "hang", """{"timeoutSec":0}""")),
+            fallbackSteps = emptyList(),
+        )
+
+        assertEquals(MissionResult.Failed("timeout"), result)
+    }
+
+    @Test
+    fun `global ceiling expired fails before running steps`() = runBlocking {
+        val a = FakeMission("a")
+        val runner = MissionRunner(MissionRegistry().register(a))
+
+        val result = runner.run(
+            1,
+            listOf(step(1, "a")),
+            ceilingDeadlineMs = 0L,
+            fallbackSteps = emptyList(),
+        )
+
+        assertEquals(MissionResult.Failed("ceiling"), result)
+        assertTrue(!a.ran)
     }
 
     @Test
@@ -67,9 +148,29 @@ class MissionRunnerTest {
             }
         }
         val runner = MissionRunner(MissionRegistry().register(echo))
-        val job = launch { runner.run(1, listOf(step(1, "echo"))) }
+        val job = launch {
+            runner.run(1, listOf(step(1, "echo")), fallbackSteps = emptyList())
+        }
         kotlinx.coroutines.yield()
         runner.currentContext!!.submit("ok")
+        job.join()
+        assertEquals(MissionRunner.State.Done, runner.state.value)
+    }
+
+    @Test
+    fun `requestFallback wakes awaiting mission and ends run`() = runBlocking {
+        val echo = object : Mission {
+            override val type = "echo"
+            override suspend fun run(ctx: MissionContext): MissionResult =
+                if (ctx.awaitInput() == MissionContext.FALLBACK_INPUT) MissionResult.Fallback
+                else MissionResult.Failed("bad_input")
+        }
+        val runner = MissionRunner(MissionRegistry().register(echo))
+        val job = launch {
+            runner.run(1, listOf(step(1, "echo")), fallbackSteps = emptyList())
+        }
+        kotlinx.coroutines.yield()
+        runner.currentContext!!.requestFallback()
         job.join()
         assertEquals(MissionRunner.State.Done, runner.state.value)
     }

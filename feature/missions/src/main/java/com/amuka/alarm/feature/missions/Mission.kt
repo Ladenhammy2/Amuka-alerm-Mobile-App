@@ -8,6 +8,12 @@ import kotlinx.coroutines.flow.StateFlow
 sealed interface MissionResult {
     data object Passed : MissionResult
     data class Failed(val reason: String) : MissionResult
+
+    /** User tapped "I can't do this now" — runner routes to the backup task. */
+    data object Fallback : MissionResult
+
+    /** Mission can't run at all (no sensor/camera, model fail, permission gone). */
+    data class Unavailable(val reason: String) : MissionResult
 }
 
 /** Flat typed bag for routine_step.paramsJson ({"k":v,...} flat JSON). */
@@ -75,6 +81,10 @@ class MissionContext(val params: MissionParams) {
     private val _uiState = MutableStateFlow<Any?>(null)
     val uiState: StateFlow<Any?> = _uiState
 
+    /** Set when the user taps "I can't do this now" — flow-based missions race on it. */
+    private val _fallbackRequested = MutableStateFlow(false)
+    val fallbackRequested: StateFlow<Boolean> = _fallbackRequested
+
     private val inputs = Channel<String>(Channel.BUFFERED)
 
     fun reportProgress(value: Float) {
@@ -89,7 +99,21 @@ class MissionContext(val params: MissionParams) {
         inputs.trySend(input)
     }
 
+    /**
+     * "I can't do this now" — sets [fallbackRequested] for flow-based missions
+     * and posts [FALLBACK_INPUT] so awaitInput-based missions wake up too.
+     */
+    fun requestFallback() {
+        _fallbackRequested.value = true
+        inputs.trySend(FALLBACK_INPUT)
+    }
+
     suspend fun awaitInput(): String = inputs.receive()
+
+    companion object {
+        /** Sentinel submitted by [requestFallback]; missions return MissionResult.Fallback. */
+        const val FALLBACK_INPUT = "__amuka_fallback__"
+    }
 }
 
 /**

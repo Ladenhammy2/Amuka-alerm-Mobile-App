@@ -53,6 +53,7 @@ class MathMission(private val rng: Random = Random) : Mission {
                     ),
                 )
                 val input = ctx.awaitInput()
+                if (input == MissionContext.FALLBACK_INPUT) return MissionResult.Fallback
                 if (input.toIntOrNull() == problem.answer) break
                 if (++attempts >= maxAttempts) {
                     return MissionResult.Failed("too_many_attempts")
