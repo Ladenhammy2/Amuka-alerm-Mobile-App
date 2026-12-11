@@ -31,6 +31,15 @@ class AlarmScheduler(private val context: Context) {
         alarmManager.cancel(operationIntent(alarmId, 0L))
     }
 
+    /** True if a setAlarmClock PendingIntent is currently registered for this alarm. */
+    fun isScheduled(alarmId: Long): Boolean =
+        PendingIntent.getBroadcast(
+            context,
+            alarmId.toInt(),
+            Intent(context, AlarmReceiver::class.java),
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
+        ) != null
+
     // Tap-on-alarm-clock pending intent: opens the app's launcher activity.
     fun showIntent(context: Context): PendingIntent =
         PendingIntent.getActivity(

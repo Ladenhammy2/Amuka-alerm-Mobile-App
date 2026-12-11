@@ -1,0 +1,60 @@
+package com.amuka.alarm.core.data
+
+import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+private val Context.settingsStore by preferencesDataStore(name = "amuka_settings")
+
+/**
+ * App-level settings (T-0304). Keys here are user-facing preferences;
+ * mission progress lives in alarm_run, history in alarm_event.
+ */
+class SettingsStore(private val context: Context) {
+
+    val onboardingDone: Flow<Boolean> =
+        context.settingsStore.data.map { it[KEY_ONBOARDING_DONE] ?: false }
+
+    val diagnosticsOptIn: Flow<Boolean> =
+        context.settingsStore.data.map { it[KEY_DIAGNOSTICS_OPT_IN] ?: false }
+
+    val defaultEmergencyOffMinutes: Flow<Int> =
+        context.settingsStore.data.map { it[KEY_EMERGENCY_OFF_MIN] ?: 10 }
+
+    val defaultLanguage: Flow<String?> =
+        context.settingsStore.data.map { it[KEY_LANGUAGE] }
+
+    val lastSelfCheckAt: Flow<Long> =
+        context.settingsStore.data.map { it[KEY_LAST_SELF_CHECK_MS] ?: 0L }
+
+    suspend fun setOnboardingDone(done: Boolean) =
+        context.settingsStore.edit { it[KEY_ONBOARDING_DONE] = done }
+
+    suspend fun setDiagnosticsOptIn(optIn: Boolean) =
+        context.settingsStore.edit { it[KEY_DIAGNOSTICS_OPT_IN] = optIn }
+
+    suspend fun setDefaultEmergencyOffMinutes(minutes: Int) =
+        context.settingsStore.edit { it[KEY_EMERGENCY_OFF_MIN] = minutes.coerceIn(1, 120) }
+
+    suspend fun setDefaultLanguage(tag: String?) =
+        context.settingsStore.edit { prefs ->
+            if (tag == null) prefs.remove(KEY_LANGUAGE) else prefs[KEY_LANGUAGE] = tag
+        }
+
+    suspend fun setLastSelfCheckAt(ms: Long) =
+        context.settingsStore.edit { it[KEY_LAST_SELF_CHECK_MS] = ms }
+
+    private companion object {
+        val KEY_ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
+        val KEY_DIAGNOSTICS_OPT_IN = booleanPreferencesKey("diagnostics_opt_in")
+        val KEY_EMERGENCY_OFF_MIN = intPreferencesKey("default_emergency_off_min")
+        val KEY_LANGUAGE = stringPreferencesKey("default_language")
+        val KEY_LAST_SELF_CHECK_MS = longPreferencesKey("last_self_check_ms")
+    }
+}
