@@ -24,6 +24,19 @@ Plan docs: `docs/plan/` on branch `docs/implementation-plan`.
 - `jvmToolchain(17)` does NOT work here (no JDK 17 installed); modules rely on
   `compileOptions` Java 17 / `compilerOptions.jvmTarget`.
 
+## Firebase / Crashlytics
+
+`app/google-services.json` is intentionally absent — Firebase plugins and deps
+are gated on its existence, so builds stay green without it. To activate
+Crashlytics: create a Firebase project (app id `com.amuka.alarm`), drop the
+file into `app/`. User action required.
+
+## Room
+
+`local_event` table live in `core:data` (`AmukaDatabase`, `EventStore`).
+Schema export → `core/data/schemas/` (committed; CI nightly checks drift).
+Add new entities to `AmukaDatabase` and bump version + migration.
+
 ## Conventions
 
 - Multi-module MVVM; dependency rule `feature:* -> core:*` only; `:feature:missions-vision`
