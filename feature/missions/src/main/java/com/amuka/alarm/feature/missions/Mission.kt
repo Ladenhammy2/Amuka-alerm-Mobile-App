@@ -71,10 +71,18 @@ class MissionContext(val params: MissionParams) {
     private val _progress = MutableStateFlow(0f)
     val progress: StateFlow<Float> = _progress
 
+    /** Mission-specific UI model (e.g. the current math problem). */
+    private val _uiState = MutableStateFlow<Any?>(null)
+    val uiState: StateFlow<Any?> = _uiState
+
     private val inputs = Channel<String>(Channel.BUFFERED)
 
     fun reportProgress(value: Float) {
         _progress.value = value.coerceIn(0f, 1f)
+    }
+
+    fun publish(state: Any?) {
+        _uiState.value = state
     }
 
     fun submit(input: String) {

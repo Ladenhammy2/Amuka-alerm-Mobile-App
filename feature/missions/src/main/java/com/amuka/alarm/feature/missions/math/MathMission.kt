@@ -5,6 +5,14 @@ import com.amuka.alarm.feature.missions.MissionContext
 import com.amuka.alarm.feature.missions.MissionResult
 import kotlin.random.Random
 
+/** UI model published on MissionContext.uiState while a problem is live. */
+data class MathUiState(
+    val problem: MathProblem,
+    val index: Int,
+    val total: Int,
+    val attemptsLeft: Int,
+)
+
 data class MathProblem(val a: Int, val b: Int, val op: Char) {
     val answer: Int
         get() = when (op) {
@@ -36,6 +44,14 @@ class MathMission(private val rng: Random = Random) : Mission {
             var attempts = 0
             while (true) {
                 ctx.reportProgress(i.toFloat() / count)
+                ctx.publish(
+                    MathUiState(
+                        problem = problem,
+                        index = i,
+                        total = count,
+                        attemptsLeft = maxAttempts - attempts,
+                    ),
+                )
                 val input = ctx.awaitInput()
                 if (input.toIntOrNull() == problem.answer) break
                 if (++attempts >= maxAttempts) {

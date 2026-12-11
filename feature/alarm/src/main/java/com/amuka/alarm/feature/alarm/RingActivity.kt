@@ -18,16 +18,35 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
+import com.amuka.alarm.core.data.local.AmukaDatabase
+import com.amuka.alarm.core.data.repository.RunRepository
+import com.amuka.alarm.core.designsystem.theme.AmukaTheme
+import com.amuka.alarm.feature.missions.MissionRegistry
+import com.amuka.alarm.feature.missions.MissionRunner
+import com.amuka.alarm.feature.missions.math.MathMission
+import com.amuka.alarm.feature.missions.steps.SensorStepSource
+import com.amuka.alarm.feature.missions.steps.StepsMission
+import com.amuka.alarm.feature.missions.ui.MissionHost
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
- * Spike-A ring screen: shows over the lockscreen via the method calls
- * (manifest attrs are deprecated). Emergency dismiss is present from day
- * one (REQ-093); mission UI lands with the mission framework.
+ * Ring screen: shows over the lockscreen (setShowWhenLocked/setTurnScreenOn
+ * methods — manifest attrs are deprecated). Loads the alarm's routine and
+ * drives the mission chain via MissionRunner; falls back to a plain ring
+ * screen when the alarm has no routine (e.g. Spike A test alarms).
  */
 class RingActivity : ComponentActivity() {
+
+    private var runner by mutableStateOf<MissionRunner?>(null)
+    private var noRoutine by mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setShowWhenLocked(true)
@@ -37,12 +56,38 @@ class RingActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         val alarmId = intent.getLongExtra(AlarmScheduler.EXTRA_ALARM_ID, -1L)
+        val db = AmukaDatabase.getInstance(this)
+
+        lifecycleScope.launch {
+            val runs = RunRepository(db.alarmRunDao())
+            val steps = db.alarmDao().byId(alarmId)
+                ?.let { db.routineDao().stepsFor(it.routineId) }
+                .orEmpty()
+            if (steps.isEmpty()) {
+                noRoutine = true
+                return@launch
+            }
+            val registry = MissionRegistry()
+                .register(MathMission())
+                .register(StepsMission(SensorStepSource(this@RingActivity)))
+            val r = MissionRunner(registry, runs)
+            runner = r
+            val runId = runs.startRun(alarmId)
+            launch(Dispatchers.Default) { r.run(runId, steps) }
+        }
+
         setContent {
-            MaterialTheme {
-                RingScreen(
-                    alarmId = alarmId,
-                    onStop = { stopRinging() },
-                )
+            AmukaTheme {
+                val r = runner
+                when {
+                    r != null -> MissionHost(
+                        runner = r,
+                        onDone = { stopRinging() },
+                        onEmergency = { stopRinging() },
+                    )
+                    noRoutine -> RingScreen(alarmId = alarmId, onStop = { stopRinging() })
+                    else -> RingScreen(alarmId = alarmId, onStop = { stopRinging() })
+                }
             }
         }
     }
@@ -63,9 +108,9 @@ private fun RingScreen(alarmId: Long, onStop: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("ALARM", style = MaterialTheme.typography.displayLarge)
+            Text("ALARM", style = MaterialTheme.typography.displayMedium)
             Spacer(Modifier.height(8.dp))
-            Text("Spike A harness — alarmId $alarmId", style = MaterialTheme.typography.bodyMedium)
+            Text("alarmId $alarmId", style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(48.dp))
             Button(onClick = onStop) { Text("Stop alarm") }
             Spacer(Modifier.height(16.dp))

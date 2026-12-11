@@ -14,6 +14,9 @@ import kotlinx.coroutines.withTimeoutOrNull
  * TYPE_STEP_COUNTER is cumulative-since-boot, so the mission measures a
  * delta from the first reading (baseline), not the absolute value.
  */
+/** UI model published while counting. */
+data class StepsUiState(val walked: Int, val target: Int)
+
 class StepsMission(private val source: StepSource) : Mission {
 
     override val type = "steps"
@@ -29,6 +32,7 @@ class StepsMission(private val source: StepSource) : Mission {
                 flow.first { cumulative ->
                     val walked = (cumulative - baseline).coerceAtLeast(0)
                     ctx.reportProgress(walked.toFloat() / target)
+                    ctx.publish(StepsUiState(walked, target))
                     walked >= target
                 }
                 true
