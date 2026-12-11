@@ -34,8 +34,8 @@ Single-app-module → multi-module is justified here because test spikes and the
 
 | Choice | Pick | Why / change vs doc |
 |---|---|---|
-| Language/UI | Kotlin 2.x, Jetpack Compose (BOM 2026.11.01), Material 3, edge-to-edge | Doc-correct; [CHANGED] predictive-back mandatory (target 36) — no back interception anywhere |
-| minSdk / targetSdk | **29 / 36** | [CHANGED] doc silent; Play requires 36 since Aug-2026; 29 matches doc test matrix |
+| Language/UI | Kotlin 2.4.10 (KGP via AGP 9.5.3 built-in Kotlin), Jetpack Compose (BOM 2026.11.01), Material 3, edge-to-edge | Doc-correct; [CHANGED] predictive-back mandatory (target 36) — no back interception anywhere |
+| compileSdk / targetSdk / minSdk | **37.1 / 36 / 29** | [CHANGED] doc silent; Play requires target 36 since Aug-2026; compileSdk 37.1 required by Compose 1.13/nav 2.10 AAR metadata (`compileSdk { version = release(37) { minorApiLevel = 1 } }`); 29 matches doc test matrix |
 | Scheduling | `AlarmManager.setAlarmClock` only | Doc-correct; only Doze-exempt path (A4); `canScheduleExactAlarms()` gate added |
 | Ring audio | `mediaPlayback` FGS + USAGE_ALARM + partial WakeLock during missions | Doc-correct; [CHANGED] `FOREGROUND_SERVICE_MEDIA_PLAYBACK` permission + Play FGS declaration added |
 | Persistence | Room 2.8.5 (KSP, schema export) | Doc-correct |
@@ -43,7 +43,7 @@ Single-app-module → multi-module is justified here because test spikes and the
 | Camera | CameraX 1.7.0 | Doc-correct; `camera-mlkit-vision` artifact evaluated in spikes |
 | ML Kit | **Bundled** face 16.1.7, barcode 17.3.0, pose 18.0.0-beta5 | [CHANGED] bundled, not Play-Services models — offline-safe on Transsion phones; +~19 MB APK accepted |
 | Steps | `TYPE_STEP_DETECTOR` (+ counter cross-check) | [CHANGED] detector over counter for <2 s latency per step |
-| DI | Hilt (standard for this size) | Added — doc silent |
+| DI | Hilt (standard for this size) — added at T-0301 with KSP (KSP plugin version must match built-in KGP 2.4.10; AGP 9.5 requires KSP ≥ 2.2.10-2.0.2) | Added — doc silent; scaffold intentionally ships no annotation processors |
 | Async | Coroutines + Flow everywhere; no RxJava | Doc-consistent |
 | Crash/analytics | Crashlytics (crash) + local-first event log in Room | Analytics = local EventStore; any network analytics is opt-in and aggregate-only (privacy promise) |
 | Billing | `EntitlementProvider` stub — all unlocked in v1 (D-03: free at launch; Play Billing deferred) | Keeps future paywall as config, not surgery |
