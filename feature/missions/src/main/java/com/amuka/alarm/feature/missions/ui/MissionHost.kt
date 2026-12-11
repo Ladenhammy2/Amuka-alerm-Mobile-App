@@ -43,6 +43,8 @@ fun MissionHost(
     onDone: () -> Unit,
     onEmergency: () -> Unit,
     modifier: Modifier = Modifier,
+    alarmLabel: String = "ALARM",
+    alarmTime: String = "",
     extraScreens: Map<String, @Composable (MissionContext, Modifier) -> Unit> = emptyMap(),
 ) {
     val state by runner.state.collectAsState()
@@ -70,6 +72,13 @@ fun MissionHost(
         when (val s = state) {
             is MissionRunner.State.AtStep -> {
                 Column(Modifier.fillMaxSize()) {
+                    StepPreviewHeader(
+                        label = alarmLabel,
+                        time = alarmTime,
+                        plan = runner.stepPlan,
+                        index = s.index,
+                        total = s.total,
+                    )
                     LinearProgressIndicator(
                         progress = { (s.index + s.progress) / s.total },
                         modifier = Modifier
@@ -126,6 +135,69 @@ fun MissionHost(
                 CenteredText("Done — waking up!")
             }
             MissionRunner.State.Idle -> CenteredText("Preparing missions…")
+        }
+    }
+}
+
+/**
+ * T-0205 ring shell header: "ALARM – {label}", big time, "Finish N steps"
+ * counter, and the ordered step preview — current step highlighted,
+ * completed steps dimmed, upcoming steps as "Then …" chips (REQ-044).
+ */
+@Composable
+private fun StepPreviewHeader(
+    label: String,
+    time: String,
+    plan: List<String>,
+    index: Int,
+    total: Int,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "ALARM – $label",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.weight(1f))
+            if (time.isNotEmpty()) {
+                Text(time, style = MaterialTheme.typography.headlineSmall)
+            }
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "Finish ${(total - index).coerceAtLeast(0)} step(s) to switch me off",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (plan.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                plan.forEachIndexed { i, type ->
+                    val (bg, fg) = when {
+                        i < index -> MaterialTheme.colorScheme.surfaceVariant to
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        i == index -> MaterialTheme.colorScheme.primaryContainer to
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        else -> MaterialTheme.colorScheme.surface to
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                    Surface(
+                        color = bg,
+                        shape = MaterialTheme.shapes.small,
+                    ) {
+                        Text(
+                            text = "${i + 1}. $type",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = fg,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        )
+                    }
+                }
+            }
         }
     }
 }

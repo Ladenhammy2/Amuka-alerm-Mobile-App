@@ -54,6 +54,10 @@ class MissionRunner(
     var currentContext: MissionContext? = null
         private set
 
+    /** Ordered step types of the active chain — drives the ring-screen preview (T-0205). */
+    var stepPlan: List<String> = emptyList()
+        private set
+
     suspend fun run(
         runId: Long,
         steps: List<RoutineStepEntity>,
@@ -63,6 +67,7 @@ class MissionRunner(
     ): MissionResult {
         var stepsDone = 0
         var failState: State.Failed? = null
+        stepPlan = steps.map { it.type }
         var result = executeChain(
             runId, steps, ceilingDeadlineMs,
             baseIndex = 0, total = steps.size,
@@ -72,6 +77,7 @@ class MissionRunner(
 
         if (result !is MissionResult.Passed && fallbackSteps.isNotEmpty()) {
             _state.value = State.Fallback(result.reason())
+            stepPlan = stepPlan + fallbackSteps.map { it.type }
             result = executeChain(
                 runId, fallbackSteps, ceilingDeadlineMs,
                 baseIndex = steps.size, total = steps.size + fallbackSteps.size,

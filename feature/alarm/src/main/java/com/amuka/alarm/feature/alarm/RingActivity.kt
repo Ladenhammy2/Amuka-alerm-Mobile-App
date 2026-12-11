@@ -37,6 +37,7 @@ import com.amuka.alarm.feature.missions.math.MathMission
 import com.amuka.alarm.feature.missions.steps.SensorStepSource
 import com.amuka.alarm.feature.missions.steps.StepsMission
 import com.amuka.alarm.feature.missions.ui.MissionHost
+import com.amuka.alarm.feature.alarm.ui.SuccessScreen
 import com.amuka.alarm.feature.missions.vision.qr.QrCameraController
 import com.amuka.alarm.feature.missions.vision.qr.QrMission
 import com.amuka.alarm.feature.missions.vision.qr.QrMissionScreen
@@ -52,7 +53,10 @@ import kotlinx.coroutines.launch
 class RingActivity : ComponentActivity() {
 
     private var runner by mutableStateOf<MissionRunner?>(null)
+    private var showSuccess by mutableStateOf(false)
     private var noRoutine by mutableStateOf(false)
+    private var alarmLabel by mutableStateOf("Alarm")
+    private var alarmTime by mutableStateOf("")
     private lateinit var qrController: QrCameraController
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,6 +72,10 @@ class RingActivity : ComponentActivity() {
         lifecycleScope.launch {
             val runs = RunRepository(db.alarmRunDao())
             val alarm = db.alarmDao().byId(alarmId)
+            alarm?.let {
+                alarmLabel = it.label
+                alarmTime = "%02d:%02d".format(it.hour, it.minute)
+            }
             val steps = alarm?.let { db.routineDao().stepsFor(it.routineId) }.orEmpty()
             if (steps.isEmpty()) {
                 noRoutine = true
@@ -110,16 +118,24 @@ class RingActivity : ComponentActivity() {
             AmukaTheme {
                 val r = runner
                 when {
+                    r != null && showSuccess -> SuccessScreen(
+                        db = db,
+                        alarmId = alarmId,
+                        onDone = { stopRinging() },
+                    )
                     r != null -> MissionHost(
                         runner = r,
-                        onDone = { stopRinging() },
+                        onDone = { showSuccess = true },
                         onEmergency = { emergencyOff(alarmId) },
+                        alarmLabel = alarmLabel,
+                        alarmTime = alarmTime,
                         extraScreens = mapOf(
                             "qr" to { ctx, m -> QrMissionScreen(ctx, qrController, m) },
                         ),
                     )
                     else -> RingScreen(
-                        alarmId = alarmId,
+                        label = alarmLabel,
+                        time = alarmTime,
                         onStop = { stopRinging() },
                         onEmergency = { emergencyOff(alarmId) },
                     )
@@ -152,7 +168,7 @@ class RingActivity : ComponentActivity() {
 }
 
 @Composable
-private fun RingScreen(alarmId: Long, onStop: () -> Unit, onEmergency: () -> Unit) {
+private fun RingScreen(label: String, time: String, onStop: () -> Unit, onEmergency: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -161,9 +177,11 @@ private fun RingScreen(alarmId: Long, onStop: () -> Unit, onEmergency: () -> Uni
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("ALARM", style = MaterialTheme.typography.displayMedium)
-            Spacer(Modifier.height(8.dp))
-            Text("alarmId $alarmId", style = MaterialTheme.typography.bodyLarge)
+            Text("ALARM – $label", style = MaterialTheme.typography.headlineMedium)
+            if (time.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Text(time, style = MaterialTheme.typography.displayMedium)
+            }
             Spacer(Modifier.height(48.dp))
             Button(onClick = onStop) { Text("Stop alarm") }
             Spacer(Modifier.height(16.dp))
