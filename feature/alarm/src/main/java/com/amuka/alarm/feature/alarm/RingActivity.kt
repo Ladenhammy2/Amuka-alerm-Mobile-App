@@ -25,7 +25,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import com.amuka.alarm.core.data.local.AlarmOutcome
 import com.amuka.alarm.core.data.local.AmukaDatabase
+import com.amuka.alarm.core.data.repository.AlarmRepository
 import com.amuka.alarm.core.data.repository.RunRepository
 import com.amuka.alarm.core.designsystem.theme.AmukaTheme
 import com.amuka.alarm.feature.missions.MissionRegistry
@@ -60,9 +62,8 @@ class RingActivity : ComponentActivity() {
 
         lifecycleScope.launch {
             val runs = RunRepository(db.alarmRunDao())
-            val steps = db.alarmDao().byId(alarmId)
-                ?.let { db.routineDao().stepsFor(it.routineId) }
-                .orEmpty()
+            val alarm = db.alarmDao().byId(alarmId)
+            val steps = alarm?.let { db.routineDao().stepsFor(it.routineId) }.orEmpty()
             if (steps.isEmpty()) {
                 noRoutine = true
                 return@launch
@@ -70,13 +71,25 @@ class RingActivity : ComponentActivity() {
             val registry = MissionRegistry()
                 .register(MathMission())
                 .register(StepsMission(SensorStepSource(this@RingActivity)))
-            val r = MissionRunner(registry, runs)
+            val r = MissionRunner(
+                registry,
+                runs,
+                AlarmRepository(db.alarmDao(), db.alarmEventDao()),
+            )
             runner = r
             // Resume an in-flight run if the watchdog relaunched us; else start one.
             val existing = runs.active()
             val runId = existing?.runId ?: runs.startRun(alarmId)
             val remaining = steps.drop(existing?.stepIndex ?: 0)
-            launch(Dispatchers.Default) { r.run(runId, remaining) }
+            // Global ceiling (AMB-01): run start + emergencyOffMinutes.
+            val ceilingMin = alarm?.emergencyOffMinutes ?: 10
+            val startedAt = existing?.startedAt
+                ?: runs.byId(runId)?.startedAt
+                ?: System.currentTimeMillis()
+            val ceilingDeadline = startedAt + ceilingMin * 60_000L
+            launch(Dispatchers.Default) {
+                r.run(runId, remaining, alarmId = alarmId, ceilingDeadlineMs = ceilingDeadline)
+            }
         }
 
         setContent {
@@ -86,23 +99,43 @@ class RingActivity : ComponentActivity() {
                     r != null -> MissionHost(
                         runner = r,
                         onDone = { stopRinging() },
-                        onEmergency = { stopRinging() },
+                        onEmergency = { emergencyOff(alarmId) },
                     )
-                    noRoutine -> RingScreen(alarmId = alarmId, onStop = { stopRinging() })
-                    else -> RingScreen(alarmId = alarmId, onStop = { stopRinging() })
+                    else -> RingScreen(
+                        alarmId = alarmId,
+                        onStop = { stopRinging() },
+                        onEmergency = { emergencyOff(alarmId) },
+                    )
                 }
             }
         }
     }
 
-    private fun stopRinging() {
-        startService(Intent(this, RingService::class.java).setAction(RingService.ACTION_STOP))
+    /** EMERGENCY_OFF (REQ-092): stamp outcome, close the run, stop the ring. */
+    private fun emergencyOff(alarmId: Long) {
+        val db = AmukaDatabase.getInstance(this)
+        lifecycleScope.launch(Dispatchers.IO) {
+            RunRepository(db.alarmRunDao()).active()
+                ?.takeIf { it.alarmId == alarmId }
+                ?.let { RunRepository(db.alarmRunDao()).finish(it.runId) }
+            stopRinging(AlarmOutcome.EMERGENCY_OFF)
+        }
+    }
+
+    private fun stopRinging(outcome: AlarmOutcome? = null) {
+        startService(
+            Intent(this, RingService::class.java)
+                .setAction(RingService.ACTION_STOP)
+                .putExtra(AlarmScheduler.EXTRA_ALARM_ID,
+                    intent.getLongExtra(AlarmScheduler.EXTRA_ALARM_ID, -1L))
+                .putExtra(RingService.EXTRA_OUTCOME, outcome?.name),
+        )
         finish()
     }
 }
 
 @Composable
-private fun RingScreen(alarmId: Long, onStop: () -> Unit) {
+private fun RingScreen(alarmId: Long, onStop: () -> Unit, onEmergency: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -117,7 +150,7 @@ private fun RingScreen(alarmId: Long, onStop: () -> Unit) {
             Spacer(Modifier.height(48.dp))
             Button(onClick = onStop) { Text("Stop alarm") }
             Spacer(Modifier.height(16.dp))
-            TextButton(onClick = onStop) { Text("Emergency dismiss") }
+            TextButton(onClick = onEmergency) { Text("Emergency dismiss") }
         }
     }
 }
