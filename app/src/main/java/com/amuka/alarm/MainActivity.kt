@@ -18,11 +18,19 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.lifecycleScope
+import com.amuka.alarm.feature.alarm.Watchdog
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Foreground-safe resume: an unfinished alarm_run means the ring or
+        // mission chain was interrupted — relaunch it over whatever the user sees.
+        lifecycleScope.launch {
+            runCatching { Watchdog(this@MainActivity).resumeIfNeeded() }
+        }
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {

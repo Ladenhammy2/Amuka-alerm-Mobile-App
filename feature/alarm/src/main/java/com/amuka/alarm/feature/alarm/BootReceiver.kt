@@ -40,6 +40,7 @@ class BootReceiver : BroadcastReceiver() {
                     if (scheduler.scheduleNext(alarm, showIntent)) rescheduled++
                 }
                 Timber.i("rescheduled %d alarms after %s", rescheduled, reason)
+                Watchdog(context).reconcileAfterBoot()
             } catch (t: Throwable) {
                 Timber.w(t, "reschedule failed after %s", reason)
             } finally {

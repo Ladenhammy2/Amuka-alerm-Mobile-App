@@ -72,8 +72,11 @@ class RingActivity : ComponentActivity() {
                 .register(StepsMission(SensorStepSource(this@RingActivity)))
             val r = MissionRunner(registry, runs)
             runner = r
-            val runId = runs.startRun(alarmId)
-            launch(Dispatchers.Default) { r.run(runId, steps) }
+            // Resume an in-flight run if the watchdog relaunched us; else start one.
+            val existing = runs.active()
+            val runId = existing?.runId ?: runs.startRun(alarmId)
+            val remaining = steps.drop(existing?.stepIndex ?: 0)
+            launch(Dispatchers.Default) { r.run(runId, remaining) }
         }
 
         setContent {
