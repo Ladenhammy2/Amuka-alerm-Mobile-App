@@ -1,7 +1,7 @@
 # 01 — Requirements Trace
 
 **Source:** `WakeUp-Missions-Development-Plan.docx` (read via identical `wakeup-missions-dev-plan.md`; docx text verified identical).
-**UI reference:** the 8 prototype screens could not be opened — https://claude.ai/artifact/NCP3v5DnJmytxQgbqe6wvb requires a Claude sign-in (page returns "Sign in to view this page"). Screen coverage below uses the document's own screen list (§header): **Alarm list, New alarm and routine builder, Ringing, Face check, Dance, Scan sink QR, Success and streak, Reliability setup.** A screen column reading "none yet" marks a gap.
+**UI reference:** the 8 prototype screens were reviewed via screenshot (2026-12-11 — artifact URL needs sign-in; static capture analyzed). Screen names per the document: **Alarms, New alarm, Ringing, Face check, Dance, Scan QR, You are up, Setup.** Screen-by-screen extracted details and deltas are in the coverage map at the bottom. A screen column reading "none yet" marks a gap.
 **Priorities:** Must = cannot launch without it. Should = needed for a good launch, degradable. Could = later phase / optional.
 **Status legend used throughout the plan:** Confirmed / Changed / Unverified — requirements are all *draft-sourced* until verified in `02-technical-verification.md`.
 
@@ -244,18 +244,20 @@ Each item gets a recommended resolution. Status: **Open** = needs product owner 
 
 ---
 
-## Screen → requirement coverage map
+## Screen → requirement coverage map (from prototype screenshot, 2026-12-11)
 
-| Prototype screen | Covers | Notably missing |
-|---|---|---|
-| Alarm list | REQ-010 | empty state, next-alarm summary |
-| New alarm and routine builder | REQ-010, 030–034, 018 | paywall upsell (REQ-133), per-step config UIs (QR spot picker, step count, math difficulty) |
-| Ringing | REQ-013, 014, 044, 092, 093 | emergency-dismiss confirm, queued-alarm notice, fallback chooser |
-| Face check | REQ-050–055, 045 | camera-permission-rationale state, "too dark" state (partially described) |
-| Dance | REQ-060–065, 045 | NEED_FULL_BODY prompt is in doc — needs mock |
-| Scan sink QR | REQ-071, 073 | registration flow itself (REQ-070) has no screen |
-| Success and streak | REQ-111, 115 (partial 110) | streak semantics pending (GAP-14) |
-| Reliability setup | REQ-100–103 | diagnostics prompt (REQ-104), permission-denied states |
-| *No screen* | Math, Steps, paywall, history, settings detail, onboarding, backup/restore | — |
+| Prototype screen | What the mock actually shows | Covers | Notably missing (new gap items) |
+|---|---|---|---|
+| **Alarms** | Brand header "WAKEUP MISSIONS" (→ Amuka), next-alarm banner "Tomorrow 06:00 · in 7h 20m", alarm cards w/ time/label/days/mission summary ("1 Face • 2 Dance • 3 Scan QR"), toggles, one disabled card, "+ New alarm" CTA | REQ-010, 030 | empty state; MISSED/late badge (REQ-017/104) |
+| **New alarm** | Big time, weekday circle selector, "WAKE-UP ROUTINE (IN ORDER)" numbered steps + sub-text, "+ Add step", "Emergency off — Allow simple dismiss after 10 min" toggle, Save | REQ-010, 030–033, 092 | tone picker, volume-ramp control, emergency-*minutes* editor, per-step param sheets, routine-less path |
+| **Ringing** | Label "ALARM – WORK", big time, "Finish 3 steps to switch me off", audio-wave glyph, ordered step preview ("Next up"/"Then…"), "Start routine" + "I can't do this right now" | REQ-013, 014, 041, 044 | **emergency-dismiss affordance (REQ-093) not shown** → add subtle control (GAP-21); queued-alarm notice |
+| **Face check** | "STEP 1 OF 3", dotted face-outline guide, "(on-device only)" label, "Too dark…" banner, checklist: ✓Face found ✓Eyes open ○Turn head left ○Smile | REQ-050–055, 045, 120 | fallback button absent here but present on Dance/QR → standardize (GAP-22); camera-denied state |
+| **Dance** | "STEP 2 OF 3 Dance for 30 seconds", pose skeleton overlay, "Move energy" bar + "18s" countdown, "Keep your whole body in view", "I can't dance right now" | REQ-060–065, 045, 044 | NEED_FULL_BODY needs a distinct prompt state |
+| **Scan QR** | "STEP 3 OF 3", walk-to-sink instruction, reticle, "Registered spot: Bathroom sink", "Can't find it? Use backup task" | REQ-071, 073, 044 | registration flow (REQ-070) has no screen |
+| **You are up** | Green check, "Routine took 2 min 14 s", "STREAK 12 days" + 7-dot week dots, "Start my day" | REQ-111, 115, 110(partial) | per-step breakdown |
+| **Setup** | "ONE-TIME SETUP" rows: Exact alarms ✓, Full-screen alerts ✓, Camera ✓"(stays on device)", Battery ✗[Fix], Auto-start "(Tecno, Infinix, Xiaomi)" ✗[Open], "Test alarm in 1 minute" | REQ-100–103 | **POST_NOTIFICATIONS + ACTIVITY_RECOGNITION rows missing (GAP-23)**; OEM label hardcoded (ours = `Build.MANUFACTURER`-driven) |
+| *No screen* | Math, Steps, QR registration, history, settings detail, onboarding, backup/restore | — | — |
+
+**New gaps from mock review:** GAP-21 emergency-dismiss affordance absent on Ringing (REQ-093). GAP-22 "I can't do this" must appear on EVERY mission screen (missing on Face check). GAP-23 add notifications + activity-recognition rows to Setup.
 
 **Trace totals:** 76 requirements (REQ-001…177) — 54 Must, 17 Should, 5 Could — all traced to document sections or explicitly marked as identified gaps (GAP-xx). Every requirement is satisfied by ≥1 work item in `04-work-breakdown.md`.
