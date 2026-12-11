@@ -5,21 +5,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import com.amuka.alarm.core.data.local.AmukaDatabase
+import com.amuka.alarm.core.designsystem.theme.AmukaTheme
+import com.amuka.alarm.feature.alarm.AlarmScheduler
 import com.amuka.alarm.feature.alarm.Watchdog
+import com.amuka.alarm.feature.alarm.ui.AlarmListScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -31,29 +30,27 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             runCatching { Watchdog(this@MainActivity).resumeIfNeeded() }
         }
+        val db = AmukaDatabase.getInstance(this)
+        val scheduler = AlarmScheduler(this)
         setContent {
-            MaterialTheme {
+            AmukaTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        Text("Amuka", style = MaterialTheme.typography.displayMedium)
+                    Column(Modifier.fillMaxSize()) {
+                        AlarmListScreen(db, scheduler, Modifier.weight(1f))
                         if (BuildConfig.DEBUG) {
-                            Spacer(Modifier.height(32.dp))
-                            OutlinedButton(onClick = {
-                                runCatching {
-                                    startActivity(
-                                        Intent().setClassName(
-                                            packageName,
-                                            "com.amuka.alarm.spikes.SpikeActivity",
-                                        ),
-                                    )
-                                }
-                            }) { Text("Spike A harness") }
+                            OutlinedButton(
+                                onClick = {
+                                    runCatching {
+                                        startActivity(
+                                            Intent().setClassName(
+                                                packageName,
+                                                "com.amuka.alarm.spikes.SpikeActivity",
+                                            ),
+                                        )
+                                    }
+                                },
+                                modifier = Modifier.padding(16.dp),
+                            ) { Text("Spike A harness") }
                         }
                     }
                 }
