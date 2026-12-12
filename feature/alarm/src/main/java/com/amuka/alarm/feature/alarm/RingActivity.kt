@@ -41,6 +41,12 @@ import com.amuka.alarm.feature.alarm.ui.SuccessScreen
 import com.amuka.alarm.feature.missions.vision.qr.QrCameraController
 import com.amuka.alarm.feature.missions.vision.qr.QrMission
 import com.amuka.alarm.feature.missions.vision.qr.QrMissionScreen
+import com.amuka.alarm.feature.missions.vision.face.FaceCameraController
+import com.amuka.alarm.feature.missions.vision.face.FaceMission
+import com.amuka.alarm.feature.missions.vision.face.FaceMissionScreen
+import com.amuka.alarm.feature.missions.vision.pose.PoseCameraController
+import com.amuka.alarm.feature.missions.vision.pose.DanceMission
+import com.amuka.alarm.feature.missions.vision.pose.DanceMissionScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -58,6 +64,8 @@ class RingActivity : ComponentActivity() {
     private var alarmLabel by mutableStateOf("Alarm")
     private var alarmTime by mutableStateOf("")
     private lateinit var qrController: QrCameraController
+    private lateinit var faceController: FaceCameraController
+    private lateinit var poseController: PoseCameraController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setShowWhenLocked(true)
@@ -82,6 +90,8 @@ class RingActivity : ComponentActivity() {
                 return@launch
             }
             qrController = QrCameraController(this@RingActivity)
+            faceController = FaceCameraController(this@RingActivity)
+            poseController = PoseCameraController(this@RingActivity)
             val qrSpots = QrSpotRepository(db.qrRegistrationDao())
             val registry = MissionRegistry()
                 .register(MathMission())
@@ -91,6 +101,18 @@ class RingActivity : ComponentActivity() {
                         source = qrController,
                         match = { payload, spot -> qrSpots.match(payload)?.label },
                         hasPermission = { qrController.permissionGranted },
+                    ),
+                )
+                .register(
+                    FaceMission(
+                        source = faceController,
+                        hasPermission = { faceController.permissionGranted },
+                    ),
+                )
+                .register(
+                    DanceMission(
+                        source = poseController,
+                        hasPermission = { poseController.permissionGranted },
                     ),
                 )
             val r = MissionRunner(
@@ -131,6 +153,8 @@ class RingActivity : ComponentActivity() {
                         alarmTime = alarmTime,
                         extraScreens = mapOf(
                             "qr" to { ctx, m -> QrMissionScreen(ctx, qrController, m) },
+                            "face" to { ctx, m -> FaceMissionScreen(ctx, faceController, m) },
+                            "dance" to { ctx, m -> DanceMissionScreen(ctx, poseController, m) },
                         ),
                     )
                     else -> RingScreen(

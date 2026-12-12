@@ -46,4 +46,5 @@ dependencies {
     implementation(libs.mlkit.pose.detection)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }

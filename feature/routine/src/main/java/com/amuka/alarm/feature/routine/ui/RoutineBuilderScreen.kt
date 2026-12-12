@@ -59,7 +59,7 @@ private data class EditableStep(
     val params: SnapshotStateMap<String, Any?>,
 )
 
-private val STEP_TYPES = listOf("math", "steps", "qr")
+private val STEP_TYPES = listOf("math", "steps", "qr", "face", "dance")
 
 @Composable
 fun RoutineBuilderScreen(
@@ -242,6 +242,8 @@ private fun stepSummary(step: EditableStep): String {
         "math" -> "${p.int("problems", 3)} problems · ${p.str("difficulty", "medium")}"
         "steps" -> "${p.int("steps", 30)} steps · ${p.int("timeoutSec", 300)}s limit"
         "qr" -> p.str("spot", "").ifBlank { "any registered spot" }
+        "face" -> "${p.int("challenges", 2)} challenges · ${p.int("consecFrames", 8)}-frame hold"
+        "dance" -> "${p.int("durationSec", 30)}s of movement · ${p.int("timeoutSec", 300)}s limit"
         else -> step.params.entries.joinToString { "${it.key}=${it.value}" }
     }
 }
@@ -250,6 +252,8 @@ private fun defaultParams(type: String): Map<String, Any?> = when (type) {
     "math" -> mapOf("problems" to 3, "difficulty" to "medium")
     "steps" -> mapOf("steps" to 30, "timeoutSec" to 300)
     "qr" -> mapOf("timeoutSec" to 180)
+    "face" -> mapOf("challenges" to 2, "consecFrames" to 8, "timeoutSec" to 180)
+    "dance" -> mapOf("durationSec" to 30, "timeoutSec" to 300)
     else -> emptyMap()
 }
 
@@ -350,6 +354,58 @@ private fun StepConfigDialog(
                                 color = MaterialTheme.colorScheme.error,
                             )
                         }
+                    }
+                    "face" -> {
+                        val count = rememberSliderState(
+                            value = (step.params["challenges"] as? Number)?.toFloat() ?: 2f,
+                            trackRange = 1f..3f,
+                        )
+                        val consec = rememberSliderState(
+                            value = (step.params["consecFrames"] as? Number)?.toFloat() ?: 8f,
+                            trackRange = 4f..20f,
+                        )
+                        LaunchedEffect(count.value) {
+                            step.params["challenges"] = count.value.roundToInt()
+                        }
+                        LaunchedEffect(consec.value) {
+                            step.params["consecFrames"] = consec.value.roundToInt()
+                        }
+                        Text("Challenges: ${count.value.roundToInt()}")
+                        Slider(
+                            state = count,
+                            onValueChange = { count.value = it.roundToInt().toFloat() },
+                        )
+                        Text("Hold frames per challenge: ${consec.value.roundToInt()}")
+                        Slider(
+                            state = consec,
+                            onValueChange = { consec.value = it.roundToInt().toFloat() },
+                        )
+                    }
+                    "dance" -> {
+                        val duration = rememberSliderState(
+                            value = (step.params["durationSec"] as? Number)?.toFloat() ?: 30f,
+                            trackRange = 10f..120f,
+                        )
+                        val timeout = rememberSliderState(
+                            value = (step.params["timeoutSec"] as? Number)?.toFloat() ?: 300f,
+                            trackRange = 60f..600f,
+                        )
+                        LaunchedEffect(duration.value) {
+                            step.params["durationSec"] = duration.value.roundToInt()
+                        }
+                        LaunchedEffect(timeout.value) {
+                            step.params["timeoutSec"] = timeout.value.roundToInt()
+                        }
+                        Text("Movement required: ${duration.value.roundToInt()}s")
+                        Slider(
+                            state = duration,
+                            onValueChange = { duration.value = it.roundToInt().toFloat() },
+                        )
+                        Text("Time limit: ${timeout.value.roundToInt()}s")
+                        Slider(
+                            state = timeout,
+                            onValueChange = { timeout.value = it.roundToInt().toFloat() },
+                        )
                     }
                     else -> Text("No options for this step type.")
                 }
