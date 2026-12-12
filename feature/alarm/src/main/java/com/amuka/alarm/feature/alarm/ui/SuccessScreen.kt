@@ -21,10 +21,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.Streaks
+import com.amuka.alarm.feature.alarm.R
 import com.amuka.alarm.core.data.local.AlarmEventEntity
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.designsystem.components.PrimaryButton
@@ -66,31 +68,31 @@ fun SuccessScreen(
             Text("✓", style = MaterialTheme.typography.displayLarge,
                 color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(8.dp))
-            Text("You're up", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.success_header), style = MaterialTheme.typography.headlineMedium)
             event?.let { e ->
                 Spacer(Modifier.height(8.dp))
                 Text(
                     buildString {
-                        append("Routine took ${formatDuration(e.durationMs)}")
-                        if (e.outcome == "FALLBACK") append(" (backup task)")
+                        append(stringResource(R.string.success_routine_duration, formatDuration(e.durationMs)))
+                        if (e.outcome == "FALLBACK") append(stringResource(R.string.success_backup_suffix))
                     },
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Spacer(Modifier.height(24.dp))
-            Text("STREAK", style = MaterialTheme.typography.labelMedium,
+            Text(stringResource(R.string.success_streak_label), style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(
-                if (streak == 1) "1 day" else "$streak days",
+                if (streak == 1) stringResource(R.string.success_streak_one)
+                else stringResource(R.string.success_streak_many, streak),
                 style = MaterialTheme.typography.headlineSmall,
             )
             Spacer(Modifier.height(8.dp))
+            val weekDesc = stringResource(R.string.success_week_description, dots.count { it })
             Row(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.semantics {
-                    contentDescription = "Last 7 days: ${dots.count { it }} days completed"
-                },
+                modifier = Modifier.semantics { contentDescription = weekDesc },
             ) {
                 dots.forEach { counted ->
                     Surface(
@@ -102,7 +104,7 @@ fun SuccessScreen(
                 }
             }
             Spacer(Modifier.height(32.dp))
-            PrimaryButton(text = "Start my day", onClick = onDone)
+            PrimaryButton(text = stringResource(R.string.success_start_day), onClick = onDone)
         }
     }
 }

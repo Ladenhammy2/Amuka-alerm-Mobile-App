@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ring_alarm_label">ALARM – %1$s</string>
+    <string name="ring_finish_steps">Finish %1$d step(s) to switch me off</string>
+    <string name="ring_switching_backup">Switching to backup task…</string>
+    <string name="ring_mission_failed">Mission failed</string>
+    <string name="ring_mission_failed_reason">%1$s: %2$s</string>
+    <string name="ring_emergency_dismiss">Emergency dismiss</string>
+    <string name="ring_emergency_confirm_title">Emergency dismiss?</string>
+    <string name="ring_emergency_confirm_body">This stops the alarm without finishing the routine. It\'s counted in your stats.</string>
+    <string name="ring_dismiss_alarm">Dismiss alarm</string>
+    <string name="ring_keep_going">Keep going</string>
+    <string name="ring_cant_do">I can\'t do this now</string>
+    <string name="ring_done">Done — waking up!</string>
+    <string name="ring_preparing">Preparing missions…</string>
+    <string name="ring_step_state_done">done</string>
+    <string name="ring_step_state_current">current</string>
+    <string name="ring_step_state_upcoming">upcoming</string>
+    <string name="mission_generic">Mission: %1$s</string>
+</resources>

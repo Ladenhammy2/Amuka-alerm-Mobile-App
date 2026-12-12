@@ -24,12 +24,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.NextTrigger
 import com.amuka.alarm.core.data.local.AlarmEntity
+import com.amuka.alarm.feature.alarm.R
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.data.repository.AlarmRepository
 import com.amuka.alarm.core.designsystem.components.PrimaryButton
@@ -59,18 +61,18 @@ fun AlarmListScreen(
 
     Column(modifier.fillMaxSize().padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Alarms", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.alarms_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.weight(1f))
-            TextButton(onClick = onSetup) { Text("Setup") }
-            TextButton(onClick = onHistory) { Text("History") }
-            TextButton(onClick = onSettings) { Text("Settings") }
+            TextButton(onClick = onSetup) { Text(stringResource(R.string.nav_setup)) }
+            TextButton(onClick = onHistory) { Text(stringResource(R.string.nav_history)) }
+            TextButton(onClick = onSettings) { Text(stringResource(R.string.nav_settings)) }
         }
         Spacer(Modifier.height(8.dp))
 
         if (showExactAlarmHint) {
             SectionCard {
                 Text(
-                    "Exact-alarm permission is off — this alarm can't fire.",
+                    stringResource(R.string.alarms_exact_alarm_hint),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.error,
                 )
@@ -89,7 +91,7 @@ fun AlarmListScreen(
 
         if (alarms.isEmpty()) {
             Text(
-                "No alarms yet — add your first wake-up.",
+                stringResource(R.string.alarms_empty),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(vertical = 24.dp),
@@ -121,22 +123,24 @@ fun AlarmListScreen(
                 )
             }
         }
-        PrimaryButton(text = "+ New alarm", onClick = onAdd)
+        PrimaryButton(text = stringResource(R.string.alarms_new), onClick = onAdd)
     }
 }
 
 @Composable
 private fun AlarmCard(alarm: AlarmEntity, onClick: () -> Unit, onToggle: (Boolean) -> Unit) {
     val time = "%02d:%02d".format(alarm.hour, alarm.minute)
+    val days = alarmDays(alarm.daysMask)
+    val cardDesc = if (alarm.label.isNotBlank()) {
+        stringResource(R.string.alarm_card_description_labeled, time, days, alarm.label)
+    } else {
+        stringResource(R.string.alarm_card_description, time, days)
+    }
+    val toggleDesc = stringResource(R.string.alarm_enable_toggle, time)
     SectionCard(
         modifier = Modifier
             .clickable(onClick = onClick)
-            .semantics {
-                contentDescription =
-                    "Alarm $time, ${alarmDays(alarm.daysMask)}" +
-                    (if (alarm.label.isNotBlank()) ", ${alarm.label}" else "") +
-                    ". Double-tap to edit."
-            },
+            .semantics { contentDescription = cardDesc },
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -160,14 +164,15 @@ private fun AlarmCard(alarm: AlarmEntity, onClick: () -> Unit, onToggle: (Boolea
             Switch(
                 checked = alarm.enabled,
                 onCheckedChange = { onToggle(it) },
-                modifier = Modifier.semantics { contentDescription = "Enable alarm $time" },
+                modifier = Modifier.semantics { contentDescription = toggleDesc },
             )
         }
     }
 }
 
+@Composable
 private fun alarmDays(mask: Int): String =
-    if (mask == 0) "Once"
+    if (mask == 0) stringResource(R.string.alarm_days_once)
     else NextTrigger.daysOf(mask)
         .sortedBy { it.value }
         .joinToString(" ") { it.name.take(3) }

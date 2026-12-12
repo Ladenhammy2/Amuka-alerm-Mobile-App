@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarms_title">Alarms</string>
+    <string name="nav_setup">Setup</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="alarms_exact_alarm_hint">Exact-alarm permission is off — this alarm can\'t fire.</string>
+    <string name="alarms_empty">No alarms yet — add your first wake-up.</string>
+    <string name="alarms_new">+ New alarm</string>
+    <string name="alarm_card_description">Alarm %1$s, %2$s. Double-tap to edit.</string>
+    <string name="alarm_card_description_labeled">Alarm %1$s, %2$s, %3$s. Double-tap to edit.</string>
+    <string name="alarm_enable_toggle">Enable alarm %1$s</string>
+    <string name="alarm_days_once">Once</string>
+
+    <string name="success_header">You\'re up</string>
+    <string name="success_routine_duration">Routine took %1$s</string>
+    <string name="success_backup_suffix"> (backup task)</string>
+    <string name="success_streak_label">STREAK</string>
+    <string name="success_streak_one">1 day</string>
+    <string name="success_streak_many">%1$d days</string>
+    <string name="success_week_description">Last 7 days: %1$d days completed</string>
+    <string name="success_start_day">Start my day</string>
+</resources>
