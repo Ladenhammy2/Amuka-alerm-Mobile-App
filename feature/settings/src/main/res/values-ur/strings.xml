@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">ترتیبات</string>
+    <string name="new_alarm_defaults">نئے الارم کی ڈیفالٹ اقدار</string>
+    <string name="tone_label">آواز</string>
+    <string name="pick_default_tone">ڈیفالٹ آواز منتخب کریں (سسٹم)</string>
+    <string name="change_default_tone">ڈیفالٹ آواز بدلیں</string>
+    <string name="reset_system_default">سسٹم ڈیفالٹ پر واپس</string>
+    <string name="auto_dismiss_min">%1$d منٹ بعد خودکار بند</string>
+    <string name="volume_ramp_s">آواز میں اضافہ %1$d سیکنڈ</string>
+    <string name="reliability_section">قابلِ اعتماد</string>
+    <string name="watchdog_title">رِنگ واچ ڈاگ</string>
+    <string name="watchdog_subtitle">الارم کے دوران ایپ بند ہو جائے تو گھنٹی دوبارہ شروع کرے</string>
+    <string name="fallback_title">جب مشن نہ چل سکے</string>
+    <string name="fallback_subtitle">وہ بیک اپ کام منتخب کریں جو پھر بھی آپ کو اٹھا دے۔</string>
+    <string name="fallback_math">ریاضی ×3</string>
+    <string name="fallback_steps">100 قدم</string>
+    <string name="accessibility_section">رسائی</string>
+    <string name="vibrate_title">بجنے پر وائبریٹ</string>
+    <string name="vibrate_subtitle">الارم اسٹریم پر ہیپٹک پیٹرن</string>
+    <string name="voice_title">صوتی اعلانات</string>
+    <string name="voice_subtitle">مشنز کے دوران مراحل کے اعلانات پڑھ کر سنائے</string>
+    <string name="data_section">ڈیٹا</string>
+    <string name="share_diagnostics_title">تشخیصی معلومات شیئر کریں</string>
+    <string name="share_diagnostics_subtitle">گمنام کریش + اعتبار رپورٹس</string>
+    <string name="export">ایکسپورٹ</string>
+    <string name="action_import">امپورٹ</string>
+    <string name="delete_all_data">تمام مقامی ڈیٹا حذف کریں</string>
+    <string name="delete_all_title">تمام مقامی ڈیٹا حذف کریں؟</string>
+    <string name="delete_all_body">الارم، روٹین، QR مقامات، ریکارڈ اور ترتیبات مستقل طور پر ہٹا دی جائیں گی۔ یہ واپس نہیں ہو سکتا۔</string>
+    <string name="delete_everything">سب کچھ حذف کریں</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="back">واپس</string>
+    <string name="exported_fmt">%1$d الارم ایکسپورٹ ہوئے</string>
+    <string name="export_failed">ایکسپورٹ ناکام: %1$s</string>
+    <string name="imported_fmt">%1$d الارم امپورٹ ہوئے</string>
+    <string name="import_failed">امپورٹ ناکام: %1$s</string>
+    <string name="data_deleted">تمام مقامی ڈیٹا حذف ہو گیا</string>
+    <string name="default_routine_name">جاگ جاؤ</string>
+</resources>

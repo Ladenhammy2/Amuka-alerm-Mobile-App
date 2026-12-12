@@ -7,3 +7,13 @@ plugins {
     alias(libs.plugins.gms.services) apply false
     alias(libs.plugins.firebase.crashlytics) apply false
 }
+
+// T-0105: project lint checks (no destructive Room fallback, no image logging)
+// run on every Android module — jar lives in :checks.
+subprojects {
+    listOf("com.android.library", "com.android.application").forEach { pluginId ->
+        plugins.withId(pluginId) {
+            dependencies.add("lintChecks", project(":checks"))
+        }
+    }
+}

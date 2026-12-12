@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Dib u noqo</string>
+    <string name="history_title">Taariikh</string>
+    <string name="streak_section">Xusul</string>
+    <string name="streak_one_day">1 maalin</string>
+    <string name="streak_days">%1$d maalmood</string>
+    <string name="stats_window_title">%1$d maalmood ee la soo dhaafay</string>
+    <string name="stat_on_time">Waqtigii</string>
+    <string name="stat_no_data">xog ma jirto</string>
+    <string name="stat_completed">Dhammaystiran</string>
+    <string name="stat_fallback">Beddel</string>
+    <string name="stat_emergency_off">Demin degdeg ah</string>
+    <string name="stat_other">Kale</string>
+    <string name="stat_missed_count">%1$d moogaantay</string>
+    <string name="stat_dismissed_count">%1$d la joojiyay</string>
+    <string name="stat_pending_count">%1$d sugitaan</string>
+    <string name="stat_dropoff">Ka tegid</string>
+    <string name="stat_dropoff_step">tallaabo %1$d: %2$d</string>
+    <string name="filter_all">Dhammaan</string>
+    <string name="outcome_done">Dhammaystiran</string>
+    <string name="outcome_fallback">Beddel</string>
+    <string name="outcome_emergency">Degdeg</string>
+    <string name="outcome_missed">Moogaantay</string>
+    <string name="outcome_dismissed">La joojiyay</string>
+    <string name="outcome_ringing">Garaacaya</string>
+    <string name="today">Maanta</string>
+    <string name="yesterday">Shalay</string>
+    <string name="default_alarm_label">Alaarm</string>
+    <string name="event_row_detail">qaatay %1$ds · %2$d tallaabo la dhammeeyay</string>
+</resources>

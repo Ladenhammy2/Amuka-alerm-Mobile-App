@@ -31,6 +31,28 @@ are gated on its existence, so builds stay green without it. To activate
 Crashlytics: create a Firebase project (app id `com.amuka.alarm`), drop the
 file into `app/`. User action required.
 
+## Release signing (T-0104)
+
+Create `keystore.properties` at the project root with `storeFile`, `storePassword`,
+`keyAlias`, `keyPassword` — the `release` signing config activates automatically.
+File + `*.keystore`/`*.jks` are git-ignored; without it release builds stay unsigned.
+
+## Lint checks (:checks)
+
+Custom detectors in `:checks` (lint-api 32.5.3, jar via `Lint-Registry-v2` manifest),
+auto-wired to every Android module via root `lintChecks` in `build.gradle.kts`:
+`DestructiveRoomMigration` (no `fallbackToDestructiveMigration*`) and
+`ImagePayloadLogged` (no Bitmap/Image/ImageProxy/InputImage in log calls).
+`PropertyEscape` is disabled in :app (local.properties is machine-local).
+
+## i18n
+
+Locales: ar, es, so, ur, b+zh+Hans across feature modules (T-1302). Debug builds
+enable `isPseudoLocalesEnabled` (en-XA/ar-XB available). Math keypad/problem
+digits localize via `core:common/LocalizedDigits` — keys submit ASCII, display
+only is localized. `FeatureFlags` (core:common) holds debug tuning knobs per
+plan §03.10.
+
 ## Room
 
 `local_event` table live in `core:data` (`AmukaDatabase`, `EventStore`).

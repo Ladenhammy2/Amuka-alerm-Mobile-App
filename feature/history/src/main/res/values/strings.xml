@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Back</string>
+    <string name="history_title">History</string>
+    <string name="streak_section">Streak</string>
+    <string name="streak_one_day">1 day</string>
+    <string name="streak_days">%1$d days</string>
+    <string name="stats_window_title">Last %1$d days</string>
+    <string name="stat_on_time">On-time</string>
+    <string name="stat_no_data">no data</string>
+    <string name="stat_completed">Completed</string>
+    <string name="stat_fallback">Fallback</string>
+    <string name="stat_emergency_off">Emergency off</string>
+    <string name="stat_other">Other</string>
+    <string name="stat_missed_count">%1$d missed</string>
+    <string name="stat_dismissed_count">%1$d dismissed</string>
+    <string name="stat_pending_count">%1$d pending</string>
+    <string name="stat_dropoff">Drop-off</string>
+    <string name="stat_dropoff_step">step %1$d: %2$d</string>
+    <string name="filter_all">All</string>
+    <string name="outcome_done">Done</string>
+    <string name="outcome_fallback">Fallback</string>
+    <string name="outcome_emergency">Emergency</string>
+    <string name="outcome_missed">Missed</string>
+    <string name="outcome_dismissed">Dismissed</string>
+    <string name="outcome_ringing">Ringing</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="default_alarm_label">Alarm</string>
+    <string name="event_row_detail">took %1$ds · %2$d step(s) done</string>
+</resources>

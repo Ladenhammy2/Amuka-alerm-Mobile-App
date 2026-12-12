@@ -18,6 +18,7 @@ import android.os.VibratorManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.amuka.alarm.core.data.EventNames
 import com.amuka.alarm.core.data.EventStore
 import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AlarmOutcome
@@ -26,12 +27,15 @@ import com.amuka.alarm.core.data.repository.AlarmRepository
 import com.amuka.alarm.core.data.repository.RunRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import com.amuka.alarm.core.common.FeatureFlags
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 /**
  * mediaPlayback FGS: the ringing authority. Posts the FSI to RingActivity,
@@ -52,6 +56,7 @@ class RingService : Service() {
     private var vibrator: Vibrator? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var ceilingJob: Job? = null
+    private var tickerJob: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -80,7 +85,9 @@ class RingService : Service() {
         )
         startAudio()
         startVibration()
+        RingUiState.onServiceStarted()
         ceilingJob = scope.launch { guardThenCeiling(alarmId) }
+        tickerJob = scope.launch { repostLoop(alarmId) }
         return START_STICKY
     }
 
@@ -89,13 +96,27 @@ class RingService : Service() {
      * thread; the ceiling is measured from the live run's start (or now —
      * RingActivity may not have written the run row yet).
      */
-    private suspend fun guardThenCeiling(alarmId: Long) = withContext(Dispatchers.IO) {
+    private suspend fun guardThenCeiling(rawAlarmId: Long) = withContext(Dispatchers.IO) {
         val db = AmukaDatabase.getInstance(this@RingService)
         val active = db.alarmRunDao().active()
+        // START_STICKY restart arrives with a null intent — adopt the persisted
+        // run's alarmId (T-0504). No run and no alarmId → nothing to ring for.
+        var alarmId = rawAlarmId
+        if (alarmId <= 0) {
+            if (active == null) {
+                withContext(Dispatchers.Main) { stopSelf() }
+                return@withContext
+            }
+            alarmId = active.alarmId
+            withContext(Dispatchers.Main) {
+                getSystemService(NotificationManager::class.java)
+                    .notify(NOTIFICATION_ID, buildNotification(alarmId))
+            }
+        }
         if (active != null && active.alarmId != alarmId) {
             SettingsStore(this@RingService).enqueueAlarm(alarmId)
             EventStore(db.localEventDao()).log(
-                "alarm_queued",
+                EventNames.ALARM_QUEUED,
                 """{"alarmId":$alarmId,"activeAlarmId":${active.alarmId}}""",
             )
             withContext(Dispatchers.Main) { stopSelf() }
@@ -110,6 +131,30 @@ class RingService : Service() {
         withContext(Dispatchers.Main) { stopSelf() }
     }
 
+    /**
+     * T-0503: 15 s ticker. If the ring UI stays absent past 45 s (dismissed,
+     * killed, or FSI suppressed), re-post the notification to re-fire its
+     * full-screen intent and make sure audio is still looping — cooldown one
+     * re-post per 60 s so a determined suppressor doesn't get spammed.
+     */
+    private var lastRepostAt = 0L
+
+    private suspend fun repostLoop(alarmId: Long) {
+        while (true) {
+            delay(TICK_MS)
+            val absent = RingUiState.absentFor() ?: continue
+            if (absent > FeatureFlags.watchdogAbsentRepostMs &&
+                System.currentTimeMillis() - lastRepostAt > RingUiState.REPOST_COOLDOWN_MS
+            ) {
+                lastRepostAt = System.currentTimeMillis()
+                getSystemService(NotificationManager::class.java)
+                    .notify(NOTIFICATION_ID, buildNotification(alarmId))
+                if (player?.isPlaying != true) startAudio()
+                Timber.w("re-posted ring FSI (UI absent %d ms)", absent)
+            }
+        }
+    }
+
     private suspend fun writeEmergencyOff(alarmId: Long) = withContext(Dispatchers.IO) {
         if (alarmId <= 0) return@withContext
         val db = AmukaDatabase.getInstance(this@RingService)
@@ -118,7 +163,7 @@ class RingService : Service() {
         db.alarmRunDao().active()
             ?.takeIf { it.alarmId == alarmId }
             ?.let { RunRepository(db.alarmRunDao()).finish(it.runId) }
-        EventStore(db.localEventDao()).log("emergency_off", """{"alarmId":$alarmId}""")
+        EventStore(db.localEventDao()).log(EventNames.EMERGENCY_OFF, """{"alarmId":$alarmId}""")
     }
 
     /**
@@ -136,7 +181,7 @@ class RingService : Service() {
         val events = EventStore(db.localEventDao())
         val windowMs = (queued?.emergencyOffMinutes ?: DEFAULT_EMERGENCY_MIN) * 60_000L
         if (queued != null && System.currentTimeMillis() - queuedAt <= windowMs) {
-            events.log("alarm_dequeued", """{"alarmId":$queuedId}""")
+            events.log(EventNames.ALARM_DEQUEUED, """{"alarmId":$queuedId}""")
             ContextCompat.startForegroundService(
                 this,
                 Intent(this, RingService::class.java)
@@ -146,7 +191,7 @@ class RingService : Service() {
         } else {
             AlarmRepository(db.alarmDao(), db.alarmEventDao())
                 .completeLatest(queuedId, AlarmOutcome.MISSED)
-            events.log("alarm_missed_overlap", """{"alarmId":$queuedId}""")
+            events.log(EventNames.ALARM_MISSED_OVERLAP, """{"alarmId":$queuedId}""")
         }
     }
 
@@ -154,7 +199,11 @@ class RingService : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL_ID) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Alarms", NotificationManager.IMPORTANCE_HIGH),
+                NotificationChannel(
+                    CHANNEL_ID,
+                    getString(R.string.notif_channel_alarms),
+                    NotificationManager.IMPORTANCE_HIGH,
+                ),
             )
         }
     }
@@ -169,8 +218,8 @@ class RingService : Service() {
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("Amuka alarm")
-            .setContentText("Alarm ringing")
+            .setContentTitle(getString(R.string.notif_title))
+            .setContentText(getString(R.string.notif_ringing))
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setOngoing(true)
@@ -204,13 +253,19 @@ class RingService : Service() {
             @Suppress("DEPRECATION")
             getSystemService(Vibrator::class.java)
         }
-        vibrator?.vibrate(
-            VibrationEffect.createWaveform(longArrayOf(0, 500, 500), 0),
-        )
+        // Respect the accessibility toggle (T-1101).
+        scope.launch {
+            if (SettingsStore(this@RingService).hapticsOnRing.first()) {
+                vibrator?.vibrate(
+                    VibrationEffect.createWaveform(longArrayOf(0, 500, 500), 0),
+                )
+            }
+        }
     }
 
     override fun onDestroy() {
         ceilingJob?.cancel()
+        tickerJob?.cancel()
         player?.runCatching { stop(); release() }
         player = null
         vibrator?.cancel()
@@ -228,5 +283,6 @@ class RingService : Service() {
         private const val CHANNEL_ID = "alarm_channel"
         private const val NOTIFICATION_ID = 1
         private const val DEFAULT_EMERGENCY_MIN = 10
+        private const val TICK_MS = 15_000L
     }
 }

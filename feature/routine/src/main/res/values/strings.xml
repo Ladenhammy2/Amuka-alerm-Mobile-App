@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Back</string>
+    <string name="edit_routine_title">Edit routine</string>
+    <string name="routine_name_label">Routine name</string>
+    <string name="add_step">+ Add step</string>
+    <string name="add_step_title">Add step</string>
+    <string name="save_routine">Save routine</string>
+    <string name="done">Done</string>
+    <string name="exertion_title">Physical movement</string>
+    <string name="exertion_warning">"%1$s" steps ask your body to move. Skip this type if exertion isn\'t safe for you — the seated and non-physical missions still get you up.</string>
+    <string name="got_it">Got it</string>
+    <string name="step_move_up">Move step up</string>
+    <string name="step_move_down">Move step down</string>
+    <string name="step_remove">Remove step</string>
+
+    <string name="step_math">Math problems</string>
+    <string name="step_steps">Walk steps</string>
+    <string name="step_qr">Scan QR spot</string>
+    <string name="step_face">Face check</string>
+    <string name="step_dance">Dance</string>
+    <string name="step_seated">Seated move</string>
+
+    <string name="step_row_fmt">%1$d. %2$s</string>
+    <string name="summary_math">%1$d problems · %2$s</string>
+    <string name="summary_steps">%1$d steps · %2$ds limit</string>
+    <string name="summary_qr_any">any registered spot</string>
+    <string name="summary_face">%1$d challenges · %2$d-frame hold</string>
+    <string name="summary_movement">%1$ds of movement · %2$ds limit</string>
+
+    <string name="cfg_problems">Problems: %1$d</string>
+    <string name="cfg_difficulty">Difficulty</string>
+    <string name="diff_easy">Easy</string>
+    <string name="diff_medium">Medium</string>
+    <string name="diff_hard">Hard</string>
+    <string name="cfg_steps">Steps: %1$d</string>
+    <string name="cfg_time_limit">Time limit: %1$ds</string>
+    <string name="cfg_target_spot">Target spot</string>
+    <string name="cfg_any_spot">Any registered spot</string>
+    <string name="cfg_no_spots">No QR spots registered yet — any code you scan will be rejected.</string>
+    <string name="cfg_challenges">Challenges: %1$d</string>
+    <string name="cfg_hold_frames">Hold frames per challenge: %1$d</string>
+    <string name="cfg_movement_required">Movement required: %1$ds</string>
+    <string name="cfg_no_options">No options for this step type.</string>
+</resources>

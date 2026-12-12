@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">› واپس</string>
+    <string name="history_title">ریکارڈ</string>
+    <string name="streak_section">سلسلہ</string>
+    <string name="streak_one_day">۱ دن</string>
+    <string name="streak_days">%1$d دن</string>
+    <string name="stats_window_title">گزشتہ %1$d دن</string>
+    <string name="stat_on_time">وقت پر</string>
+    <string name="stat_no_data">کوئی ڈیٹا نہیں</string>
+    <string name="stat_completed">مکمل</string>
+    <string name="stat_fallback">بیک اپ</string>
+    <string name="stat_emergency_off">ہنگامی بندش</string>
+    <string name="stat_other">دیگر</string>
+    <string name="stat_missed_count">%1$d چھوٹ گئے</string>
+    <string name="stat_dismissed_count">%1$d خارج ہوئے</string>
+    <string name="stat_pending_count">%1$d زیر التواء</string>
+    <string name="stat_dropoff">تھیجانا</string>
+    <string name="stat_dropoff_step">مرحلہ %1$d: %2$d</string>
+    <string name="filter_all">تمام</string>
+    <string name="outcome_done">ہو گیا</string>
+    <string name="outcome_fallback">بیک اپ</string>
+    <string name="outcome_emergency">ہنگامی</string>
+    <string name="outcome_missed">چھوٹ گیا</string>
+    <string name="outcome_dismissed">خارج ہوا</string>
+    <string name="outcome_ringing">بج رہا ہے</string>
+    <string name="today">آج</string>
+    <string name="yesterday">کل</string>
+    <string name="default_alarm_label">الارم</string>
+    <string name="event_row_detail">%1$ds لگے · %2$d مرحلہ مکمل</string>
+</resources>

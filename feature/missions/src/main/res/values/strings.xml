@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ring_alarm_label">ALARM – %1$s</string>
+    <string name="ring_finish_steps">Finish %1$d step(s) to switch me off</string>
+    <string name="ring_switching_backup">Switching to backup task…</string>
+    <string name="ring_mission_failed">Mission failed</string>
+    <string name="ring_mission_failed_reason">%1$s: %2$s</string>
+    <string name="ring_emergency_dismiss">Emergency dismiss</string>
+    <string name="ring_emergency_confirm_title">Emergency dismiss?</string>
+    <string name="ring_emergency_confirm_body">This stops the alarm without finishing the routine. It\'s counted in your stats.</string>
+    <string name="ring_dismiss_alarm">Dismiss alarm</string>
+    <string name="ring_keep_going">Keep going</string>
+    <string name="ring_cant_do">I can\'t do this now</string>
+    <string name="ring_done">Done — waking up!</string>
+    <string name="ring_preparing">Preparing missions…</string>
+    <string name="ring_step_state_done">done</string>
+    <string name="ring_step_state_current">current</string>
+    <string name="ring_step_state_upcoming">upcoming</string>
+    <string name="mission_generic">Mission: %1$s</string>
+    <string name="step_row_fmt">%1$d. %2$s</string>
+
+    <string name="step_type_math">Math problems</string>
+    <string name="step_type_steps">Walk steps</string>
+    <string name="step_type_qr">Scan QR spot</string>
+    <string name="step_type_face">Face check</string>
+    <string name="step_type_dance">Dance</string>
+    <string name="step_type_seated">Seated move</string>
+
+    <string name="math_problem_count">Problem %1$d of %2$d</string>
+    <string name="math_tries_left">%1$d tries left</string>
+    <string name="math_last_try">Last try</string>
+
+    <string name="steps_title">Walk to dismiss</string>
+    <string name="steps_of">of %1$s steps</string>
+    <string name="steps_hint">Get up and move — the sensor counts real steps.</string>
+
+    <string name="tts_step_fmt">Step %1$d of %2$d: %3$s</string>
+    <string name="tts_switching">Switching to backup task</string>
+    <string name="tts_failed">Mission failed</string>
+</resources>

@@ -16,8 +16,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.feature.missions.MissionContext
+import com.amuka.alarm.feature.missions.R
 import com.amuka.alarm.feature.missions.steps.StepsUiState
 
 /** Steps mission screen: progress ring + live count. Mission self-completes. */
@@ -34,7 +36,7 @@ fun StepsMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text("Walk to dismiss", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.steps_title), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(32.dp))
         Box(contentAlignment = Alignment.Center) {
             CircularProgressIndicator(
@@ -48,7 +50,7 @@ fun StepsMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.displayMedium,
                 )
                 Text(
-                    "of ${state?.target ?: "…"} steps",
+                    stringResource(R.string.steps_of, state?.target?.toString() ?: "…"),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -56,7 +58,7 @@ fun StepsMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
         }
         Spacer(Modifier.height(32.dp))
         Text(
-            "Get up and move — the sensor counts real steps.",
+            stringResource(R.string.steps_hint),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

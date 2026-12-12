@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Dejinta</string>
+    <string name="new_alarm_defaults">Dejimaha alaarmka cusub</string>
+    <string name="tone_label">Cod</string>
+    <string name="pick_default_tone">Dooro codka caadiga ah (nidaamka)</string>
+    <string name="change_default_tone">Beddel codka caadiga ah</string>
+    <string name="reset_system_default">Ku celi nidaamka</string>
+    <string name="auto_dismiss_min">Si toos ah loo joojiyaa %1$d daqiiqo ka dib</string>
+    <string name="volume_ramp_s">Korodhka codka %1$d s</string>
+    <string name="reliability_section">Aaminnaad</string>
+    <string name="watchdog_title">Ilaaliyaha garaaca</string>
+    <string name="watchdog_subtitle">Dib u bilow garaaca haddii abka la xiro inta lagu jiro alaarmka</string>
+    <string name="fallback_title">Marka hawl la socoto ma shaqeyso</string>
+    <string name="fallback_subtitle">Dooro shuqulka beddelka ee weli ku kiciya.</string>
+    <string name="fallback_math">Xisaab ×3</string>
+    <string name="fallback_steps">100 tallaabo</string>
+    <string name="accessibility_section">Helitaan</string>
+    <string name="vibrate_title">Gariir inta uu garaacayo</string>
+    <string name="vibrate_subtitle">Qaab gariir oo ku socda kanaalka alaarmka</string>
+    <string name="voice_title">Fariinta codka</string>
+    <string name="voice_subtitle">Aqri ku dhawaaqista tallaabooyinka inta lagu jiro hawshaha</string>
+    <string name="data_section">Xog</string>
+    <string name="share_diagnostics_title">La wadaag baaritaanka</string>
+    <string name="share_diagnostics_subtitle">Warbixinno qarsoodi ah oo cilad + aaminnaad</string>
+    <string name="export">Dhoofin</string>
+    <string name="action_import">Soo dejinta</string>
+    <string name="delete_all_data">Tirtir dhammaan xogta maxalliga ah</string>
+    <string name="delete_all_title">Tirtir dhammaan xogta maxalliga ah?</string>
+    <string name="delete_all_body">Alaarmada, hababka, meelaha QR, taariikhda iyo dejinta si joogto ah ayaa looga saaraa. Laga noqon maayo.</string>
+    <string name="delete_everything">Tirtir wax kasta</string>
+    <string name="cancel">Jooji</string>
+    <string name="back">Dib u noqo</string>
+    <string name="exported_fmt">%1$d alaarm ayaa la dhoofiyay</string>
+    <string name="export_failed">Dhoofintu way fashilantay: %1$s</string>
+    <string name="imported_fmt">%1$d alaarm ayaa la soo dejiyay</string>
+    <string name="import_failed">Soo dejintu way fashilantay: %1$s</string>
+    <string name="data_deleted">Dhammaan xogta maxalliga ah waa la tirtiray</string>
+    <string name="default_routine_name">Toosi</string>
+</resources>

@@ -26,9 +26,12 @@ class StepsMissionTest {
             assertTrue(result is MissionResult.Passed)
             assertEquals(1f, ctx.progress.value, 0.001f)
         }
-        kotlinx.coroutines.yield()
+        // The mission collects on an inner async — wait until it's actually
+        // subscribed (it publishes uiState for every emission, incl. baseline)
+        // before bumping the counter, or the baseline reads late.
+        var spins = 0
+        while (ctx.uiState.value == null && spins++ < 1000) kotlinx.coroutines.yield()
         counter.value = 1005
-        kotlinx.coroutines.yield()
         counter.value = 1012 // baseline 1000 -> walked 12 >= 10
         job.join()
     }

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ 返回</string>
+    <string name="edit_routine_title">编辑任务</string>
+    <string name="routine_name_label">任务名称</string>
+    <string name="add_step">+ 添加步骤</string>
+    <string name="add_step_title">添加步骤</string>
+    <string name="save_routine">保存任务</string>
+    <string name="done">完成</string>
+    <string name="exertion_title">身体活动</string>
+    <string name="exertion_warning">“%1$s”步骤需要你活动身体。如果运动对你不安全请跳过此类型 — 坐姿和非体力任务也能叫醒你。</string>
+    <string name="got_it">知道了</string>
+    <string name="step_move_up">步骤上移</string>
+    <string name="step_move_down">步骤下移</string>
+    <string name="step_remove">移除步骤</string>
+
+    <string name="step_math">数学题</string>
+    <string name="step_steps">走路步数</string>
+    <string name="step_qr">扫描 QR 地点</string>
+    <string name="step_face">面部检查</string>
+    <string name="step_dance">跳舞</string>
+    <string name="step_seated">坐姿运动</string>
+
+    <string name="step_row_fmt">%1$d. %2$s</string>
+    <string name="summary_math">%1$d 题 · %2$s</string>
+    <string name="summary_steps">%1$d 步 · 限时 %2$ds</string>
+    <string name="summary_qr_any">任意已注册地点</string>
+    <string name="summary_face">%1$d 个挑战 · 保持 %2$d 帧</string>
+    <string name="summary_movement">%1$ds 运动 · 限时 %2$ds</string>
+
+    <string name="cfg_problems">题数：%1$d</string>
+    <string name="cfg_difficulty">难度</string>
+    <string name="diff_easy">简单</string>
+    <string name="diff_medium">中等</string>
+    <string name="diff_hard">困难</string>
+    <string name="cfg_steps">步数：%1$d</string>
+    <string name="cfg_time_limit">时间限制：%1$ds</string>
+    <string name="cfg_target_spot">目标地点</string>
+    <string name="cfg_any_spot">任意已注册地点</string>
+    <string name="cfg_no_spots">还没有注册 QR 地点 — 扫任何码都会被拒绝。</string>
+    <string name="cfg_challenges">挑战数：%1$d</string>
+    <string name="cfg_hold_frames">每个挑战保持帧数：%1$d</string>
+    <string name="cfg_movement_required">所需运动时长：%1$ds</string>
+    <string name="cfg_no_options">此步骤类型没有选项。</string>
+</resources>

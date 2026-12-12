@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">设置</string>
+    <string name="new_alarm_defaults">新闹钟默认值</string>
+    <string name="tone_label">铃声</string>
+    <string name="pick_default_tone">选择默认铃声（系统默认）</string>
+    <string name="change_default_tone">更改默认铃声</string>
+    <string name="reset_system_default">恢复系统默认</string>
+    <string name="auto_dismiss_min">%1$d 分钟后自动关闭</string>
+    <string name="volume_ramp_s">音量渐强 %1$d 秒</string>
+    <string name="reliability_section">可靠性</string>
+    <string name="watchdog_title">响铃看门狗</string>
+    <string name="watchdog_subtitle">闹钟响铃期间应用被杀死时恢复响铃</string>
+    <string name="fallback_title">任务无法运行时</string>
+    <string name="fallback_subtitle">选择一个仍能叫醒你的备用任务。</string>
+    <string name="fallback_math">数学 ×3</string>
+    <string name="fallback_steps">100 步</string>
+    <string name="accessibility_section">无障碍</string>
+    <string name="vibrate_title">响铃时振动</string>
+    <string name="vibrate_subtitle">闹钟声道上的振动模式</string>
+    <string name="voice_title">语音提示</string>
+    <string name="voice_subtitle">任务期间播报步骤提示</string>
+    <string name="data_section">数据</string>
+    <string name="share_diagnostics_title">共享诊断信息</string>
+    <string name="share_diagnostics_subtitle">匿名崩溃和可靠性报告</string>
+    <string name="export">导出</string>
+    <string name="action_import">导入</string>
+    <string name="delete_all_data">删除所有本地数据</string>
+    <string name="delete_all_title">删除所有本地数据？</string>
+    <string name="delete_all_body">闹钟、任务、QR 地点、记录和设置将被永久删除，无法撤销。</string>
+    <string name="delete_everything">全部删除</string>
+    <string name="cancel">取消</string>
+    <string name="back">返回</string>
+    <string name="exported_fmt">已导出 %1$d 个闹钟</string>
+    <string name="export_failed">导出失败：%1$s</string>
+    <string name="imported_fmt">已导入 %1$d 个闹钟</string>
+    <string name="import_failed">导入失败：%1$s</string>
+    <string name="data_deleted">所有本地数据已删除</string>
+    <string name="default_routine_name">起床</string>
+</resources>

@@ -15,4 +15,16 @@ class EventStore(private val dao: LocalEventDao) {
     }
 
     suspend fun recent(limit: Int = 100) = dao.recent(limit)
+
+    /**
+     * Telemetry retention (GAP-20): local events are diagnostics, not history —
+     * drop everything older than [RETENTION_DAYS].
+     */
+    suspend fun purge(nowMs: Long = System.currentTimeMillis()) {
+        dao.purgeBefore(nowMs - RETENTION_DAYS * 86_400_000L)
+    }
+
+    companion object {
+        const val RETENTION_DAYS = 90L
+    }
 }

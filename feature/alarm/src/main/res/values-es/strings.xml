@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarms_title">Alarmas</string>
+    <string name="nav_setup">Configuración</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="alarms_exact_alarm_hint">El permiso de alarma exacta está desactivado: esta alarma no puede sonar.</string>
+    <string name="alarms_empty">Aún no hay alarmas — añade tu primer despertador.</string>
+    <string name="alarms_new">+ Nueva alarma</string>
+    <string name="alarm_card_description">Alarma %1$s, %2$s. Toca dos veces para editar.</string>
+    <string name="alarm_card_description_labeled">Alarma %1$s, %2$s, %3$s. Toca dos veces para editar.</string>
+    <string name="alarm_enable_toggle">Activar alarma %1$s</string>
+    <string name="alarm_days_once">Una vez</string>
+
+    <string name="success_header">Ya estás despierto</string>
+    <string name="success_routine_duration">La rutina duró %1$s</string>
+    <string name="success_backup_suffix"> (tarea de respaldo)</string>
+    <string name="success_streak_label">RACHA</string>
+    <string name="success_streak_one">1 día</string>
+    <string name="success_streak_many">%1$d días</string>
+    <string name="success_week_description">Últimos 7 días: %1$d días completados</string>
+    <string name="success_start_day">Empezar mi día</string>
+
+    <string name="back">‹ Atrás</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="alarm_delete_title">¿Eliminar esta alarma?</string>
+    <string name="alarm_new_title">Nueva alarma</string>
+    <string name="alarm_edit_title">Editar alarma</string>
+    <string name="exact_alarm_off_banner">El permiso de alarma exacta está desactivado: las alarmas no sonarán con precisión.</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="repeat_section">Repetir</string>
+    <string name="rings_once">Suena una vez</string>
+    <string name="rings_days">Suena %1$d día(s)/semana</string>
+    <string name="label_section">Etiqueta</string>
+    <string name="alarm_sound_section">Sonido de alarma</string>
+    <string name="choose_sound">Elegir sonido</string>
+    <string name="emergency_off_section">Apagado de emergencia</string>
+    <string name="auto_dismiss_min">Descarte automático tras %1$d min</string>
+    <string name="volume_ramp_s">El volumen aumenta en %1$d s</string>
+    <string name="routine_section">Rutina de despertar</string>
+    <string name="edit_routine">Editar rutina</string>
+    <string name="manage_qr_spots">Gestionar puntos QR</string>
+    <string name="enabled_label">Activada</string>
+    <string name="save_alarm">Guardar alarma</string>
+    <string name="default_alarm_label">Alarma</string>
+    <string name="default_routine_name">Despertar</string>
+    <string name="routine_summary_fmt">%1$s — %2$d paso(s): %3$s</string>
+    <string name="math_times_3">mates ×3</string>
+    <string name="tone_default">Predeterminado</string>
+
+    <string name="ring_fallback_header">ALARMA – %1$s</string>
+    <string name="ring_fallback_stop">Detener alarma</string>
+    <string name="ring_fallback_emergency">Descarte de emergencia</string>
+
+    <string name="notif_channel_alarms">Alarmas</string>
+    <string name="notif_title">Alarma Amuka</string>
+    <string name="notif_ringing">Alarma sonando</string>
+</resources>

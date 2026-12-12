@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ring_alarm_label">منبه – %1$s</string>
+    <string name="ring_finish_steps">أكمل %1$d خطوة لإيقاف المنبه</string>
+    <string name="ring_switching_backup">التبديل إلى المهمة الاحتياطية…</string>
+    <string name="ring_mission_failed">فشلت المهمة</string>
+    <string name="ring_mission_failed_reason">%1$s: %2$s</string>
+    <string name="ring_emergency_dismiss">تجاهل طارئ</string>
+    <string name="ring_emergency_confirm_title">تجاهل طارئ؟</string>
+    <string name="ring_emergency_confirm_body">يوقف هذا المنبه دون إكمال الروتين. ويُحسب في إحصائياتك.</string>
+    <string name="ring_dismiss_alarm">إيقاف المنبه</string>
+    <string name="ring_keep_going">واصل</string>
+    <string name="ring_cant_do">لا أستطيع الآن</string>
+    <string name="ring_done">تم — استيقاظ!</string>
+    <string name="ring_preparing">جارٍ تحضير المهام…</string>
+    <string name="ring_step_state_done">منجزة</string>
+    <string name="ring_step_state_current">حالية</string>
+    <string name="ring_step_state_upcoming">قادمة</string>
+    <string name="mission_generic">مهمة: %1$s</string>
+    <string name="step_row_fmt">%1$d. %2$s</string>
+
+    <string name="step_type_math">مسائل رياضية</string>
+    <string name="step_type_steps">خطوات المشي</string>
+    <string name="step_type_qr">مسح موقع QR</string>
+    <string name="step_type_face">فحص الوجه</string>
+    <string name="step_type_dance">رقصة</string>
+    <string name="step_type_seated">حركة جالس</string>
+
+    <string name="math_problem_count">مسألة %1$d من %2$d</string>
+    <string name="math_tries_left">متبقية %1$d محاولات</string>
+    <string name="math_last_try">آخر محاولة</string>
+
+    <string name="steps_title">امشِ لإيقاف المنبه</string>
+    <string name="steps_of">من %1$s خطوة</string>
+    <string name="steps_hint">انهض وتحرك — المستشعر يعد خطوات حقيقية.</string>
+
+    <string name="tts_step_fmt">خطوة %1$d من %2$d: %3$s</string>
+    <string name="tts_switching">التبديل إلى المهمة الاحتياطية</string>
+    <string name="tts_failed">فشلت المهمة</string>
+</resources>

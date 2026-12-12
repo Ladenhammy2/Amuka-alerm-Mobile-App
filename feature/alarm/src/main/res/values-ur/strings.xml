@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarms_title">الارم</string>
+    <string name="nav_setup">سیٹ اپ</string>
+    <string name="nav_history">ریکارڈ</string>
+    <string name="nav_settings">ترتیبات</string>
+    <string name="alarms_exact_alarm_hint">عینک الارم کی اجازت بند ہے — یہ الارم نہیں بج سکتا۔</string>
+    <string name="alarms_empty">ابھی کوئی الارم نہیں — اپنا پہلا الارم شامل کریں۔</string>
+    <string name="alarms_new">+ نیا الارم</string>
+    <string name="alarm_card_description">الارم %1$s، %2$s۔ ترمیم کے لیے دو بار ٹیپ کریں۔</string>
+    <string name="alarm_card_description_labeled">الارم %1$s، %2$s، %3$s۔ ترمیم کے لیے دو بار ٹیپ کریں۔</string>
+    <string name="alarm_enable_toggle">الارم %1$s فعال کریں</string>
+    <string name="alarm_days_once">ایک بار</string>
+
+    <string name="success_header">آپ جاگ چکے ہیں</string>
+    <string name="success_routine_duration">روٹین میں %1$s لگے</string>
+    <string name="success_backup_suffix"> (بیک اپ کام)</string>
+    <string name="success_streak_label">مسلسل سلسلہ</string>
+    <string name="success_streak_one">۱ دن</string>
+    <string name="success_streak_many">%1$d دن</string>
+    <string name="success_week_description">گزشتہ ۷ دن: %1$d دن مکمل ہوئے</string>
+    <string name="success_start_day">اپنا دن شروع کریں</string>
+
+    <string name="back">› واپس</string>
+    <string name="delete">حذف کریں</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="alarm_delete_title">یہ الارم حذف کریں؟</string>
+    <string name="alarm_new_title">نیا الارم</string>
+    <string name="alarm_edit_title">الارم میں ترمیم</string>
+    <string name="exact_alarm_off_banner">عینک الارم کی اجازت بند ہے — الارم درست وقت پر نہیں بجے گا۔</string>
+    <string name="open_settings">ترتیبات کھولیں</string>
+    <string name="repeat_section">دہرائیں</string>
+    <string name="rings_once">ایک بار بجتا ہے</string>
+    <string name="rings_days">%1$d دن/ہفتہ بجتا ہے</string>
+    <string name="label_section">لیبل</string>
+    <string name="alarm_sound_section">الارم کی آواز</string>
+    <string name="choose_sound">آواز منتخب کریں</string>
+    <string name="emergency_off_section">ہنگامی بندش</string>
+    <string name="auto_dismiss_min">%1$d منٹ بعد خودکار بند</string>
+    <string name="volume_ramp_s">آواز %1$d سیکنڈ میں بڑھتی ہے</string>
+    <string name="routine_section">جاگنے کا روٹین</string>
+    <string name="edit_routine">روٹین میں ترمیم</string>
+    <string name="manage_qr_spots">QR مقامات کا نظم</string>
+    <string name="enabled_label">فعال</string>
+    <string name="save_alarm">الارم محفوظ کریں</string>
+    <string name="default_alarm_label">الارم</string>
+    <string name="default_routine_name">جاگ جاؤ</string>
+    <string name="routine_summary_fmt">%1$s — %2$d مرحلہ: %3$s</string>
+    <string name="math_times_3">ریاضی ×3</string>
+    <string name="tone_default">پہلے سے طے شدہ</string>
+
+    <string name="ring_fallback_header">الارم – %1$s</string>
+    <string name="ring_fallback_stop">الارم بند کریں</string>
+    <string name="ring_fallback_emergency">ہنگامی بند کریں</string>
+
+    <string name="notif_channel_alarms">الارم</string>
+    <string name="notif_title">Amuka الارم</string>
+    <string name="notif_ringing">الارم بج رہا ہے</string>
+</resources>

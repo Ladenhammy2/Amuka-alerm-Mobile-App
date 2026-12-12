@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarms_title">Alarms</string>
+    <string name="nav_setup">Setup</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="alarms_exact_alarm_hint">Exact-alarm permission is off — this alarm can\'t fire.</string>
+    <string name="alarms_empty">No alarms yet — add your first wake-up.</string>
+    <string name="alarms_new">+ New alarm</string>
+    <string name="alarm_card_description">Alarm %1$s, %2$s. Double-tap to edit.</string>
+    <string name="alarm_card_description_labeled">Alarm %1$s, %2$s, %3$s. Double-tap to edit.</string>
+    <string name="alarm_enable_toggle">Enable alarm %1$s</string>
+    <string name="alarm_days_once">Once</string>
+
+    <string name="success_header">You\'re up</string>
+    <string name="success_routine_duration">Routine took %1$s</string>
+    <string name="success_backup_suffix"> (backup task)</string>
+    <string name="success_streak_label">STREAK</string>
+    <string name="success_streak_one">1 day</string>
+    <string name="success_streak_many">%1$d days</string>
+    <string name="success_week_description">Last 7 days: %1$d days completed</string>
+    <string name="success_start_day">Start my day</string>
+
+    <string name="back">‹ Back</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="alarm_delete_title">Delete this alarm?</string>
+    <string name="alarm_new_title">New alarm</string>
+    <string name="alarm_edit_title">Edit alarm</string>
+    <string name="exact_alarm_off_banner">Exact-alarm permission is off — alarms can\'t fire precisely.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="repeat_section">Repeat</string>
+    <string name="rings_once">Rings once</string>
+    <string name="rings_days">Rings %1$d day(s)/week</string>
+    <string name="label_section">Label</string>
+    <string name="alarm_sound_section">Alarm sound</string>
+    <string name="choose_sound">Choose sound</string>
+    <string name="emergency_off_section">Emergency off</string>
+    <string name="auto_dismiss_min">Auto-dismiss after %1$d min</string>
+    <string name="volume_ramp_s">Volume ramps over %1$d s</string>
+    <string name="routine_section">Wake-up routine</string>
+    <string name="edit_routine">Edit routine</string>
+    <string name="manage_qr_spots">Manage QR spots</string>
+    <string name="enabled_label">Enabled</string>
+    <string name="save_alarm">Save alarm</string>
+    <string name="default_alarm_label">Alarm</string>
+    <string name="default_routine_name">Wake up</string>
+    <string name="routine_summary_fmt">%1$s — %2$d step(s): %3$s</string>
+    <string name="math_times_3">math ×3</string>
+    <string name="tone_default">Default</string>
+
+    <string name="ring_fallback_header">ALARM – %1$s</string>
+    <string name="ring_fallback_stop">Stop alarm</string>
+    <string name="ring_fallback_emergency">Emergency dismiss</string>
+
+    <string name="notif_channel_alarms">Alarms</string>
+    <string name="notif_title">Amuka alarm</string>
+    <string name="notif_ringing">Alarm ringing</string>
+</resources>

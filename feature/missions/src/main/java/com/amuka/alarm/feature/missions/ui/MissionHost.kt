@@ -23,15 +23,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
+import com.amuka.alarm.feature.missions.MissionContext
 import com.amuka.alarm.feature.missions.MissionRunner
+import com.amuka.alarm.feature.missions.R
 
 /**
  * Routes MissionRunner.state to the right mission screen (T-0601 host).
  * onDone: chain completed — caller stops the ring. onEmergency: user bails.
- * "I can't do this now" (REQ-093 affordance) + emergency control stay visible
+ * stringResource(R.string.ring_cant_do) (REQ-093 affordance) + emergency control stay visible
  * on every mission screen per GAP-22.
+ *
+ * [extraScreens] maps step types to screens living in modules this one can't
+ * see (e.g. camera missions in :feature:missions-vision).
  */
 @Composable
 fun MissionHost(
@@ -39,24 +49,50 @@ fun MissionHost(
     onDone: () -> Unit,
     onEmergency: () -> Unit,
     modifier: Modifier = Modifier,
+    alarmLabel: String = "ALARM",
+    alarmTime: String = "",
+    extraScreens: Map<String, @Composable (MissionContext, Modifier) -> Unit> = emptyMap(),
+    announce: (String) -> Unit = {},
 ) {
     val state by runner.state.collectAsState()
     val ctx = runner.currentContext
+    val haptics = LocalHapticFeedback.current
     var confirmEmergency by remember { mutableStateOf(false) }
+
+    // T-1401: haptic on transitions + announce step changes (TTS hook).
+    // Announcement text is resolved in composition so step names localize.
+    val announcement: String? = when (val s = state) {
+        is MissionRunner.State.AtStep -> stringResource(
+            R.string.tts_step_fmt, s.index + 1, s.total, stepTypeName(s.type),
+        )
+        is MissionRunner.State.Fallback -> stringResource(R.string.tts_switching)
+        is MissionRunner.State.Failed -> stringResource(R.string.tts_failed)
+        else -> null
+    }
+    LaunchedEffect(announcement) { announcement?.let { announce(it) } }
+    LaunchedEffect(state) {
+        when (state) {
+            is MissionRunner.State.AtStep ->
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            is MissionRunner.State.Fallback, is MissionRunner.State.Failed ->
+                haptics.performHapticFeedback(HapticFeedbackType.Reject)
+            else -> {}
+        }
+    }
 
     if (confirmEmergency) {
         AlertDialog(
             onDismissRequest = { confirmEmergency = false },
-            title = { Text("Emergency dismiss?") },
-            text = { Text("This stops the alarm without finishing the routine. It's counted in your stats.") },
+            title = { Text(stringResource(R.string.ring_emergency_confirm_title)) },
+            text = { Text(stringResource(R.string.ring_emergency_confirm_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmEmergency = false
                     onEmergency()
-                }) { Text("Dismiss alarm") }
+                }) { Text(stringResource(R.string.ring_dismiss_alarm)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmEmergency = false }) { Text("Keep going") }
+                TextButton(onClick = { confirmEmergency = false }) { Text(stringResource(R.string.ring_keep_going)) }
             },
         )
     }
@@ -65,6 +101,13 @@ fun MissionHost(
         when (val s = state) {
             is MissionRunner.State.AtStep -> {
                 Column(Modifier.fillMaxSize()) {
+                    StepPreviewHeader(
+                        label = alarmLabel,
+                        time = alarmTime,
+                        plan = runner.stepPlan,
+                        index = s.index,
+                        total = s.total,
+                    )
                     LinearProgressIndicator(
                         progress = { (s.index + s.progress) / s.total },
                         modifier = Modifier
@@ -75,7 +118,14 @@ fun MissionHost(
                     when (s.type) {
                         "math" -> ctx?.let { MathMissionScreen(it, Modifier.weight(1f)) }
                         "steps" -> ctx?.let { StepsMissionScreen(it, Modifier.weight(1f)) }
-                        else -> CenteredText("Mission: ${s.type}", Modifier.weight(1f))
+                        else -> {
+                            val screen = extraScreens[s.type]
+                            if (screen != null && ctx != null) {
+                                screen(ctx, Modifier.weight(1f))
+                            } else {
+                                CenteredText(stringResource(R.string.mission_generic, s.type), Modifier.weight(1f))
+                            }
+                        }
                     }
                     BailBar(
                         onFallback = { runner.currentContext?.requestFallback() },
@@ -85,7 +135,7 @@ fun MissionHost(
             }
             is MissionRunner.State.Fallback -> {
                 Column(Modifier.fillMaxSize()) {
-                    CenteredText("Switching to backup task…", Modifier.weight(1f))
+                    CenteredText(stringResource(R.string.ring_switching_backup), Modifier.weight(1f))
                     BailBar(
                         onFallback = { runner.currentContext?.requestFallback() },
                         onEmergency = { confirmEmergency = true },
@@ -99,21 +149,90 @@ fun MissionHost(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text("Mission failed", style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.ring_mission_failed), style = MaterialTheme.typography.headlineMedium)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "${s.type}: ${s.reason}",
+                    stringResource(R.string.ring_mission_failed_reason, s.type, s.reason),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(32.dp))
-                SecondaryButton("Emergency dismiss", onClick = { confirmEmergency = true })
+                SecondaryButton(stringResource(R.string.ring_emergency_dismiss), onClick = { confirmEmergency = true })
             }
             MissionRunner.State.Done -> {
                 LaunchedEffect(Unit) { onDone() }
-                CenteredText("Done — waking up!")
+                CenteredText(stringResource(R.string.ring_done))
             }
-            MissionRunner.State.Idle -> CenteredText("Preparing missions…")
+            MissionRunner.State.Idle -> CenteredText(stringResource(R.string.ring_preparing))
+        }
+    }
+}
+
+/**
+ * T-0205 ring shell header: "ALARM – {label}", big time, "Finish N steps"
+ * counter, and the ordered step preview — current step highlighted,
+ * completed steps dimmed, upcoming steps as "Then …" chips (REQ-044).
+ */
+@Composable
+private fun StepPreviewHeader(
+    label: String,
+    time: String,
+    plan: List<String>,
+    index: Int,
+    total: Int,
+) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(R.string.ring_alarm_label, label),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.weight(1f))
+            if (time.isNotEmpty()) {
+                Text(time, style = MaterialTheme.typography.headlineSmall)
+            }
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            stringResource(R.string.ring_finish_steps, (total - index).coerceAtLeast(0)),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        if (plan.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                plan.forEachIndexed { i, type ->
+                    val (bg, fg) = when {
+                        i < index -> MaterialTheme.colorScheme.surfaceVariant to
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        i == index -> MaterialTheme.colorScheme.primaryContainer to
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        else -> MaterialTheme.colorScheme.surface to
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                    val stepState = when {
+                        i < index -> stringResource(R.string.ring_step_state_done)
+                        i == index -> stringResource(R.string.ring_step_state_current)
+                        else -> stringResource(R.string.ring_step_state_upcoming)
+                    }
+                    Surface(
+                        color = bg,
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.semantics { stateDescription = stepState },
+                    ) {
+                        Text(
+                            text = stringResource(R.string.step_row_fmt, i + 1, stepTypeName(type)),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = fg,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        )
+                    }
+                }
+            }
         }
     }
 }
@@ -127,16 +246,27 @@ private fun BailBar(onFallback: () -> Unit, onEmergency: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SecondaryButton(
-            "I can't do this now",
+            stringResource(R.string.ring_cant_do),
             onClick = onFallback,
             modifier = Modifier.weight(1f),
         )
         SecondaryButton(
-            "Emergency",
+            stringResource(R.string.ring_emergency_dismiss),
             onClick = onEmergency,
             modifier = Modifier.weight(1f),
         )
     }
+}
+
+@Composable
+private fun stepTypeName(type: String): String = when (type) {
+    "math" -> stringResource(R.string.step_type_math)
+    "steps" -> stringResource(R.string.step_type_steps)
+    "qr" -> stringResource(R.string.step_type_qr)
+    "face" -> stringResource(R.string.step_type_face)
+    "dance" -> stringResource(R.string.step_type_dance)
+    "seated" -> stringResource(R.string.step_type_seated)
+    else -> type
 }
 
 @Composable

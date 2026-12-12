@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">الإعدادات</string>
+    <string name="new_alarm_defaults">إعدادات المنبه الجديد الافتراضية</string>
+    <string name="tone_label">النغمة</string>
+    <string name="pick_default_tone">اختيار النغمة الافتراضية (نظام)</string>
+    <string name="change_default_tone">تغيير النغمة الافتراضية</string>
+    <string name="reset_system_default">إعادة إلى نغمة النظام</string>
+    <string name="auto_dismiss_min">إيقاف تلقائي بعد %1$d دقيقة</string>
+    <string name="volume_ramp_s">تصاعد الصوت %1$d ثانية</string>
+    <string name="reliability_section">الموثوقية</string>
+    <string name="watchdog_title">مراقب الرنين</string>
+    <string name="watchdog_subtitle">استئناف الرنين إذا أُغلق التطبيق أثناء المنبه</string>
+    <string name="fallback_title">عند تعذر تشغيل مهمة</string>
+    <string name="fallback_subtitle">اختر المهمة الاحتياطية التي لا تزال تُنهضك.</string>
+    <string name="fallback_math">رياضيات ×3</string>
+    <string name="fallback_steps">100 خطوة</string>
+    <string name="accessibility_section">إمكانية الوصول</string>
+    <string name="vibrate_title">اهتزاز أثناء الرنين</string>
+    <string name="vibrate_subtitle">نمط اهتزاز على قناة المنبه</string>
+    <string name="voice_title">المطالبات الصوتية</string>
+    <string name="voice_subtitle">نطق إعلانات الخطوات أثناء المهام</string>
+    <string name="data_section">البيانات</string>
+    <string name="share_diagnostics_title">مشاركة التشخيصات</string>
+    <string name="share_diagnostics_subtitle">تقارير أعطال وموثوقية مجهولة المصدر</string>
+    <string name="export">تصدير</string>
+    <string name="action_import">استيراد</string>
+    <string name="delete_all_data">حذف كل البيانات المحلية</string>
+    <string name="delete_all_title">حذف كل البيانات المحلية؟</string>
+    <string name="delete_all_body">تُحذف المنبهات والروتينات ومواقع QR والسجل والإعدادات نهائيًا. لا يمكن التراجع.</string>
+    <string name="delete_everything">حذف كل شيء</string>
+    <string name="cancel">إلغاء</string>
+    <string name="back">رجوع</string>
+    <string name="exported_fmt">تم تصدير %1$d منبهًا</string>
+    <string name="export_failed">فشل التصدير: %1$s</string>
+    <string name="imported_fmt">تم استيراد %1$d منبهًا</string>
+    <string name="import_failed">فشل الاستيراد: %1$s</string>
+    <string name="data_deleted">تم حذف كل البيانات المحلية</string>
+    <string name="default_routine_name">استيقظ</string>
+</resources>
