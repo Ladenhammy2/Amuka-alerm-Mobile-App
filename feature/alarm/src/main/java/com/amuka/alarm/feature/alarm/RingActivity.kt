@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import com.amuka.alarm.core.common.FeatureFlags
 import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AlarmOutcome
 import com.amuka.alarm.core.data.local.AmukaDatabase
@@ -130,6 +131,9 @@ class RingActivity : ComponentActivity() {
                     DanceMission(
                         source = poseController,
                         hasPermission = { poseController.permissionGranted },
+                        scorerFactory = {
+                            DanceScorer(energyMin = FeatureFlags.danceEnergyMin)
+                        },
                     ),
                 )
                 // Seated alternative (T-1402): upper-body movement only.
@@ -137,7 +141,12 @@ class RingActivity : ComponentActivity() {
                     DanceMission(
                         source = poseController,
                         hasPermission = { poseController.permissionGranted },
-                        scorerFactory = { DanceScorer(requireLegs = false) },
+                        scorerFactory = {
+                            DanceScorer(
+                                energyMin = FeatureFlags.danceEnergyMin,
+                                requireLegs = false,
+                            )
+                        },
                         typeName = "seated",
                     ),
                 )

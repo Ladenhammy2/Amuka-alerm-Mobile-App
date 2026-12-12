@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarms_title">Alaarmada</string>
+    <string name="nav_setup">Diyaarinta</string>
+    <string name="nav_history">Taariikh</string>
+    <string name="nav_settings">Dejinta</string>
+    <string name="alarms_exact_alarm_hint">Ogolaanshaha alaarmka saxda ah waa demman — alaarmkan ma garaaci karo.</string>
+    <string name="alarms_empty">Alaarmo weli ma jiraan — ku dar alaarmkaaga toosin ee ugu horreeya.</string>
+    <string name="alarms_new">+ Alaarm cusub</string>
+    <string name="alarm_card_description">Alaarm %1$s, %2$s. Riix laba jeer si aad u beddesho.</string>
+    <string name="alarm_card_description_labeled">Alaarm %1$s, %2$s, %3$s. Riix laba jeer si aad u beddesho.</string>
+    <string name="alarm_enable_toggle">Daar alaarmka %1$s</string>
+    <string name="alarm_days_once">Hal mar</string>
+
+    <string name="success_header">Waad toostay</string>
+    <string name="success_routine_duration">Habku wuxuu qaatay %1$s</string>
+    <string name="success_backup_suffix"> (shuqul beddel ah)</string>
+    <string name="success_streak_label">XUSUL</string>
+    <string name="success_streak_one">1 maalin</string>
+    <string name="success_streak_many">%1$d maalmood</string>
+    <string name="success_week_description">7tii maalmood ee la soo dhaafay: %1$d maalmood la dhammeeyay</string>
+    <string name="success_start_day">Bilow maalintayda</string>
+
+    <string name="back">‹ Dib u noqo</string>
+    <string name="delete">Tirtir</string>
+    <string name="cancel">Jooji</string>
+    <string name="alarm_delete_title">Tirtir alaarmkan?</string>
+    <string name="alarm_new_title">Alaarm cusub</string>
+    <string name="alarm_edit_title">Beddel alaarmka</string>
+    <string name="exact_alarm_off_banner">Ogolaanshaha alaarmka saxda ah waa demman — alaarmadu si sax ah uma garaaci doonto.</string>
+    <string name="open_settings">Fur dejinta</string>
+    <string name="repeat_section">Ku celceli</string>
+    <string name="rings_once">Wuxuu garaacayaa hal mar</string>
+    <string name="rings_days">Wuxuu garaacayaa %1$d maalmood/toddobaad</string>
+    <string name="label_section">Magac</string>
+    <string name="alarm_sound_section">Codka alaarmka</string>
+    <string name="choose_sound">Dooro cod</string>
+    <string name="emergency_off_section">Demin degdeg ah</string>
+    <string name="auto_dismiss_min">Si toos ah loo joojiyaa %1$d daqiiqo ka dib</string>
+    <string name="volume_ramp_s">Codku wuxuu kordhiyaa %1$d ilbiriqsi gudahood</string>
+    <string name="routine_section">Habka toosinta</string>
+    <string name="edit_routine">Beddel habka</string>
+    <string name="manage_qr_spots">Maaree meelaha QR</string>
+    <string name="enabled_label">Daaran</string>
+    <string name="save_alarm">Kaydso alaarmka</string>
+    <string name="default_alarm_label">Alaarm</string>
+    <string name="default_routine_name">Toosi</string>
+    <string name="routine_summary_fmt">%1$s — %2$d tallaabo: %3$s</string>
+    <string name="math_times_3">xisaab ×3</string>
+    <string name="tone_default">Caadi</string>
+
+    <string name="ring_fallback_header">ALAARM – %1$s</string>
+    <string name="ring_fallback_stop">Jooji alaarmka</string>
+    <string name="ring_fallback_emergency">Ka bixid degdeg ah</string>
+
+    <string name="notif_channel_alarms">Alaarmada</string>
+    <string name="notif_title">Alaarmka Amuka</string>
+    <string name="notif_ringing">Alaarmku waa garaacayaa</string>
+</resources>

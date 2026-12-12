@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Atrás</string>
+    <string name="history_title">Historial</string>
+    <string name="streak_section">Racha</string>
+    <string name="streak_one_day">1 día</string>
+    <string name="streak_days">%1$d días</string>
+    <string name="stats_window_title">Últimos %1$d días</string>
+    <string name="stat_on_time">A tiempo</string>
+    <string name="stat_no_data">sin datos</string>
+    <string name="stat_completed">Completada</string>
+    <string name="stat_fallback">Respaldo</string>
+    <string name="stat_emergency_off">Apagado de emergencia</string>
+    <string name="stat_other">Otros</string>
+    <string name="stat_missed_count">%1$d perdidas</string>
+    <string name="stat_dismissed_count">%1$d descartadas</string>
+    <string name="stat_pending_count">%1$d pendientes</string>
+    <string name="stat_dropoff">Abandono</string>
+    <string name="stat_dropoff_step">paso %1$d: %2$d</string>
+    <string name="filter_all">Todas</string>
+    <string name="outcome_done">Hecha</string>
+    <string name="outcome_fallback">Respaldo</string>
+    <string name="outcome_emergency">Emergencia</string>
+    <string name="outcome_missed">Perdida</string>
+    <string name="outcome_dismissed">Descartada</string>
+    <string name="outcome_ringing">Sonando</string>
+    <string name="today">Hoy</string>
+    <string name="yesterday">Ayer</string>
+    <string name="default_alarm_label">Alarma</string>
+    <string name="event_row_detail">duró %1$ds · %2$d paso(s) hechos</string>
+</resources>

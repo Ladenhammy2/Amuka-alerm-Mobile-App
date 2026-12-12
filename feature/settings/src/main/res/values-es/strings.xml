@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="new_alarm_defaults">Valores de alarma nuevos</string>
+    <string name="tone_label">Tono</string>
+    <string name="pick_default_tone">Elegir tono (predeterminado del sistema)</string>
+    <string name="change_default_tone">Cambiar tono predeterminado</string>
+    <string name="reset_system_default">Restablecer al predeterminado</string>
+    <string name="auto_dismiss_min">Descarte automático tras %1$d min</string>
+    <string name="volume_ramp_s">Aumento de volumen %1$d s</string>
+    <string name="reliability_section">Fiabilidad</string>
+    <string name="watchdog_title">Vigilante de timbre</string>
+    <string name="watchdog_subtitle">Reanuda el timbre si la app se cierra durante una alarma</string>
+    <string name="fallback_title">Cuando una misión no puede ejecutarse</string>
+    <string name="fallback_subtitle">Elige la tarea de respaldo que aún te levanta.</string>
+    <string name="fallback_math">Mates ×3</string>
+    <string name="fallback_steps">100 pasos</string>
+    <string name="accessibility_section">Accesibilidad</string>
+    <string name="vibrate_title">Vibrar al sonar</string>
+    <string name="vibrate_subtitle">Patrón háptico en el canal de alarma</string>
+    <string name="voice_title">Avisos de voz</string>
+    <string name="voice_subtitle">Lee en voz alta los pasos durante las misiones</string>
+    <string name="data_section">Datos</string>
+    <string name="share_diagnostics_title">Compartir diagnósticos</string>
+    <string name="share_diagnostics_subtitle">Informes anónimos de fallos y fiabilidad</string>
+    <string name="export">Exportar</string>
+    <string name="action_import">Importar</string>
+    <string name="delete_all_data">Eliminar todos los datos locales</string>
+    <string name="delete_all_title">¿Eliminar todos los datos locales?</string>
+    <string name="delete_all_body">Alarmas, rutinas, puntos QR, historial y ajustes se eliminan permanentemente. No se puede deshacer.</string>
+    <string name="delete_everything">Eliminar todo</string>
+    <string name="cancel">Cancelar</string>
+    <string name="back">Atrás</string>
+    <string name="exported_fmt">%1$d alarmas exportadas</string>
+    <string name="export_failed">Error al exportar: %1$s</string>
+    <string name="imported_fmt">%1$d alarmas importadas</string>
+    <string name="import_failed">Error al importar: %1$s</string>
+    <string name="data_deleted">Todos los datos locales eliminados</string>
+    <string name="default_routine_name">Despertar</string>
+</resources>

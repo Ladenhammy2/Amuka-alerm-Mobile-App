@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Atrás</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="rescan">Reescanear</string>
+
+    <string name="qr_scan_lead">Escanea tu punto QR registrado</string>
+    <string name="qr_matched">Coincide: %1$s</string>
+    <string name="qr_wrong">Ese no es el código registrado — prueba tu punto QR</string>
+    <string name="qr_point">Apunta la cámara al código QR que registraste</string>
+
+    <string name="qr_spots_title">Puntos QR</string>
+    <string name="camera_perm_section">Permiso de cámara</string>
+    <string name="camera_perm_body">Necesario para escanear tu punto QR.</string>
+    <string name="grant_camera">Conceder cámara</string>
+    <string name="registered_spots">Puntos registrados</string>
+    <string name="no_spots">Ninguno aún — imprime un código QR, pégalo junto al lavabo y regístralo aquí.</string>
+    <string name="register_new">+ Registrar nuevo punto</string>
+    <string name="scan_qr_section">Escanea el código QR</string>
+    <string name="code_captured">Código capturado — nombra este punto:</string>
+    <string name="spot_name_hint">p. ej., lavabo del baño</string>
+    <string name="save_spot">Guardar punto</string>
+
+    <string name="face_title">Control facial</string>
+    <string name="face_too_dark">Demasiado oscuro — ve a un lugar más iluminado</string>
+    <string name="face_hold">Mantén cada pose un momento</string>
+    <string name="challenge_head_turn">Gira la cabeza a la izquierda o derecha</string>
+    <string name="challenge_smile">Sonríe a la cámara</string>
+    <string name="challenge_eyes_open">Abre bien los ojos</string>
+
+    <string name="dance_title">¡Baila!</string>
+    <string name="seated_title">Movimiento sentado</string>
+    <string name="dance_step_back">Retrocede — tu cuerpo entero debe caber en el encuadre</string>
+    <string name="dance_energy">Energía</string>
+    <string name="dance_arms_legs">Mueve brazos Y piernas</string>
+    <string name="dance_arms">Mueve los brazos</string>
+    <string name="dance_progress">%1$ds / %2$ds</string>
+</resources>

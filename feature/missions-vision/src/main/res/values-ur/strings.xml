@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">› واپس</string>
+    <string name="delete">حذف کریں</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="rescan">دوبارہ اسکین کریں</string>
+
+    <string name="qr_scan_lead">اپنا رجسٹرڈ QR مقام اسکین کریں</string>
+    <string name="qr_matched">مطابقت: %1$s</string>
+    <string name="qr_wrong">یہ رجسٹرڈ کوڈ نہیں — اپنا QR مقام آزمائیں</string>
+    <string name="qr_point">کیمرہ اس QR کوڈ کی طرف کریں جو آپ نے رجسٹر کیا تھا</string>
+
+    <string name="qr_spots_title">QR مقامات</string>
+    <string name="camera_perm_section">کیمرہ اجازت</string>
+    <string name="camera_perm_body">آپ کے QR مقام کو اسکین کرنے کے لیے درکار ہے۔</string>
+    <string name="grant_camera">کیمرہ اجازت دیں</string>
+    <string name="registered_spots">رجسٹرڈ مقامات</string>
+    <string name="no_spots">ابھی کوئی نہیں — QR کوڈ پرنٹ کریں، سنک کے پاس لگائیں، یہاں رجسٹر کریں۔</string>
+    <string name="register_new">+ نیا مقام رجسٹر کریں</string>
+    <string name="scan_qr_section">QR کوڈ اسکین کریں</string>
+    <string name="code_captured">کوڈ مل گیا — اس مقام کا نام رکھیں:</string>
+    <string name="spot_name_hint">مثلاً غسل خانے کا سنک</string>
+    <string name="save_spot">مقام محفوظ کریں</string>
+
+    <string name="face_title">چہرہ جانچ</string>
+    <string name="face_too_dark">بہت اندھیرا — روشن جگہ پر جائیں</string>
+    <string name="face_hold">ہر انداز کچھ دیر تھامیں</string>
+    <string name="challenge_head_turn">اپنا سر بائیں یا دائیں گھمائیں</string>
+    <string name="challenge_smile">کیمرے کی طرف مسکرائیں</string>
+    <string name="challenge_eyes_open">اپنی آنکھیں کھولیں</string>
+
+    <string name="dance_title">رقص کریں!</string>
+    <string name="seated_title">بیٹھ کر حرکت</string>
+    <string name="dance_step_back">پیچھے ہٹیں — آپ کا پورا جسم فریم میں آنا چاہیے</string>
+    <string name="dance_energy">توانائی</string>
+    <string name="dance_arms_legs">بازو اور ٹانگیں دونوں ہلائیں</string>
+    <string name="dance_arms">اپنے بازو ہلائیں</string>
+    <string name="dance_progress">%1$ds / %2$ds</string>
+</resources>

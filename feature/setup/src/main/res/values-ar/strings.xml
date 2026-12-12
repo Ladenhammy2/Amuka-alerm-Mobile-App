@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title_onboarding">اجعل Amuka لا يُفوَّت</string>
+    <string name="setup_title">إعداد الموثوقية</string>
+    <string name="setup_intro">تعمل المنبهات فقط إذا سمح لها النظام. كل صف أدناه فحص حقيقي — أصلح ما يظهر بالأحمر.</string>
+    <string name="setup_diagnostics_section">التشخيصات</string>
+    <string name="diag_late_fire">رن آخر منبه متأخرًا %1$ds — تحسين البطارية هو السبب المعتاد.</string>
+    <string name="diag_unfinished_run">انتهى آخر منبه دون مهمة مكتملة — افحص البطارية + التشغيل التلقائي أدناه.</string>
+    <string name="checklist_section">قائمة الفحص</string>
+    <string name="oem_section_title">هذا الجهاز: %1$s</string>
+    <string name="oem_lead">مديرو بطارية الشركة المصنعة يقتلون المنبهات حتى مع كل ما سبق أخضر:</string>
+    <string name="self_check_section">الفحص الذاتي</string>
+    <string name="self_check_lead">جدول منبهًا حقيقيًا بعد ~دقيقة لإثبات السلسلة من الطرف للطرف.</string>
+    <string name="test_alarm_button">منبه تجريبي بعد دقيقة</string>
+    <string name="test_alarm_scheduled">تمت الجدولة — سيرن قريبًا. تظهر النتيجة في السجل.</string>
+    <string name="done">تم</string>
+    <string name="back">رجوع</string>
+    <string name="check_ok">حسنًا</string>
+    <string name="check_fix">إصلاح</string>
+
+    <string name="check_exact_alarm_title">المنبهات الدقيقة</string>
+    <string name="check_exact_alarm_rationale">بدون هذا، تكون أوقات الاستيقاظ تقريبية.</string>
+    <string name="check_fsi_title">التنبيهات بملء الشاشة</string>
+    <string name="check_fsi_rationale">يعرض شاشة المهمة فوق شاشة القفل.</string>
+    <string name="check_notifications_title">الإشعارات</string>
+    <string name="check_notifications_rationale">قناة تنبيه الرنين — مطلوبة لعرض المنبه.</string>
+    <string name="check_camera_title">الكاميرا (مهام QR والوجه)</string>
+    <string name="check_camera_rationale">مطلوبة فقط إذا استخدم روتين خطوات مسح أو وجه.</string>
+    <string name="check_activity_title">التعرف على النشاط (مهمة الخطوات)</string>
+    <string name="check_activity_rationale">مطلوب فقط إذا استخدم روتين خطوات مشي.</string>
+    <string name="check_battery_title">تحسين البطارية معطّل</string>
+    <string name="check_battery_rationale">وضع Doze قد يؤخر الرنين أو يوقفه في بعض الأجهزة.</string>
+
+    <string name="oem_step_phone_master_toolbox">افتح Phone Master ← Toolbox ← Auto-start management ← اسمح لـ Amuka.</string>
+    <string name="oem_step_phone_master_autostart">افتح Phone Master ← Auto-start management ← اسمح لـ Amuka.</string>
+    <string name="oem_step_battery_management">الإعدادات ← البطارية ← إدارة بطارية التطبيقات ← Amuka ← بلا قيود.</string>
+    <string name="oem_step_lock_padlock">التطبيقات الأخيرة ← اقفل Amuka (أيقونة القفل) ليصمد أمام تنظيف الذاكرة.</string>
+    <string name="oem_step_lock_recent">التطبيقات الأخيرة ← اقفل Amuka ليصمد أمام تنظيف الذاكرة.</string>
+    <string name="oem_step_miui_autostart">الإعدادات ← التطبيقات ← إدارة التطبيقات ← Amuka ← التشغيل التلقائي ← مفعّل.</string>
+    <string name="oem_step_miui_battery_saver">نفس الشاشة ← توفير البطارية ← بلا قيود.</string>
+    <string name="oem_step_miui_security">الأمان ← البطارية ← موفر بطارية التطبيقات ← Amuka ← بلا قيود.</string>
+    <string name="oem_step_samsung_sleeping">الإعدادات ← البطارية ← حدود الاستخدام في الخلفية ← تطبيقات لا تنام أبدًا ← أضف Amuka.</string>
+    <string name="oem_step_samsung_battery">الإعدادات ← التطبيقات ← Amuka ← البطارية ← غير مقيّد.</string>
+    <string name="oem_step_generic_battery">الإعدادات ← التطبيقات ← Amuka ← البطارية ← غير مقيّد (إن وُجد).</string>
+    <string name="oem_step_generic_saver">عطّل أي "موفر بطارية" من الشركة المصنعة يقتل تطبيقات الخلفية لـ Amuka.</string>
+</resources>

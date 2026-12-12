@@ -8,3 +8,8 @@ build/
 captures/
 .cxx/
 .externalNativeBuild/
+
+# Release signing secrets (T-0104)
+keystore.properties
+*.keystore
+*.jks

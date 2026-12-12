@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title_onboarding">Amuka کو ناقابلِ نظر انداز بنائیں</string>
+    <string name="setup_title">اعتماد کی ترتیب</string>
+    <string name="setup_intro">الارم صرف تبھی چلتے ہیں جب سسٹم اجازت دے۔ نیچے ہر قطار ایک حقیقی جانچ ہے — جو سرخ دکھے اسے درست کریں۔</string>
+    <string name="setup_diagnostics_section">تشخیص</string>
+    <string name="diag_late_fire">آخری الارم %1$ds دیر سے بجا — بیٹری آپٹیمائزیشن عمومی وجہ ہے۔</string>
+    <string name="diag_unfinished_run">آخری الارم مکمل مشن کے بغیر ختم ہوا — نیچے بیٹری + آٹو اسٹارٹ دیکھیں۔</string>
+    <string name="checklist_section">جانچ فہرست</string>
+    <string name="oem_section_title">یہ آلہ: %1$s</string>
+    <string name="oem_lead">وینڈر بیٹری منیجر الارم مار دیتے ہیں چاہے اوپر سب کچھ سبز ہو:</string>
+    <string name="self_check_section">خود جانچ</string>
+    <string name="self_check_lead">مکمل سلسلے کو ثابت کرنے کے لیے ~1 منٹ بعد حقیقی الارم لگائیں۔</string>
+    <string name="test_alarm_button">1 منٹ میں آزمائشی الارم</string>
+    <string name="test_alarm_scheduled">شیڈول ہو گیا — تھوڑی دیر میں بجے گا۔ نتیجہ ریکارڈ میں آئے گا۔</string>
+    <string name="done">ہو گیا</string>
+    <string name="back">واپس</string>
+    <string name="check_ok">ٹھیک</string>
+    <string name="check_fix">درست کریں</string>
+
+    <string name="check_exact_alarm_title">عین الارم</string>
+    <string name="check_exact_alarm_rationale">اس کے بغیر جاگنے کا وقت تقریباً ہوتا ہے۔</string>
+    <string name="check_fsi_title">پوری اسکرین والے الرٹس</string>
+    <string name="check_fsi_rationale">لاک اسکرین کے اوپر مشن اسکرین دکھاتا ہے۔</string>
+    <string name="check_notifications_title">اطلاعات</string>
+    <string name="check_notifications_rationale">رنگ الرٹ چینل — الارم دکھانے کے لیے ضروری۔</string>
+    <string name="check_camera_title">کیمرہ (QR، چہرہ مشنز)</string>
+    <string name="check_camera_rationale">صرف اس وقت درکار جب روٹین اسکین یا چہرہ مراحل استعمال کرے۔</string>
+    <string name="check_activity_title">سرگرمی کی شناخت (قدم مشن)</string>
+    <string name="check_activity_rationale">صرف اس وقت درکار جب روٹین چلنے کے قدم استعمال کرے۔</string>
+    <string name="check_battery_title">بیٹری آپٹیمائزیشن بند</string>
+    <string name="check_battery_rationale">Doze کچھ آلات پر گھنٹی میں تاخیر یا بندش کر سکتا ہے۔</string>
+
+    <string name="oem_step_phone_master_toolbox">Phone Master کھولیں → Toolbox → Auto-start management → Amuka کی اجازت دیں۔</string>
+    <string name="oem_step_phone_master_autostart">Phone Master کھولیں → Auto-start management → Amuka کی اجازت دیں۔</string>
+    <string name="oem_step_battery_management">ترتیبات → بیٹری → ایپ بیٹری مینجمنٹ → Amuka → بلا پابندی۔</string>
+    <string name="oem_step_lock_padlock">حالیہ ایپس → Amuka کو لاک کریں (تالا آئیکن) تاکہ میموری صفائی سے بچ جائے۔</string>
+    <string name="oem_step_lock_recent">حالیہ ایپس → Amuka کو لاک کریں تاکہ میموری صفائی سے بچ جائے۔</string>
+    <string name="oem_step_miui_autostart">ترتیبات → ایپس → ایپس منظم کریں → Amuka → آٹو اسٹارٹ → آن۔</string>
+    <string name="oem_step_miui_battery_saver">اسی اسکرین → بیٹری سیور → بلا پابندی۔</string>
+    <string name="oem_step_miui_security">سیکیورٹی → بیٹری → ایپ بیٹری سیور → Amuka → بلا پابندی۔</string>
+    <string name="oem_step_samsung_sleeping">ترتیبات → بیٹری → بیک گراؤنڈ استعمال کی حدود → کبھی نہ سونے والی ایپس → Amuka شامل کریں۔</string>
+    <string name="oem_step_samsung_battery">ترتیبات → ایپس → Amuka → بیٹری → بلا پابندی۔</string>
+    <string name="oem_step_generic_battery">ترتیبات → ایپس → Amuka → بیٹری → بلا پابندی (اگر پیش ہو)۔</string>
+    <string name="oem_step_generic_saver">کوئی بھی وینڈر "بیٹری سیور" جو Amuka کے لیے بیک گراؤنڈ ایپس مارتا ہو، غیر فعال کریں۔</string>
+</resources>

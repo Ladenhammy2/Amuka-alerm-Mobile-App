@@ -1,7 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// Release signing (T-0104): drop keystore.properties at the project root with
+// storeFile/storePassword/keyAlias/keyPassword. The file and the keystore are
+// git-ignored — without them the release build is simply left unsigned.
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().also { props ->
+    if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use(props::load)
+}
+val hasReleaseKey = keystorePropsFile.exists()
 
 // Firebase/Crashlytics activates only when app/google-services.json is added
 // (create the Firebase project in Play console — see AGENTS.md). Without it,
@@ -33,6 +44,17 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -41,16 +63,26 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            if (hasReleaseKey) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+            isPseudoLocalesEnabled = true
         }
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        // local.properties is machine-local + git-ignored; Studio regenerates
+        // it, so path-escape lint noise there is not actionable.
+        disable += "PropertyEscape"
     }
 }
 

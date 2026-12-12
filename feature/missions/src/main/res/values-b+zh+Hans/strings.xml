@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ring_alarm_label">闹钟 – %1$s</string>
+    <string name="ring_finish_steps">完成 %1$d 个步骤才能关闭我</string>
+    <string name="ring_switching_backup">正在切换到备用任务…</string>
+    <string name="ring_mission_failed">任务失败</string>
+    <string name="ring_mission_failed_reason">%1$s：%2$s</string>
+    <string name="ring_emergency_dismiss">紧急解除</string>
+    <string name="ring_emergency_confirm_title">紧急解除？</string>
+    <string name="ring_emergency_confirm_body">这会停止闹钟但不完成例行任务，并会记入你的统计。</string>
+    <string name="ring_dismiss_alarm">解除闹钟</string>
+    <string name="ring_keep_going">继续</string>
+    <string name="ring_cant_do">我现在做不到</string>
+    <string name="ring_done">完成 — 起床了！</string>
+    <string name="ring_preparing">正在准备任务…</string>
+    <string name="ring_step_state_done">已完成</string>
+    <string name="ring_step_state_current">当前</string>
+    <string name="ring_step_state_upcoming">待做</string>
+    <string name="mission_generic">任务：%1$s</string>
+    <string name="step_row_fmt">%1$d. %2$s</string>
+
+    <string name="step_type_math">数学题</string>
+    <string name="step_type_steps">走路步数</string>
+    <string name="step_type_qr">扫描 QR 地点</string>
+    <string name="step_type_face">面部检查</string>
+    <string name="step_type_dance">跳舞</string>
+    <string name="step_type_seated">坐姿运动</string>
+
+    <string name="math_problem_count">第 %1$d 题 / 共 %2$d 题</string>
+    <string name="math_tries_left">还剩 %1$d 次尝试</string>
+    <string name="math_last_try">最后一次尝试</string>
+
+    <string name="steps_title">走路解除闹钟</string>
+    <string name="steps_of">共 %1$s 步</string>
+    <string name="steps_hint">起身走动 — 传感器只算真实步数。</string>
+
+    <string name="tts_step_fmt">第 %1$d 步，共 %2$d 步：%3$s</string>
+    <string name="tts_switching">正在切换到备用任务</string>
+    <string name="tts_failed">任务失败</string>
+</resources>

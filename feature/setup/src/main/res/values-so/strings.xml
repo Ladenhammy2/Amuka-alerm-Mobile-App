@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title_onboarding">Ka dhig Amuka mid lama moogaan karo</string>
+    <string name="setup_title">Dejinta aaminnaadda</string>
+    <string name="setup_intro">Alaarmadu waxay shaqeeyaan oo keliya haddii nidaamku ogolaado. Saf kasta oo hoose waa baaritaan dhab ah — waxa casaan ku muuqda hagaaji.</string>
+    <string name="setup_diagnostics_section">Baaritaanka</string>
+    <string name="diag_late_fire">Alaarmkii ugu dambeeyay wuxuu garaacay %1$ds dib u dhac ah — batari-optimisation ayaa sababta caadiga ah.</string>
+    <string name="diag_unfinished_run">Alaarmkii ugu dambeeyay wuxuu dhammaaday hawl la dhammeeyin la\'aan — eeg batari + autostart hoose.</string>
+    <string name="checklist_section">Liiska baaritaanka</string>
+    <string name="oem_section_title">Aaladdan: %1$s</string>
+    <string name="oem_lead">Maareeyayaasha batariga ee warshadu waxay dilaa alaarmada xitaa haddii wax kasta oo kor yaal cagaar yihiin:</string>
+    <string name="self_check_section">Is-baaritaan</string>
+    <string name="self_check_lead">Jadwal alaarm dhab ah ~1 daqiiqo si loo caddeeyo silsiladda dhammaystiran.</string>
+    <string name="test_alarm_button">Alaarm tijaabi ah 1 daqiiqo ka dib</string>
+    <string name="test_alarm_scheduled">Waa la jadwalay — dhawaan ayuu garaaci doonaa. Natiijadu waxay ku muuqan doontaa Taariikhda.</string>
+    <string name="done">Dhammaystiran</string>
+    <string name="back">Dib u noqo</string>
+    <string name="check_ok">Haya</string>
+    <string name="check_fix">Hagaaji</string>
+
+    <string name="check_exact_alarm_title">Alaarmada saxda ah</string>
+    <string name="check_exact_alarm_rationale">Tan la\'aanteed, waqtiyada toosintu waa kuusqiyaar.</string>
+    <string name="check_fsi_title">Digniinaha shaashadda oo dhan</string>
+    <string name="check_fsi_rationale">Wuxuu muujiyaa shaashadda hawlaha shaashadda qufulka korka.</string>
+    <string name="check_notifications_title">Ogeysiisyada</string>
+    <string name="check_notifications_rationale">Kanaalka digniinta garaaca — loobaahan si alaarmka loo muujiyo.</string>
+    <string name="check_camera_title">Kamarad (hawlo QR, weji)</string>
+    <string name="check_camera_rationale">Kaliya loobaahan haddii habku isticmaalo tallaabo sawir-ama-weji.</string>
+    <string name="check_activity_title">Aqoonsiga nashaqaadka (hawlha tallaabooyinka)</string>
+    <string name="check_activity_rationale">Kaliya loobaahan haddii habku isticmaalo tallaabo socod.</string>
+    <string name="check_battery_title">Batari-optimisation waa demman</string>
+    <string name="check_battery_rationale">Doze wuxuu dib u dhigayaa ama dilayaa garaaca qalab qaarkood.</string>
+
+    <string name="oem_step_phone_master_toolbox">Fur Phone Master → Toolbox → Auto-start management → ogolow Amuka.</string>
+    <string name="oem_step_phone_master_autostart">Fur Phone Master → Auto-start management → ogolow Amuka.</string>
+    <string name="oem_step_battery_management">Settings → Battery → App battery management → Amuka → Xaddidaad la\'aan.</string>
+    <string name="oem_step_lock_padlock">Apps-ka dhawaan → quful Amuka (astaanta qufulka) si uu ugu badbaado nadiifinta xasuusta.</string>
+    <string name="oem_step_lock_recent">Apps-ka dhawaan → quful Amuka si uu ugu badbaado nadiifinta xasuusta.</string>
+    <string name="oem_step_miui_autostart">Settings → Apps → Manage apps → Amuka → Autostart → daaran.</string>
+    <string name="oem_step_miui_battery_saver">Shaashadda isla ah → Battery saver → Xaddidaad la\'aan.</string>
+    <string name="oem_step_miui_security">Security → Battery → App battery saver → Amuka → Xaddidaad la\'aan.</string>
+    <string name="oem_step_samsung_sleeping">Settings → Battery → Background usage limits → Never sleeping apps → ku dar Amuka.</string>
+    <string name="oem_step_samsung_battery">Settings → Apps → Amuka → Battery → La xaddidin.</string>
+    <string name="oem_step_generic_battery">Settings → Apps → Amuka → Battery → La xaddidin (haddii la siiyo).</string>
+    <string name="oem_step_generic_saver">Demi "battery saver" kasta oo warshadeed oo apps-ka background-ka dila for Amuka.</string>
+</resources>

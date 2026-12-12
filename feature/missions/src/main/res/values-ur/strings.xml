@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ring_alarm_label">الارم – %1$s</string>
+    <string name="ring_finish_steps">مجھے بند کرنے کے لیے %1$d مراحل مکمل کریں</string>
+    <string name="ring_switching_backup">بیک اپ کام پر منتقل ہو رہا ہے…</string>
+    <string name="ring_mission_failed">مشن ناکام</string>
+    <string name="ring_mission_failed_reason">%1$s: %2$s</string>
+    <string name="ring_emergency_dismiss">ہنگامی بند کریں</string>
+    <string name="ring_emergency_confirm_title">ہنگامی بند کریں؟</string>
+    <string name="ring_emergency_confirm_body">یہ روٹین مکمل کیے بغیر الارم بند کرتا ہے۔ یہ آپ کے اعداد و شمار میں شمار ہوتا ہے۔</string>
+    <string name="ring_dismiss_alarm">الارم بند کریں</string>
+    <string name="ring_keep_going">جاری رکھیں</string>
+    <string name="ring_cant_do">میں ابھی نہیں کر سکتا</string>
+    <string name="ring_done">ہو گیا — جاگ رہے ہیں!</string>
+    <string name="ring_preparing">مشن تیار ہو رہے ہیں…</string>
+    <string name="ring_step_state_done">مکمل</string>
+    <string name="ring_step_state_current">موجودہ</string>
+    <string name="ring_step_state_upcoming">آنے والا</string>
+    <string name="mission_generic">مشن: %1$s</string>
+    <string name="step_row_fmt">%1$d۔ %2$s</string>
+
+    <string name="step_type_math">ریاضی کے مسائل</string>
+    <string name="step_type_steps">چلنے کے قدم</string>
+    <string name="step_type_qr">QR مقام اسکین کریں</string>
+    <string name="step_type_face">چہرہ جانچ</string>
+    <string name="step_type_dance">رقص</string>
+    <string name="step_type_seated">بیٹھ کر حرکت</string>
+
+    <string name="math_problem_count">مسئلہ %1$d از %2$d</string>
+    <string name="math_tries_left">%1$d کوششیں باقی</string>
+    <string name="math_last_try">آخری کوشش</string>
+
+    <string name="steps_title">بند کرنے کے لیے چلیں</string>
+    <string name="steps_of">از %1$s قدم</string>
+    <string name="steps_hint">اٹھیں اور چلیں — سینسر اصل قدم گنتا ہے۔</string>
+
+    <string name="tts_step_fmt">مرحلہ %1$d از %2$d: %3$s</string>
+    <string name="tts_switching">بیک اپ کام پر منتقل ہو رہا ہے</string>
+    <string name="tts_failed">مشن ناکام</string>
+</resources>

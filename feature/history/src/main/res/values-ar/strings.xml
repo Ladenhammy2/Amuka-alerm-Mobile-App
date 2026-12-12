@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">› رجوع</string>
+    <string name="history_title">السجل</string>
+    <string name="streak_section">سلسلة</string>
+    <string name="streak_one_day">يوم واحد</string>
+    <string name="streak_days">%1$d يومًا</string>
+    <string name="stats_window_title">آخر %1$d يومًا</string>
+    <string name="stat_on_time">في الوقت المحدد</string>
+    <string name="stat_no_data">لا بيانات</string>
+    <string name="stat_completed">مكتمل</string>
+    <string name="stat_fallback">احتياطي</string>
+    <string name="stat_emergency_off">إيقاف طارئ</string>
+    <string name="stat_other">أخرى</string>
+    <string name="stat_missed_count">%1$d فائتة</string>
+    <string name="stat_dismissed_count">%1$d متجاهلة</string>
+    <string name="stat_pending_count">%1$d معلقة</string>
+    <string name="stat_dropoff">تسرب</string>
+    <string name="stat_dropoff_step">خطوة %1$d: %2$d</string>
+    <string name="filter_all">الكل</string>
+    <string name="outcome_done">تم</string>
+    <string name="outcome_fallback">احتياطي</string>
+    <string name="outcome_emergency">طارئ</string>
+    <string name="outcome_missed">فائت</string>
+    <string name="outcome_dismissed">متجاهَل</string>
+    <string name="outcome_ringing">يرن</string>
+    <string name="today">اليوم</string>
+    <string name="yesterday">أمس</string>
+    <string name="default_alarm_label">منبه</string>
+    <string name="event_row_detail">استغرق %1$ds · أكمل %2$d خطوة</string>
+</resources>

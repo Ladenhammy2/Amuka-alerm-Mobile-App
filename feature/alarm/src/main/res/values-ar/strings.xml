@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarms_title">المنبهات</string>
+    <string name="nav_setup">الإعداد</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="alarms_exact_alarm_hint">إذن المنبه الدقيق متوقف — لا يمكن أن يرن هذا المنبه.</string>
+    <string name="alarms_empty">لا توجد منبهات بعد — أضف أول منبه لاستيقاظك.</string>
+    <string name="alarms_new">+ منبه جديد</string>
+    <string name="alarm_card_description">منبه %1$s، %2$s. اضغط مرتين للتعديل.</string>
+    <string name="alarm_card_description_labeled">منبه %1$s، %2$s، %3$s. اضغط مرتين للتعديل.</string>
+    <string name="alarm_enable_toggle">تفعيل المنبه %1$s</string>
+    <string name="alarm_days_once">مرة واحدة</string>
+
+    <string name="success_header">لقد استيقظت</string>
+    <string name="success_routine_duration">استغرق الروتين %1$s</string>
+    <string name="success_backup_suffix"> (مهمة احتياطية)</string>
+    <string name="success_streak_label">سلسلة</string>
+    <string name="success_streak_one">يوم واحد</string>
+    <string name="success_streak_many">%1$d يومًا</string>
+    <string name="success_week_description">آخر 7 أيام: أكملت %1$d يومًا</string>
+    <string name="success_start_day">ابدأ يومي</string>
+
+    <string name="back">› رجوع</string>
+    <string name="delete">حذف</string>
+    <string name="cancel">إلغاء</string>
+    <string name="alarm_delete_title">حذف هذا المنبه؟</string>
+    <string name="alarm_new_title">منبه جديد</string>
+    <string name="alarm_edit_title">تعديل المنبه</string>
+    <string name="exact_alarm_off_banner">إذن المنبه الدقيق متوقف — لن ترن المنبهات بدقة.</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="repeat_section">تكرار</string>
+    <string name="rings_once">يرن مرة واحدة</string>
+    <string name="rings_days">يرن %1$d يومًا/أسبوع</string>
+    <string name="label_section">التسمية</string>
+    <string name="alarm_sound_section">صوت المنبه</string>
+    <string name="choose_sound">اختيار الصوت</string>
+    <string name="emergency_off_section">الإيقاف الطارئ</string>
+    <string name="auto_dismiss_min">إيقاف تلقائي بعد %1$d دقيقة</string>
+    <string name="volume_ramp_s">يتصاعد الصوت خلال %1$d ثانية</string>
+    <string name="routine_section">روتين الاستيقاظ</string>
+    <string name="edit_routine">تعديل الروتين</string>
+    <string name="manage_qr_spots">إدارة مواقع QR</string>
+    <string name="enabled_label">مفعّل</string>
+    <string name="save_alarm">حفظ المنبه</string>
+    <string name="default_alarm_label">منبه</string>
+    <string name="default_routine_name">استيقظ</string>
+    <string name="routine_summary_fmt">%1$s — %2$d خطوة: %3$s</string>
+    <string name="math_times_3">رياضيات ×3</string>
+    <string name="tone_default">افتراضي</string>
+
+    <string name="ring_fallback_header">منبه – %1$s</string>
+    <string name="ring_fallback_stop">إيقاف المنبه</string>
+    <string name="ring_fallback_emergency">تجاهل طارئ</string>
+
+    <string name="notif_channel_alarms">المنبهات</string>
+    <string name="notif_title">منبه Amuka</string>
+    <string name="notif_ringing">المنبه يرن</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ 返回</string>
+    <string name="delete">删除</string>
+    <string name="cancel">取消</string>
+    <string name="rescan">重新扫描</string>
+
+    <string name="qr_scan_lead">扫描你注册的 QR 地点</string>
+    <string name="qr_matched">已匹配：%1$s</string>
+    <string name="qr_wrong">这不是注册的二维码 — 试试你的 QR 地点</string>
+    <string name="qr_point">将摄像头对准你注册的二维码</string>
+
+    <string name="qr_spots_title">QR 地点</string>
+    <string name="camera_perm_section">摄像头权限</string>
+    <string name="camera_perm_body">用于扫描你的 QR 地点。</string>
+    <string name="grant_camera">授予摄像头权限</string>
+    <string name="registered_spots">已注册的地点</string>
+    <string name="no_spots">还没有 — 打印一张二维码贴在洗手池旁，然后在这里注册。</string>
+    <string name="register_new">+ 注册新地点</string>
+    <string name="scan_qr_section">扫描二维码</string>
+    <string name="code_captured">已获取二维码 — 给这个地点命名：</string>
+    <string name="spot_name_hint">例如：卫生间洗手池</string>
+    <string name="save_spot">保存地点</string>
+
+    <string name="face_title">面部检查</string>
+    <string name="face_too_dark">太暗了 — 到亮一点的地方去</string>
+    <string name="face_hold">每个姿势保持片刻</string>
+    <string name="challenge_head_turn">把头向左或向右转</string>
+    <string name="challenge_smile">对着摄像头微笑</string>
+    <string name="challenge_eyes_open">睁大你的眼睛</string>
+
+    <string name="dance_title">跳舞！</string>
+    <string name="seated_title">坐姿运动</string>
+    <string name="dance_step_back">往后退 — 需要全身入镜</string>
+    <string name="dance_energy">能量</string>
+    <string name="dance_arms_legs">同时活动手臂和腿</string>
+    <string name="dance_arms">活动你的手臂</string>
+    <string name="dance_progress">%1$ds / %2$ds</string>
+</resources>

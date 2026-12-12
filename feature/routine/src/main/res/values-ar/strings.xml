@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">› رجوع</string>
+    <string name="edit_routine_title">تعديل الروتين</string>
+    <string name="routine_name_label">اسم الروتين</string>
+    <string name="add_step">+ إضافة خطوة</string>
+    <string name="add_step_title">إضافة خطوة</string>
+    <string name="save_routine">حفظ الروتين</string>
+    <string name="done">تم</string>
+    <string name="exertion_title">حركة بدنية</string>
+    <string name="exertion_warning">خطوات "%1$s" تطلب من جسمك التحرك. تخطَّ هذا النوع إن لم يكن الجهد آمنًا لك — مهام الجلوس وغير البدنية تُنهضك أيضًا.</string>
+    <string name="got_it">فهمت</string>
+    <string name="step_move_up">نقل الخطوة لأعلى</string>
+    <string name="step_move_down">نقل الخطوة لأسفل</string>
+    <string name="step_remove">إزالة الخطوة</string>
+
+    <string name="step_math">مسائل رياضية</string>
+    <string name="step_steps">خطوات المشي</string>
+    <string name="step_qr">مسح موقع QR</string>
+    <string name="step_face">فحص الوجه</string>
+    <string name="step_dance">رقصة</string>
+    <string name="step_seated">حركة جالس</string>
+
+    <string name="step_row_fmt">%1$d. %2$s</string>
+    <string name="summary_math">%1$d مسائل · %2$s</string>
+    <string name="summary_steps">%1$d خطوة · حد %2$ds</string>
+    <string name="summary_qr_any">أي موقع مسجل</string>
+    <string name="summary_face">%1$d تحديات · تثبيت %2$d إطارًا</string>
+    <string name="summary_movement">%1$ds من الحركة · حد %2$ds</string>
+
+    <string name="cfg_problems">المسائل: %1$d</string>
+    <string name="cfg_difficulty">الصعوبة</string>
+    <string name="diff_easy">سهل</string>
+    <string name="diff_medium">متوسط</string>
+    <string name="diff_hard">صعب</string>
+    <string name="cfg_steps">الخطوات: %1$d</string>
+    <string name="cfg_time_limit">الحد الزمني: %1$ds</string>
+    <string name="cfg_target_spot">الموقع المستهدف</string>
+    <string name="cfg_any_spot">أي موقع مسجل</string>
+    <string name="cfg_no_spots">لا مواقع QR مسجلة بعد — أي رمز تمسحه سيُرفض.</string>
+    <string name="cfg_challenges">التحديات: %1$d</string>
+    <string name="cfg_hold_frames">إطارات التثبيت لكل تحدٍ: %1$d</string>
+    <string name="cfg_movement_required">الحركة المطلوبة: %1$ds</string>
+    <string name="cfg_no_options">لا خيارات لهذا النوع من الخطوات.</string>
+</resources>

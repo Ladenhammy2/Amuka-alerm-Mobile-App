@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Dib u noqo</string>
+    <string name="edit_routine_title">Beddel habka</string>
+    <string name="routine_name_label">Magaca habka</string>
+    <string name="add_step">+ Ku dar tallaabo</string>
+    <string name="add_step_title">Ku dar tallaabo</string>
+    <string name="save_routine">Kaydso habka</string>
+    <string name="done">Dhammaystiran</string>
+    <string name="exertion_title">Dhaqdhaqaaq jir</string>
+    <string name="exertion_warning">Tallaabooyinka "%1$s" waxay jirkaaga ka codsadaan inuu dhaqaaqo. Ka bood noocan haddii dadaal jir ah kugu habboonayn — hawshaha fadhi iyo kuwa aan jir lahayn waa ku toosiyaan.</string>
+    <string name="got_it">Waar</string>
+    <string name="step_move_up">Tallaabada kor u rar</string>
+    <string name="step_move_down">Tallaabada hoos u rar</string>
+    <string name="step_remove">Ka saar tallaabada</string>
+
+    <string name="step_math">Masalooyin xisaab</string>
+    <string name="step_steps">Tallaabo socod</string>
+    <string name="step_qr">Sawir meel QR</string>
+    <string name="step_face">Baaritaan wejiga</string>
+    <string name="step_dance">Cayaar</string>
+    <string name="step_seated">Dhaqdhaqaaq fadhiya</string>
+
+    <string name="step_row_fmt">%1$d. %2$s</string>
+    <string name="summary_math">%1$d masalo · %2$s</string>
+    <string name="summary_steps">%1$d tallaabo · xad %2$ds</string>
+    <string name="summary_qr_any">meel kasta oo diiwaangashan</string>
+    <string name="summary_face">%1$d caqabad · haynta %2$d freem</string>
+    <string name="summary_movement">%1$ds dhaqdhaqaaq · xad %2$ds</string>
+
+    <string name="cfg_problems">Masalooyin: %1$d</string>
+    <string name="cfg_difficulty">Adkaysi</string>
+    <string name="diff_easy">Fudud</string>
+    <string name="diff_medium">Dhexdhexaad</string>
+    <string name="diff_hard">Adag</string>
+    <string name="cfg_steps">Tallaabooyin: %1$d</string>
+    <string name="cfg_time_limit">Xaddiga waqtiga: %1$ds</string>
+    <string name="cfg_target_spot">Meesha la beegsanayo</string>
+    <string name="cfg_any_spot">Meel kasta oo diiwaangashan</string>
+    <string name="cfg_no_spots">Weli meelaha QR lama diiwaangelin — koodh kasta oo aad sawirto waa la diidi doonaa.</string>
+    <string name="cfg_challenges">Caqabadaha: %1$d</string>
+    <string name="cfg_hold_frames">Freemaha haynta ee caqabad kasta: %1$d</string>
+    <string name="cfg_movement_required">Dhaqdhaqaaqa loo baahan yahay: %1$ds</string>
+    <string name="cfg_no_options">Ikhtiyaar lama hayo noocan tallaabo.</string>
+</resources>

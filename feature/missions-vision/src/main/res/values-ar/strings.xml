@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">› رجوع</string>
+    <string name="delete">حذف</string>
+    <string name="cancel">إلغاء</string>
+    <string name="rescan">إعادة المسح</string>
+
+    <string name="qr_scan_lead">امسح موقع QR المسجل لديك</string>
+    <string name="qr_matched">مطابق: %1$s</string>
+    <string name="qr_wrong">هذا ليس الرمز المسجل — جرّب موقع QR الخاص بك</string>
+    <string name="qr_point">وجّه الكاميرا نحو رمز QR الذي سجلته</string>
+
+    <string name="qr_spots_title">مواقع QR</string>
+    <string name="camera_perm_section">إذن الكاميرا</string>
+    <string name="camera_perm_body">مطلوب لمسح موقع QR الخاص بك.</string>
+    <string name="grant_camera">منح الكاميرا</string>
+    <string name="registered_spots">المواقع المسجلة</string>
+    <string name="no_spots">لا يوجد بعد — اطبع رمز QR، الصقه قرب المغسلة، وسجله هنا.</string>
+    <string name="register_new">+ تسجيل موقع جديد</string>
+    <string name="scan_qr_section">امسح رمز QR</string>
+    <string name="code_captured">تم التقاط الرمز — سمِّ هذا الموقع:</string>
+    <string name="spot_name_hint">مثال: مغسلة الحمام</string>
+    <string name="save_spot">حفظ الموقع</string>
+
+    <string name="face_title">فحص الوجه</string>
+    <string name="face_too_dark">مظلم جدًا — انتقل إلى مكان أكثر إضاءة</string>
+    <string name="face_hold">ثبّت كل وضعية لحظة</string>
+    <string name="challenge_head_turn">أدر رأسك يمينًا أو يسارًا</string>
+    <string name="challenge_smile">ابتسم للكاميرا</string>
+    <string name="challenge_eyes_open">افتح عينيك جيدًا</string>
+
+    <string name="dance_title">ارقص!</string>
+    <string name="seated_title">حركة جالس</string>
+    <string name="dance_step_back">تراجع — يجب أن يظهر جسمك كاملًا في الإطار</string>
+    <string name="dance_energy">الطاقة</string>
+    <string name="dance_arms_legs">حرّك ذراعيك وساقيك معًا</string>
+    <string name="dance_arms">حرّك ذراعيك</string>
+    <string name="dance_progress">%1$ds / %2$ds</string>
+</resources>

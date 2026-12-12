@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title_onboarding">Haz Amuka imperdible</string>
+    <string name="setup_title">Configuración de fiabilidad</string>
+    <string name="setup_intro">Las alarmas solo funcionan si el sistema lo permite. Cada fila es una comprobación real — arregla lo que salga en rojo.</string>
+    <string name="setup_diagnostics_section">Diagnósticos</string>
+    <string name="diag_late_fire">La última alarma sonó %1$ds tarde — la optimización de batería suele ser la causa.</string>
+    <string name="diag_unfinished_run">La última alarma terminó sin misión completada — revisa batería + autoinicio abajo.</string>
+    <string name="checklist_section">Lista de comprobación</string>
+    <string name="oem_section_title">Este dispositivo: %1$s</string>
+    <string name="oem_lead">Los gestores de batería del fabricante matan alarmas aunque todo lo anterior esté en verde:</string>
+    <string name="self_check_section">Autocomprobación</string>
+    <string name="self_check_lead">Programa una alarma real a ~1 minuto para probar la cadena de extremo a extremo.</string>
+    <string name="test_alarm_button">Alarma de prueba en 1 minuto</string>
+    <string name="test_alarm_scheduled">Programada — sonará en breve. El resultado aparece en Historial.</string>
+    <string name="done">Hecho</string>
+    <string name="back">Atrás</string>
+    <string name="check_ok">OK</string>
+    <string name="check_fix">Arreglar</string>
+
+    <string name="check_exact_alarm_title">Alarmas exactas</string>
+    <string name="check_exact_alarm_rationale">Sin esto, las horas de despertar son aproximadas.</string>
+    <string name="check_fsi_title">Alertas a pantalla completa</string>
+    <string name="check_fsi_rationale">Muestra la pantalla de misión sobre el bloqueo.</string>
+    <string name="check_notifications_title">Notificaciones</string>
+    <string name="check_notifications_rationale">Canal de alerta de timbre — necesario para mostrar la alarma.</string>
+    <string name="check_camera_title">Cámara (misiones QR, cara)</string>
+    <string name="check_camera_rationale">Solo necesaria si una rutina usa pasos de escaneo o cara.</string>
+    <string name="check_activity_title">Reconocimiento de actividad (misión de pasos)</string>
+    <string name="check_activity_rationale">Solo necesario si una rutina usa caminar.</string>
+    <string name="check_battery_title">Optimización de batería desactivada</string>
+    <string name="check_battery_rationale">Doze puede retrasar o matar el timbre en algunos dispositivos.</string>
+
+    <string name="oem_step_phone_master_toolbox">Abre Phone Master → Toolbox → Auto-start management → permite Amuka.</string>
+    <string name="oem_step_phone_master_autostart">Abre Phone Master → Auto-start management → permite Amuka.</string>
+    <string name="oem_step_battery_management">Ajustes → Batería → Gestión de batería de apps → Amuka → Sin restricciones.</string>
+    <string name="oem_step_lock_padlock">Apps recientes → bloquea Amuka (icono de candado) para que sobreviva la limpieza de memoria.</string>
+    <string name="oem_step_lock_recent">Apps recientes → bloquea Amuka para que sobreviva la limpieza de memoria.</string>
+    <string name="oem_step_miui_autostart">Ajustes → Apps → Administrar apps → Amuka → Inicio automático → activado.</string>
+    <string name="oem_step_miui_battery_saver">Misma pantalla → Ahorro de batería → Sin restricciones.</string>
+    <string name="oem_step_miui_security">Seguridad → Batería → Ahorro de batería de apps → Amuka → Sin restricciones.</string>
+    <string name="oem_step_samsung_sleeping">Ajustes → Batería → Límites de uso en segundo plano → Apps que nunca duermen → añade Amuka.</string>
+    <string name="oem_step_samsung_battery">Ajustes → Apps → Amuka → Batería → Sin restricciones.</string>
+    <string name="oem_step_generic_battery">Ajustes → Apps → Amuka → Batería → Sin restricciones (si se ofrece).</string>
+    <string name="oem_step_generic_saver">Desactiva cualquier "ahorro de batería" del fabricante que mate apps en segundo plano para Amuka.</string>
+</resources>

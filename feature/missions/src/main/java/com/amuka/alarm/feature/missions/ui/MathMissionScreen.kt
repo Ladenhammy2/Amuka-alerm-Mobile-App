@@ -20,12 +20,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.amuka.alarm.core.common.LocalizedDigits
 import com.amuka.alarm.feature.missions.MissionContext
 import com.amuka.alarm.feature.missions.R
 import com.amuka.alarm.feature.missions.math.MathUiState
+import java.util.Locale
 
 /** Math mission screen: problem + numeric keypad, submits answers to the mission. */
 @Composable
@@ -33,6 +36,8 @@ fun MathMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
     val ui by ctx.uiState.collectAsState()
     val state = ui as? MathUiState
     var entry by remember { mutableStateOf("") }
+    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    val digits = remember(locale) { LocalizedDigits.digitsFor(locale) }
 
     Column(
         modifier = modifier
@@ -47,7 +52,10 @@ fun MathMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(16.dp))
-            Text(state.problem.display, style = MaterialTheme.typography.displayMedium)
+            Text(
+                LocalizedDigits.localize(state.problem.display, digits),
+                style = MaterialTheme.typography.displayMedium,
+            )
             Spacer(Modifier.height(8.dp))
             Text(
                 if (state.attemptsLeft > 1) {
@@ -65,12 +73,13 @@ fun MathMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
         }
         Spacer(Modifier.height(24.dp))
         Text(
-            entry.ifBlank { "—" },
+            LocalizedDigits.localize(entry.ifBlank { "—" }, digits),
             style = MaterialTheme.typography.displayMedium,
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.weight(1f))
         Keypad(
+            digits = digits,
             onDigit = { if (entry.length < 6) entry += it },
             onClear = { entry = "" },
             onSubmit = {
@@ -84,7 +93,14 @@ fun MathMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Keypad(onDigit: (String) -> Unit, onClear: () -> Unit, onSubmit: () -> Unit) {
+private fun Keypad(
+    digits: CharArray,
+    onDigit: (String) -> Unit,
+    onClear: () -> Unit,
+    onSubmit: () -> Unit,
+) {
+    // Keys submit ASCII digits (answer parsing is locale-independent); labels
+    // render the locale's own digit set.
     val rows = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"))
     rows.forEach { row ->
         Row(
@@ -97,7 +113,12 @@ private fun Keypad(onDigit: (String) -> Unit, onClear: () -> Unit, onSubmit: () 
                     modifier = Modifier
                         .weight(1f)
                         .height(56.dp),
-                ) { Text(d, style = MaterialTheme.typography.headlineMedium) }
+                ) {
+                    Text(
+                        LocalizedDigits.localize(d, digits),
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
+                }
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -114,7 +135,12 @@ private fun Keypad(onDigit: (String) -> Unit, onClear: () -> Unit, onSubmit: () 
             modifier = Modifier
                 .weight(1f)
                 .height(56.dp),
-        ) { Text("0", style = MaterialTheme.typography.headlineMedium) }
+        ) {
+            Text(
+                LocalizedDigits.localize("0", digits),
+                style = MaterialTheme.typography.headlineMedium,
+            )
+        }
         Button(
             onClick = onSubmit,
             modifier = Modifier

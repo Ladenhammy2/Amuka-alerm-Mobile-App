@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ring_alarm_label">ALAARM – %1$s</string>
+    <string name="ring_finish_steps">Dhammee %1$d tallaabo si iiga demi</string>
+    <string name="ring_switching_backup">Waxaa laga beddelaa shuqulka beddelka…</string>
+    <string name="ring_mission_failed">Hawshu way fashilantay</string>
+    <string name="ring_mission_failed_reason">%1$s: %2$s</string>
+    <string name="ring_emergency_dismiss">Ka bixid degdeg ah</string>
+    <string name="ring_emergency_confirm_title">Ka bixid degdeg ah?</string>
+    <string name="ring_emergency_confirm_body">Wuxuu joojinayaa alaarmka iyadoo la dhammeeyin habka. Waxay ku tirsan doontaa tirakoobkaaga.</string>
+    <string name="ring_dismiss_alarm">Jooji alaarmka</string>
+    <string name="ring_keep_going">Sii wad</string>
+    <string name="ring_cant_do">Hadda ma awoodo</string>
+    <string name="ring_done">Dhammaystiran — toos!</string>
+    <string name="ring_preparing">Hawlaha waa la diyaariyayaa…</string>
+    <string name="ring_step_state_done">dhammaystiran</string>
+    <string name="ring_step_state_current">hadda</string>
+    <string name="ring_step_state_upcoming">soo socota</string>
+    <string name="mission_generic">Hawl: %1$s</string>
+    <string name="step_row_fmt">%1$d. %2$s</string>
+
+    <string name="step_type_math">Masalooyin xisaab</string>
+    <string name="step_type_steps">Tallaabo socod</string>
+    <string name="step_type_qr">Sawir meel QR</string>
+    <string name="step_type_face">Baaritaan wejiga</string>
+    <string name="step_type_dance">Cayaar</string>
+    <string name="step_type_seated">Dhaqdhaqaaq fadhiya</string>
+
+    <string name="math_problem_count">Masalada %1$d ee %2$d</string>
+    <string name="math_tries_left">%1$d isku day ayaa hartay</string>
+    <string name="math_last_try">Isku dayga ugu dambeeya</string>
+
+    <string name="steps_title">Soco si aad u joojiso</string>
+    <string name="steps_of">ee %1$s tallaabo</string>
+    <string name="steps_hint">Kac oo dhaqaaq — dareerku wuxuu tirinayaa tallaabooyin dhab ah.</string>
+
+    <string name="tts_step_fmt">Tallaabo %1$d ee %2$d: %3$s</string>
+    <string name="tts_switching">Waxaa laga beddelaa shuqulka beddelka</string>
+    <string name="tts_failed">Hawshu way fashilantay</string>
+</resources>

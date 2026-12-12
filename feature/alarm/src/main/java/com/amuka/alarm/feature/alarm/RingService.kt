@@ -27,6 +27,7 @@ import com.amuka.alarm.core.data.repository.AlarmRepository
 import com.amuka.alarm.core.data.repository.RunRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import com.amuka.alarm.core.common.FeatureFlags
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.SupervisorJob
@@ -142,7 +143,7 @@ class RingService : Service() {
         while (true) {
             delay(TICK_MS)
             val absent = RingUiState.absentFor() ?: continue
-            if (absent > RingUiState.ABSENT_REPOST_MS &&
+            if (absent > FeatureFlags.watchdogAbsentRepostMs &&
                 System.currentTimeMillis() - lastRepostAt > RingUiState.REPOST_COOLDOWN_MS
             ) {
                 lastRepostAt = System.currentTimeMillis()

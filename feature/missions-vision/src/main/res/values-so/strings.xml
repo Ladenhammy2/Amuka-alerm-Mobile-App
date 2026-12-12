@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Dib u noqo</string>
+    <string name="delete">Tirtir</string>
+    <string name="cancel">Jooji</string>
+    <string name="rescan">Dib u sawir</string>
+
+    <string name="qr_scan_lead">Sawir meeshaada QR ee diiwaangashan</string>
+    <string name="qr_matched">Isku mid: %1$s</string>
+    <string name="qr_wrong">Taasi ma aha koodhka la diiwaangeliyay — isku day meeshaada QR</string>
+    <string name="qr_point">Kamaradda u jeedi koodhka QR ee aad diiwaangelisay</string>
+
+    <string name="qr_spots_title">Meelaha QR</string>
+    <string name="camera_perm_section">Ogolaanshaha kamaradda</string>
+    <string name="camera_perm_body">Loo baahan yahay si loogu sawiro meeshaada QR.</string>
+    <string name="grant_camera">Oggolow kamaradda</string>
+    <string name="registered_spots">Meelaha diiwaangashan</string>
+    <string name="no_spots">Welina ma jiraan — daabac koodh QR, dhejis meel u dhow musqusha, ka dib halkan ku diiwaangeli.</string>
+    <string name="register_new">+ Diiwaangeli meel cusub</string>
+    <string name="scan_qr_section">Sawir koodhka QR</string>
+    <string name="code_captured">Koodhka waa la qabtay — magaca meeshan:</string>
+    <string name="spot_name_hint">tus. musqusha musqulka</string>
+    <string name="save_spot">Kaydso meesha</string>
+
+    <string name="face_title">Baaritaanka wejiga</string>
+    <string name="face_too_dark">Aad bay u mugdijirtaa — tag meel iftiin badan</string>
+    <string name="face_hold">Hay qaab kasta in yar</string>
+    <string name="challenge_head_turn">Madaxaaga u wareeg bidix ama midig</string>
+    <string name="challenge_smile">Kamaradda u qosol</string>
+    <string name="challenge_eyes_open">Indhahaaga si weyn u fur</string>
+
+    <string name="dance_title">Kafo!</string>
+    <string name="seated_title">Dhaqdhaqaaq fadhiya</string>
+    <string name="dance_step_back">Dib u laaxo — jirkaaga oo dhan ayaa qaabka gudihiisa galaya</string>
+    <string name="dance_energy">Tamar</string>
+    <string name="dance_arms_legs">Gacmaha IYO lugaha isu dhaqaaq</string>
+    <string name="dance_arms">Gacmahaaga dhaqaaq</string>
+    <string name="dance_progress">%1$ds / %2$ds</string>
+</resources>

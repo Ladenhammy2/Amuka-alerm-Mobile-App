@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ring_alarm_label">ALARMA – %1$s</string>
+    <string name="ring_finish_steps">Completa %1$d paso(s) para apagarme</string>
+    <string name="ring_switching_backup">Cambiando a la tarea de respaldo…</string>
+    <string name="ring_mission_failed">Misión fallida</string>
+    <string name="ring_mission_failed_reason">%1$s: %2$s</string>
+    <string name="ring_emergency_dismiss">Descarte de emergencia</string>
+    <string name="ring_emergency_confirm_title">¿Descarte de emergencia?</string>
+    <string name="ring_emergency_confirm_body">Detiene la alarma sin terminar la rutina. Se cuenta en tus estadísticas.</string>
+    <string name="ring_dismiss_alarm">Descartar alarma</string>
+    <string name="ring_keep_going">Seguir</string>
+    <string name="ring_cant_do">No puedo ahora</string>
+    <string name="ring_done">Hecho — ¡despertando!</string>
+    <string name="ring_preparing">Preparando misiones…</string>
+    <string name="ring_step_state_done">hecha</string>
+    <string name="ring_step_state_current">actual</string>
+    <string name="ring_step_state_upcoming">siguiente</string>
+    <string name="mission_generic">Misión: %1$s</string>
+    <string name="step_row_fmt">%1$d. %2$s</string>
+
+    <string name="step_type_math">Problemas de matemáticas</string>
+    <string name="step_type_steps">Caminar pasos</string>
+    <string name="step_type_qr">Escanear punto QR</string>
+    <string name="step_type_face">Control facial</string>
+    <string name="step_type_dance">Baile</string>
+    <string name="step_type_seated">Movimiento sentado</string>
+
+    <string name="math_problem_count">Problema %1$d de %2$d</string>
+    <string name="math_tries_left">Quedan %1$d intentos</string>
+    <string name="math_last_try">Último intento</string>
+
+    <string name="steps_title">Camina para descartar</string>
+    <string name="steps_of">de %1$s pasos</string>
+    <string name="steps_hint">Levántate y muévete — el sensor cuenta pasos reales.</string>
+
+    <string name="tts_step_fmt">Paso %1$d de %2$d: %3$s</string>
+    <string name="tts_switching">Cambiando a la tarea de respaldo</string>
+    <string name="tts_failed">Misión fallida</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Atrás</string>
+    <string name="edit_routine_title">Editar rutina</string>
+    <string name="routine_name_label">Nombre de la rutina</string>
+    <string name="add_step">+ Añadir paso</string>
+    <string name="add_step_title">Añadir paso</string>
+    <string name="save_routine">Guardar rutina</string>
+    <string name="done">Hecho</string>
+    <string name="exertion_title">Movimiento físico</string>
+    <string name="exertion_warning">Los pasos "%1$s" exigen que tu cuerpo se mueva. Omite este tipo si el esfuerzo no es seguro para ti — las misiones sentadas y no físicas también te despiertan.</string>
+    <string name="got_it">Entendido</string>
+    <string name="step_move_up">Subir paso</string>
+    <string name="step_move_down">Bajar paso</string>
+    <string name="step_remove">Quitar paso</string>
+
+    <string name="step_math">Problemas de matemáticas</string>
+    <string name="step_steps">Caminar pasos</string>
+    <string name="step_qr">Escanear punto QR</string>
+    <string name="step_face">Control facial</string>
+    <string name="step_dance">Baile</string>
+    <string name="step_seated">Movimiento sentado</string>
+
+    <string name="step_row_fmt">%1$d. %2$s</string>
+    <string name="summary_math">%1$d problemas · %2$s</string>
+    <string name="summary_steps">%1$d pasos · límite %2$ds</string>
+    <string name="summary_qr_any">cualquier punto registrado</string>
+    <string name="summary_face">%1$d desafíos · pausa de %2$d fotogramas</string>
+    <string name="summary_movement">%1$ds de movimiento · límite %2$ds</string>
+
+    <string name="cfg_problems">Problemas: %1$d</string>
+    <string name="cfg_difficulty">Dificultad</string>
+    <string name="diff_easy">Fácil</string>
+    <string name="diff_medium">Media</string>
+    <string name="diff_hard">Difícil</string>
+    <string name="cfg_steps">Pasos: %1$d</string>
+    <string name="cfg_time_limit">Límite de tiempo: %1$ds</string>
+    <string name="cfg_target_spot">Punto objetivo</string>
+    <string name="cfg_any_spot">Cualquier punto registrado</string>
+    <string name="cfg_no_spots">Aún no hay puntos QR registrados — cualquier código que escanees será rechazado.</string>
+    <string name="cfg_challenges">Desafíos: %1$d</string>
+    <string name="cfg_hold_frames">Fotogramas de pausa por desafío: %1$d</string>
+    <string name="cfg_movement_required">Movimiento requerido: %1$ds</string>
+    <string name="cfg_no_options">Sin opciones para este tipo de paso.</string>
+</resources>
