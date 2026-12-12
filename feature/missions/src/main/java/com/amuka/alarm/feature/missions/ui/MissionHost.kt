@@ -23,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -48,10 +50,31 @@ fun MissionHost(
     alarmLabel: String = "ALARM",
     alarmTime: String = "",
     extraScreens: Map<String, @Composable (MissionContext, Modifier) -> Unit> = emptyMap(),
+    announce: (String) -> Unit = {},
 ) {
     val state by runner.state.collectAsState()
     val ctx = runner.currentContext
+    val haptics = LocalHapticFeedback.current
     var confirmEmergency by remember { mutableStateOf(false) }
+
+    // T-1401: announce step changes (TTS hook) + haptic on transitions.
+    LaunchedEffect(state) {
+        when (val s = state) {
+            is MissionRunner.State.AtStep -> {
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                announce("Step ${s.index + 1} of ${s.total}: ${s.type}")
+            }
+            is MissionRunner.State.Fallback -> {
+                haptics.performHapticFeedback(HapticFeedbackType.Reject)
+                announce("Switching to backup task")
+            }
+            is MissionRunner.State.Failed -> {
+                haptics.performHapticFeedback(HapticFeedbackType.Reject)
+                announce("Mission failed")
+            }
+            else -> {}
+        }
+    }
 
     if (confirmEmergency) {
         AlertDialog(

@@ -51,6 +51,10 @@ class SettingsStore(private val context: Context) {
     val fallbackType: Flow<String> =
         context.settingsStore.data.map { it[KEY_FALLBACK_TYPE] ?: FALLBACK_MATH }
 
+    /** TTS step announcements during missions (T-1401). */
+    val voicePrompts: Flow<Boolean> =
+        context.settingsStore.data.map { it[KEY_VOICE_PROMPTS] ?: true }
+
     /** Alarm parked by the overlap policy (D-06): pending ring after the active run ends. */
     val queuedAlarmId: Flow<Long> =
         context.settingsStore.data.map { it[KEY_QUEUED_ALARM_ID] ?: -1L }
@@ -104,6 +108,10 @@ class SettingsStore(private val context: Context) {
         context.settingsStore.edit { it[KEY_FALLBACK_TYPE] = type }
     }
 
+    suspend fun setVoicePrompts(enabled: Boolean) {
+        context.settingsStore.edit { it[KEY_VOICE_PROMPTS] = enabled }
+    }
+
     /** Wipes every preference — paired with Room clearAllTables() for delete-all-data. */
     suspend fun clearAll() {
         context.settingsStore.edit { it.clear() }
@@ -136,6 +144,7 @@ class SettingsStore(private val context: Context) {
         private val KEY_WATCHDOG = booleanPreferencesKey("watchdog_enabled")
         private val KEY_HAPTICS_RING = booleanPreferencesKey("haptics_on_ring")
         private val KEY_FALLBACK_TYPE = stringPreferencesKey("fallback_type")
+        private val KEY_VOICE_PROMPTS = booleanPreferencesKey("voice_prompts")
         private val KEY_QUEUED_ALARM_ID = longPreferencesKey("queued_alarm_id")
         private val KEY_QUEUED_ALARM_AT_MS = longPreferencesKey("queued_alarm_at_ms")
     }

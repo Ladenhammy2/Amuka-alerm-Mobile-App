@@ -179,6 +179,12 @@ fun SettingsScreen(onBack: () -> Unit) {
                 subtitle = "Haptic pattern on the alarm stream",
                 checked = haptics,
             ) { scope.launch { settings.setHapticsOnRing(it) } }
+            val voice by settings.voicePrompts.collectAsState(initial = true)
+            SettingSwitch(
+                title = "Voice prompts",
+                subtitle = "Speak step announcements during missions",
+                checked = voice,
+            ) { scope.launch { settings.setVoicePrompts(it) } }
         }
 
         SectionCard(title = "Data") {

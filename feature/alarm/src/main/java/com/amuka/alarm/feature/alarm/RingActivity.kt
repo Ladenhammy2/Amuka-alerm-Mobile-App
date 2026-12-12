@@ -69,6 +69,8 @@ class RingActivity : ComponentActivity() {
     private lateinit var qrController: QrCameraController
     private lateinit var faceController: FaceCameraController
     private lateinit var poseController: PoseCameraController
+    private var announcer: MissionAnnouncer? = null
+    private var voiceOn = false
 
     override fun onResume() {
         super.onResume()
@@ -144,8 +146,11 @@ class RingActivity : ComponentActivity() {
                 ?: runs.byId(runId)?.startedAt
                 ?: System.currentTimeMillis()
             val ceilingDeadline = startedAt + ceilingMin * 60_000L
-            // User-chosen backup task (T-0209 fallback chooser).
-            val fallbackSteps = when (SettingsStore(this@RingActivity).fallbackType.first()) {
+            // User-chosen backup task (T-0209 fallback chooser) + voice prompts (T-1401).
+            val prefs = SettingsStore(this@RingActivity)
+            voiceOn = prefs.voicePrompts.first()
+            if (voiceOn) announcer = MissionAnnouncer(this@RingActivity)
+            val fallbackSteps = when (prefs.fallbackType.first()) {
                 SettingsStore.FALLBACK_STEPS -> listOf(
                     RoutineStepEntity(
                         routineId = -1, position = 0, type = "steps",
@@ -182,6 +187,7 @@ class RingActivity : ComponentActivity() {
                             "face" to { ctx, m -> FaceMissionScreen(ctx, faceController, m) },
                             "dance" to { ctx, m -> DanceMissionScreen(ctx, poseController, m) },
                         ),
+                        announce = { msg -> if (voiceOn) announcer?.speak(msg) },
                     )
                     else -> RingScreen(
                         label = alarmLabel,
@@ -203,6 +209,12 @@ class RingActivity : ComponentActivity() {
                 ?.let { RunRepository(db.alarmRunDao()).finish(it.runId) }
             stopRinging(AlarmOutcome.EMERGENCY_OFF)
         }
+    }
+
+    override fun onDestroy() {
+        announcer?.shutdown()
+        announcer = null
+        super.onDestroy()
     }
 
     private fun stopRinging(outcome: AlarmOutcome? = null) {
