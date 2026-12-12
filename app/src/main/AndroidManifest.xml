@@ -24,6 +24,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Amuka">
 
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_2,face_2" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">

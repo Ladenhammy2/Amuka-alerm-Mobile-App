@@ -1,0 +1,580 @@
+Starting a Gradle Daemon, 1 busy and 3 stopped Daemons could not be reused, use --status for details
+Reusing configuration cache.
+> Task :core:data:preBuild UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :core:common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :core:data:preReleaseBuild UP-TO-DATE
+> Task :core:common:processResources NO-SOURCE
+> Task :core:designsystem:preBuild UP-TO-DATE
+> Task :core:designsystem:preReleaseBuild UP-TO-DATE
+> Task :app:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:data:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:alarm:preBuild UP-TO-DATE
+> Task :feature:alarm:preReleaseBuild UP-TO-DATE
+> Task :core:designsystem:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:alarm:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :core:data:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:designsystem:mergeReleaseNativeLibs NO-SOURCE
+> Task :core:data:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:history:preBuild UP-TO-DATE
+> Task :feature:history:preReleaseBuild UP-TO-DATE
+> Task :core:designsystem:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:missions:preBuild UP-TO-DATE
+> Task :feature:missions:preReleaseBuild UP-TO-DATE
+> Task :feature:alarm:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:history:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:alarm:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:missions:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:missions-vision:preBuild UP-TO-DATE
+> Task :feature:missions-vision:preReleaseBuild UP-TO-DATE
+> Task :feature:missions-vision:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:history:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:history:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:missions:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:routine:preBuild UP-TO-DATE
+> Task :feature:routine:preReleaseBuild UP-TO-DATE
+> Task :feature:missions-vision:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:routine:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:missions-vision:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preReleaseBuild UP-TO-DATE
+> Task :feature:missions:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:setup:preBuild UP-TO-DATE
+> Task :feature:setup:preReleaseBuild UP-TO-DATE
+> Task :feature:settings:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:setup:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :feature:routine:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:setup:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:settings:mergeReleaseNativeLibs NO-SOURCE
+> Task :feature:routine:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:setup:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :feature:settings:copyReleaseJniLibsProjectOnly UP-TO-DATE
+> Task :core:data:processReleaseNavigationResources UP-TO-DATE
+> Task :core:data:generateReleaseResources UP-TO-DATE
+> Task :core:designsystem:generateReleaseResources UP-TO-DATE
+> Task :core:common:compileKotlin UP-TO-DATE
+> Task :core:common:compileJava NO-SOURCE
+> Task :core:common:classes UP-TO-DATE
+> Task :core:data:javaPreCompileRelease UP-TO-DATE
+> Task :core:designsystem:processReleaseNavigationResources UP-TO-DATE
+> Task :core:designsystem:javaPreCompileRelease UP-TO-DATE
+> Task :feature:alarm:generateReleaseResources UP-TO-DATE
+> Task :core:common:jar UP-TO-DATE
+> Task :core:designsystem:packageReleaseResources UP-TO-DATE
+> Task :core:data:packageReleaseResources UP-TO-DATE
+> Task :core:designsystem:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:alarm:packageReleaseResources UP-TO-DATE
+> Task :feature:alarm:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:alarm:parseReleaseLocalResources UP-TO-DATE
+> Task :core:data:parseReleaseLocalResources UP-TO-DATE
+> Task :core:designsystem:generateReleaseRFile UP-TO-DATE
+> Task :feature:alarm:generateReleaseRFile UP-TO-DATE
+> Task :feature:missions:generateReleaseResources UP-TO-DATE
+> Task :core:data:generateReleaseRFile UP-TO-DATE
+> Task :feature:missions:packageReleaseResources UP-TO-DATE
+> Task :feature:missions:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:missions:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:missions:generateReleaseRFile UP-TO-DATE
+> Task :feature:missions:javaPreCompileRelease UP-TO-DATE
+> Task :feature:missions-vision:generateReleaseResources UP-TO-DATE
+> Task :feature:missions-vision:packageReleaseResources UP-TO-DATE
+> Task :feature:missions-vision:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:missions-vision:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:missions-vision:generateReleaseRFile UP-TO-DATE
+> Task :feature:missions-vision:javaPreCompileRelease UP-TO-DATE
+> Task :feature:alarm:javaPreCompileRelease UP-TO-DATE
+> Task :feature:routine:generateReleaseResources UP-TO-DATE
+> Task :feature:routine:packageReleaseResources UP-TO-DATE
+> Task :feature:routine:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:routine:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:routine:generateReleaseRFile UP-TO-DATE
+> Task :feature:routine:javaPreCompileRelease UP-TO-DATE
+> Task :feature:setup:generateReleaseResources UP-TO-DATE
+> Task :feature:setup:packageReleaseResources UP-TO-DATE
+> Task :feature:setup:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:setup:parseReleaseLocalResources UP-TO-DATE
+> Task :core:designsystem:compileReleaseKotlin UP-TO-DATE
+> Task :feature:setup:generateReleaseRFile UP-TO-DATE
+> Task :feature:setup:javaPreCompileRelease UP-TO-DATE
+> Task :core:designsystem:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:history:generateReleaseResources UP-TO-DATE
+> Task :core:designsystem:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:history:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:history:javaPreCompileRelease UP-TO-DATE
+> Task :feature:settings:generateReleaseResources UP-TO-DATE
+> Task :feature:history:packageReleaseResources UP-TO-DATE
+> Task :feature:settings:packageReleaseResources UP-TO-DATE
+> Task :feature:history:parseReleaseLocalResources UP-TO-DATE
+> Task :feature:history:generateReleaseRFile UP-TO-DATE
+> Task :feature:settings:javaPreCompileRelease UP-TO-DATE
+> Task :feature:settings:processReleaseNavigationResources UP-TO-DATE
+> Task :feature:settings:parseReleaseLocalResources UP-TO-DATE
+> Task :core:designsystem:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:designsystem:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:settings:generateReleaseRFile UP-TO-DATE
+> Task :app:generateReleaseBuildConfig UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:processReleaseNavigationResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:generateReleaseRFile UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :core:data:prepareReleaseArtProfile UP-TO-DATE
+> Task :core:designsystem:prepareReleaseArtProfile UP-TO-DATE
+> Task :feature:alarm:prepareReleaseArtProfile UP-TO-DATE
+> Task :feature:history:prepareReleaseArtProfile UP-TO-DATE
+> Task :feature:missions:prepareReleaseArtProfile UP-TO-DATE
+> Task :feature:missions-vision:prepareReleaseArtProfile UP-TO-DATE
+> Task :app:checkReleaseDuplicateClasses UP-TO-DATE
+> Task :feature:settings:prepareReleaseArtProfile UP-TO-DATE
+> Task :app:mergeReleaseNativeLibs UP-TO-DATE
+> Task :feature:routine:prepareReleaseArtProfile UP-TO-DATE
+> Task :feature:setup:prepareReleaseArtProfile UP-TO-DATE
+> Task :app:stripReleaseDebugSymbols UP-TO-DATE
+> Task :core:data:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:extractReleaseNativeSymbolTables UP-TO-DATE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :core:designsystem:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:alarm:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:history:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:missions:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:missions-vision:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:settings:writeReleaseAarMetadata UP-TO-DATE
+> Task :feature:routine:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:compileReleaseNavigationResources UP-TO-DATE
+> Task :feature:setup:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:mergeReleaseArtProfile UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :core:data:extractDeepLinksRelease UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksRelease UP-TO-DATE
+> Task :core:designsystem:processReleaseManifest UP-TO-DATE
+> Task :feature:alarm:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:alarm:processReleaseManifest UP-TO-DATE
+> Task :feature:history:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:history:processReleaseManifest UP-TO-DATE
+> Task :feature:missions:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:missions:processReleaseManifest UP-TO-DATE
+> Task :core:data:processReleaseManifest UP-TO-DATE
+> Task :feature:missions-vision:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:routine:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:missions-vision:processReleaseManifest UP-TO-DATE
+> Task :feature:settings:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:routine:processReleaseManifest UP-TO-DATE
+> Task :feature:setup:extractDeepLinksRelease UP-TO-DATE
+> Task :feature:settings:processReleaseManifest UP-TO-DATE
+> Task :core:data:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:setup:processReleaseManifest UP-TO-DATE
+> Task :core:data:compileReleaseLibraryResources UP-TO-DATE
+> Task :core:designsystem:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :core:designsystem:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:alarm:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:alarm:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:history:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:history:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:missions:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:missions:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:missions-vision:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:missions-vision:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:routine:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:routine:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:settings:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:settings:compileReleaseLibraryResources UP-TO-DATE
+> Task :feature:setup:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :feature:setup:compileReleaseLibraryResources UP-TO-DATE
+> Task :core:designsystem:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseStartupProfile UP-TO-DATE
+> Task :core:designsystem:compressReleaseJavaRes UP-TO-DATE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :core:data:generateReleaseAssets UP-TO-DATE
+> Task :core:designsystem:generateReleaseAssets UP-TO-DATE
+> Task :core:data:mergeReleaseAssets UP-TO-DATE
+> Task :feature:alarm:generateReleaseAssets UP-TO-DATE
+> Task :core:designsystem:mergeReleaseAssets UP-TO-DATE
+> Task :feature:history:generateReleaseAssets UP-TO-DATE
+> Task :feature:alarm:mergeReleaseAssets UP-TO-DATE
+> Task :feature:missions:generateReleaseAssets UP-TO-DATE
+> Task :feature:history:mergeReleaseAssets UP-TO-DATE
+> Task :feature:missions:mergeReleaseAssets UP-TO-DATE
+> Task :feature:routine:generateReleaseAssets UP-TO-DATE
+> Task :feature:missions-vision:generateReleaseAssets UP-TO-DATE
+> Task :feature:routine:mergeReleaseAssets UP-TO-DATE
+> Task :feature:settings:generateReleaseAssets UP-TO-DATE
+> Task :feature:missions-vision:mergeReleaseAssets UP-TO-DATE
+> Task :feature:setup:generateReleaseAssets UP-TO-DATE
+> Task :feature:settings:mergeReleaseAssets UP-TO-DATE
+> Task :feature:setup:mergeReleaseAssets UP-TO-DATE
+> Task :app:extractReleaseVersionControlInfo UP-TO-DATE
+> Task :core:data:extractProguardFiles UP-TO-DATE
+> Task :core:data:prepareLintJarForPublish UP-TO-DATE
+> Task :core:designsystem:createFullJarRelease UP-TO-DATE
+> Task :core:designsystem:extractProguardFiles UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:compressReleaseAssets UP-TO-DATE
+> Task :core:designsystem:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:alarm:extractProguardFiles UP-TO-DATE
+> Task :feature:missions:extractProguardFiles UP-TO-DATE
+> Task :feature:missions:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:missions-vision:extractProguardFiles UP-TO-DATE
+> Task :feature:missions-vision:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:alarm:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:history:extractProguardFiles UP-TO-DATE
+> Task :feature:history:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:routine:extractProguardFiles UP-TO-DATE
+> Task :feature:routine:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:settings:extractProguardFiles UP-TO-DATE
+> Task :feature:settings:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:setup:extractProguardFiles UP-TO-DATE
+> Task :feature:setup:prepareLintJarForPublish UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :core:designsystem:generateReleaseLintModel UP-TO-DATE
+> Task :feature:alarm:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:alarm:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :feature:routine:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :feature:missions-vision:checkReleaseAarMetadata UP-TO-DATE
+> Task :feature:routine:checkReleaseAarMetadata UP-TO-DATE
+> Task :feature:missions-vision:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:missions:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:missions:checkReleaseAarMetadata UP-TO-DATE
+> Task :feature:setup:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:setup:checkReleaseAarMetadata UP-TO-DATE
+> Task :feature:history:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:history:checkReleaseAarMetadata UP-TO-DATE
+> Task :feature:settings:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :feature:settings:checkReleaseAarMetadata UP-TO-DATE
+> Task :core:data:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :core:designsystem:checkReleaseAarMetadata UP-TO-DATE
+> Task :core:designsystem:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :core:designsystem:extractReleaseAnnotations UP-TO-DATE
+> Task :core:designsystem:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:designsystem:mergeReleaseJavaResource UP-TO-DATE
+> Task :core:designsystem:syncReleaseLibJars UP-TO-DATE
+> Task :core:designsystem:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :checks:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:checkReleaseAarMetadata UP-TO-DATE
+> Task :checks:processResources NO-SOURCE
+> Task :core:data:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :core:designsystem:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:missions:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:missions-vision:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:alarm:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:history:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:routine:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:settings:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :feature:setup:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :core:designsystem:generateReleaseLintVitalModel UP-TO-DATE
+> Task :checks:compileKotlin UP-TO-DATE
+> Task :checks:compileJava NO-SOURCE
+> Task :checks:classes UP-TO-DATE
+> Task :checks:jar UP-TO-DATE
+> Task :app:collectReleaseDependencies UP-TO-DATE
+> Task :app:sdkReleaseDependencyData UP-TO-DATE
+> Task :app:validateSigningRelease UP-TO-DATE
+> Task :app:writeReleaseAppMetadata UP-TO-DATE
+> Task :app:writeReleaseSigningConfigVersions UP-TO-DATE
+> Task :core:designsystem:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :core:data:kspReleaseKotlin
+> Task :core:data:extractReleaseAnnotations FROM-CACHE
+> Task :core:data:compileReleaseKotlin FROM-CACHE
+> Task :core:data:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:data:compressReleaseJavaRes FROM-CACHE
+> Task :core:data:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:data:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:data:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:data:mergeReleaseJavaResource
+> Task :core:data:syncReleaseLibJars FROM-CACHE
+> Task :core:data:bundleReleaseLocalLintAar
+> Task :core:data:lintVitalAnalyzeRelease FROM-CACHE
+> Task :core:data:generateReleaseLintModel
+> Task :core:data:generateReleaseLintVitalModel
+> Task :core:data:bundleLibRuntimeToJarRelease
+> Task :core:data:bundleLibCompileToJarRelease
+> Task :core:data:createFullJarRelease
+> Task :feature:missions:compileReleaseKotlin UP-TO-DATE
+> Task :feature:history:compileReleaseKotlin UP-TO-DATE
+> Task :feature:missions:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:settings:compileReleaseKotlin UP-TO-DATE
+> Task :feature:history:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:setup:compileReleaseKotlin UP-TO-DATE
+> Task :feature:missions:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:missions:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:history:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:setup:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:setup:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:missions:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:setup:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:history:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:settings:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:history:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:settings:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:setup:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:history:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:missions:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:settings:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:settings:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:settings:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:setup:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:history:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:missions:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:settings:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:setup:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:missions:createFullJarRelease UP-TO-DATE
+> Task :feature:history:createFullJarRelease UP-TO-DATE
+> Task :feature:routine:compileReleaseKotlin UP-TO-DATE
+> Task :feature:routine:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:routine:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:routine:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:routine:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:routine:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:routine:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:routine:createFullJarRelease UP-TO-DATE
+> Task :feature:settings:createFullJarRelease UP-TO-DATE
+> Task :feature:missions:generateReleaseLintModel UP-TO-DATE
+> Task :feature:history:generateReleaseLintModel UP-TO-DATE
+> Task :feature:setup:createFullJarRelease UP-TO-DATE
+> Task :feature:routine:generateReleaseLintModel UP-TO-DATE
+> Task :feature:setup:generateReleaseLintModel UP-TO-DATE
+> Task :feature:settings:generateReleaseLintModel UP-TO-DATE
+> Task :feature:routine:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:routine:mergeReleaseJavaResource UP-TO-DATE
+> Task :feature:routine:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:routine:syncReleaseLibJars UP-TO-DATE
+> Task :feature:missions-vision:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:missions:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:routine:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :feature:missions:mergeReleaseJavaResource UP-TO-DATE
+> Task :feature:missions:syncReleaseLibJars UP-TO-DATE
+> Task :feature:missions:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:setup:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:setup:mergeReleaseJavaResource UP-TO-DATE
+> Task :feature:history:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:history:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:history:mergeReleaseJavaResource UP-TO-DATE
+> Task :feature:setup:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:setup:syncReleaseLibJars UP-TO-DATE
+> Task :feature:setup:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :feature:history:syncReleaseLibJars UP-TO-DATE
+> Task :feature:history:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :feature:settings:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:settings:mergeReleaseJavaResource UP-TO-DATE
+> Task :feature:missions:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :feature:missions:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :feature:settings:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:settings:syncReleaseLibJars UP-TO-DATE
+> Task :feature:settings:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :feature:routine:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :feature:history:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :feature:setup:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :feature:history:generateReleaseLintVitalModel UP-TO-DATE
+> Task :feature:settings:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :feature:settings:generateReleaseLintVitalModel UP-TO-DATE
+> Task :feature:missions:generateReleaseLintVitalModel UP-TO-DATE
+> Task :feature:routine:generateReleaseLintVitalModel UP-TO-DATE
+> Task :feature:setup:generateReleaseLintVitalModel UP-TO-DATE
+> Task :feature:missions-vision:compileReleaseKotlin UP-TO-DATE
+> Task :feature:missions-vision:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:missions-vision:compressReleaseJavaRes UP-TO-DATE
+> Task :feature:missions-vision:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :feature:missions-vision:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :feature:missions-vision:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :feature:missions-vision:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:missions-vision:createFullJarRelease UP-TO-DATE
+> Task :feature:missions-vision:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :feature:missions-vision:mergeReleaseJavaResource UP-TO-DATE
+> Task :feature:missions-vision:syncReleaseLibJars UP-TO-DATE
+> Task :feature:missions-vision:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :feature:alarm:extractReleaseAnnotations UP-TO-DATE
+> Task :feature:missions-vision:generateReleaseLintModel UP-TO-DATE
+> Task :feature:missions-vision:generateReleaseLintVitalModel UP-TO-DATE
+> Task :feature:missions-vision:lintVitalAnalyzeRelease UP-TO-DATE
+> Task :feature:alarm:compileReleaseKotlin
+e: Daemon compilation failed
+java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.compileWithDaemon(BaseCompilationOperationImpl.kt:222)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:91)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:55)
+	at org.jetbrains.kotlin.buildtools.internal.CancellableBuildOperationImpl.executeImpl(CancellableBuildOperationImpl.kt:58)
+	at org.jetbrains.kotlin.buildtools.internal.BuildOperationImpl.execute(BuildOperationImpl.kt:33)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation$lambda$1(KotlinToolchainsImpl.kt:74)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation(KotlinToolchainsImpl.kt:78)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.performCompilation(BuildToolsApiCompilationWork.kt:184)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.compileInDaemon(BuildToolsApiCompilationWork.kt:261)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:309)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$500(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:298)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:294)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:286)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:130)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:135)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.FileNotFoundException: C:\xampp\htdocs\alarm\feature\alarm\build\intermediates\built_in_kotlinc\release\compileReleaseKotlin\classes\com\amuka\alarm\feature\alarm\ui\AlarmEditScreenKt.class (The system cannot find the file specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:213)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:152)
+	at kotlin.io.FilesKt__FileReadWriteKt.readBytes(FileReadWrite.kt:73)
+	at org.jetbrains.kotlin.incremental.LocalFileKotlinClass$Companion.create(LocalFileKotlinClass.kt:37)
+	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:39)
+	at org.jetbrains.kotlin.compilerRunner.OutputItemsCollectorKt.toGeneratedFile(OutputItemsCollector.kt:59)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:561)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:451)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:327)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:139)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:782)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:108)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:2046)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	... 3 more
+w: Failed to compile with Kotlin daemon: java.lang.Exception
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:69)
+	at org.jetbrains.kotlin.daemon.common.CompileService$CallResult$Error.get(CompileService.kt:65)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.compileWithDaemon(BaseCompilationOperationImpl.kt:222)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:91)
+	at org.jetbrains.kotlin.buildtools.internal.BaseCompilationOperationImpl.executeCancellableImpl(BaseCompilationOperationImpl.kt:55)
+	at org.jetbrains.kotlin.buildtools.internal.CancellableBuildOperationImpl.executeImpl(CancellableBuildOperationImpl.kt:58)
+	at org.jetbrains.kotlin.buildtools.internal.BuildOperationImpl.execute(BuildOperationImpl.kt:33)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation$lambda$1(KotlinToolchainsImpl.kt:74)
+	at org.jetbrains.kotlin.buildtools.internal.KotlinToolchainsImpl$BuildSessionImpl.executeOperation(KotlinToolchainsImpl.kt:78)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.performCompilation(BuildToolsApiCompilationWork.kt:184)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.compileInDaemon(BuildToolsApiCompilationWork.kt:261)
+	at org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork.execute(BuildToolsApiCompilationWork.kt:309)
+	at org.gradle.workers.internal.DefaultWorkerServer.execute(DefaultWorkerServer.java:68)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:64)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1$1.create(NoIsolationWorkerFactory.java:61)
+	at org.gradle.internal.classloader.ClassLoaderUtils.executeInClassloader(ClassLoaderUtils.java:102)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.lambda$execute$0(NoIsolationWorkerFactory.java:61)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:44)
+	at org.gradle.workers.internal.AbstractWorker$1.call(AbstractWorker.java:41)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+	at org.gradle.workers.internal.AbstractWorker.executeWrappedInBuildOperation(AbstractWorker.java:41)
+	at org.gradle.workers.internal.NoIsolationWorkerFactory$1.execute(NoIsolationWorkerFactory.java:58)
+	at org.gradle.workers.internal.DefaultWorkerExecutor.lambda$submitWork$0(DefaultWorkerExecutor.java:174)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runExecution(DefaultConditionalExecutionQueue.java:191)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.access$500(DefaultConditionalExecutionQueue.java:112)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner$1.run(DefaultConditionalExecutionQueue.java:168)
+	at org.gradle.internal.Factories$1.create(Factories.java:30)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.lambda$runAndReleaseLocks$0(DefaultWorkerLeaseService.java:300)
+	at org.gradle.internal.work.ResourceLockStatistics$1.measure(ResourceLockStatistics.java:43)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAndReleaseLocks(DefaultWorkerLeaseService.java:298)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocksAcquired(DefaultWorkerLeaseService.java:294)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:286)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:130)
+	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:135)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.runBatch(DefaultConditionalExecutionQueue.java:163)
+	at org.gradle.internal.work.DefaultConditionalExecutionQueue$ExecutionRunner.run(DefaultConditionalExecutionQueue.java:125)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.FileNotFoundException: C:\xampp\htdocs\alarm\feature\alarm\build\intermediates\built_in_kotlinc\release\compileReleaseKotlin\classes\com\amuka\alarm\feature\alarm\ui\AlarmEditScreenKt.class (The system cannot find the file specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:213)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:152)
+	at kotlin.io.FilesKt__FileReadWriteKt.readBytes(FileReadWrite.kt:73)
+	at org.jetbrains.kotlin.incremental.LocalFileKotlinClass$Companion.create(LocalFileKotlinClass.kt:37)
+	at org.jetbrains.kotlin.build.GeneratedJvmClass.<init>(generatedFiles.kt:39)
+	at org.jetbrains.kotlin.compilerRunner.OutputItemsCollectorKt.toGeneratedFile(OutputItemsCollector.kt:59)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.doCompile(IncrementalCompilerRunner.kt:561)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileImpl(IncrementalCompilerRunner.kt:451)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compileNonIncrementally(IncrementalCompilerRunner.kt:327)
+	at org.jetbrains.kotlin.incremental.IncrementalCompilerRunner.compile(IncrementalCompilerRunner.kt:139)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.execIncrementalCompiler(CompileServiceImpl.kt:782)
+	at org.jetbrains.kotlin.daemon.CompileServiceImplBase.access$execIncrementalCompiler(CompileServiceImpl.kt:108)
+	at org.jetbrains.kotlin.daemon.CompileServiceImpl.compile(CompileServiceImpl.kt:2046)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.rmi/sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:360)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:200)
+	at java.rmi/sun.rmi.transport.Transport$1.run(Transport.java:197)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:714)
+	at java.rmi/sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:598)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:844)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:721)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400)
+	at java.rmi/sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:720)
+	... 3 more
+Using fallback strategy: Compile without Kotlin daemon
+Try ./gradlew --stop if this issue persists
+If it does not look related to your configuration, please file an issue with logs to https://kotl.in/issue
+
+> Task :feature:alarm:compileReleaseKotlin FAILED
+w: Detected multiple Kotlin daemon sessions at 
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':feature:alarm:compileReleaseKotlin' (registered by plugin 'com.android.internal.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Index 6 out of bounds for length 0
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 5m 22s
+340 actionable tasks: 9 executed, 5 from cache, 326 up-to-date
+Configuration cache entry reused.

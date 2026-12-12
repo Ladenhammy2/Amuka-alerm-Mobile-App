@@ -63,9 +63,15 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            if (hasReleaseKey) {
-                signingConfig = signingConfigs.getByName("release")
+            // Real keystore when keystore.properties exists (T-0104); debug key
+            // otherwise so the release APK stays installable for side-loading.
+            signingConfig = if (hasReleaseKey) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
             }
+            // Ship phones only — x86 libs remain in debug builds for emulators.
+            ndk { abiFilters += "arm64-v8a" }
         }
         debug {
             applicationIdSuffix = ".debug"
