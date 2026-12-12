@@ -47,6 +47,7 @@ fun AlarmListScreen(
     onAdd: () -> Unit = {},
     onHistory: () -> Unit = {},
     onSettings: () -> Unit = {},
+    onSetup: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val alarms by db.alarmDao().observeAll().collectAsState(initial = emptyList())
@@ -58,6 +59,7 @@ fun AlarmListScreen(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text("Alarms", style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.weight(1f))
+            TextButton(onClick = onSetup) { Text("Setup") }
             TextButton(onClick = onHistory) { Text("History") }
             TextButton(onClick = onSettings) { Text("Settings") }
         }

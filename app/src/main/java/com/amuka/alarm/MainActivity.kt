@@ -19,7 +19,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import com.amuka.alarm.core.data.SettingsStore
+import com.amuka.alarm.core.data.local.AlarmEntity
 import com.amuka.alarm.core.data.local.AmukaDatabase
+import com.amuka.alarm.core.data.repository.AlarmRepository
+import com.amuka.alarm.core.data.repository.RoutineRepository
+import com.amuka.alarm.core.data.repository.RoutineRepository.StepSpec
 import com.amuka.alarm.core.designsystem.theme.AmukaTheme
 import com.amuka.alarm.feature.alarm.AlarmScheduler
 import com.amuka.alarm.feature.alarm.Watchdog
@@ -29,6 +36,9 @@ import com.amuka.alarm.feature.history.ui.HistoryScreen
 import com.amuka.alarm.feature.missions.vision.qr.QrSpotsScreen
 import com.amuka.alarm.feature.routine.ui.RoutineBuilderScreen
 import com.amuka.alarm.feature.settings.ui.SettingsScreen
+import com.amuka.alarm.feature.setup.ui.SetupScreen
+import java.time.ZonedDateTime
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -42,11 +52,17 @@ class MainActivity : ComponentActivity() {
         }
         val db = AmukaDatabase.getInstance(this)
         val scheduler = AlarmScheduler(this)
+        val settings = SettingsStore(this)
         setContent {
             AmukaTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val nav = rememberNavController()
-                    NavHost(nav, startDestination = "alarms") {
+                    // First launch goes through reliability setup (T-0901).
+                    val onboardingDone by produceState<Boolean?>(initialValue = null) {
+                        value = settings.onboardingDone.first()
+                    }
+                    val done = onboardingDone ?: return@Surface
+                    NavHost(nav, startDestination = if (done) "alarms" else "setup") {
                         composable("alarms") {
                             Column(Modifier.fillMaxSize()) {
                                 AlarmListScreen(
@@ -57,6 +73,7 @@ class MainActivity : ComponentActivity() {
                                     onAdd = { nav.navigate("edit/0") },
                                     onHistory = { nav.navigate("history") },
                                     onSettings = { nav.navigate("settings") },
+                                    onSetup = { nav.navigate("setup") },
                                 )
                                 if (BuildConfig.DEBUG) {
                                     OutlinedButton(
@@ -98,6 +115,44 @@ class MainActivity : ComponentActivity() {
                         }
                         composable("settings") {
                             SettingsScreen(onBack = { nav.popBackStack() })
+                        }
+                        composable("setup") {
+                            SetupScreen(
+                                eventDao = db.alarmEventDao(),
+                                onboarding = !done,
+                                onTestAlarm = {
+                                    lifecycleScope.launch {
+                                        runCatching {
+                                            val routineId = RoutineRepository(db.routineDao()).create(
+                                                "Self-check",
+                                                listOf(StepSpec("math", """{"count":1}""")),
+                                            )
+                                            val trigger = System.currentTimeMillis() + 70_000
+                                            val zdt = ZonedDateTime.ofInstant(
+                                                java.time.Instant.ofEpochMilli(trigger),
+                                                java.time.ZoneId.systemDefault(),
+                                            )
+                                            val id = AlarmRepository(db.alarmDao(), db.alarmEventDao()).upsert(
+                                                AlarmEntity(
+                                                    hour = zdt.hour, minute = zdt.minute,
+                                                    daysMask = 0x7F, label = "Self-check",
+                                                    toneUri = null, enabled = false,
+                                                    routineId = routineId,
+                                                    createdAt = System.currentTimeMillis(),
+                                                ),
+                                            )
+                                            scheduler.schedule(id, trigger, scheduler.showIntent(this@MainActivity))
+                                        }
+                                    }
+                                },
+                                onDone = {
+                                    lifecycleScope.launch {
+                                        settings.setOnboardingDone(true)
+                                        nav.navigate("alarms") { popUpTo(0) { inclusive = true } }
+                                    }
+                                },
+                                onBack = { nav.popBackStack() },
+                            )
                         }
                         composable(
                             "routine/{routineId}",
