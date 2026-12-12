@@ -31,6 +31,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -219,9 +220,14 @@ class RingService : Service() {
             @Suppress("DEPRECATION")
             getSystemService(Vibrator::class.java)
         }
-        vibrator?.vibrate(
-            VibrationEffect.createWaveform(longArrayOf(0, 500, 500), 0),
-        )
+        // Respect the accessibility toggle (T-1101).
+        scope.launch {
+            if (SettingsStore(this@RingService).hapticsOnRing.first()) {
+                vibrator?.vibrate(
+                    VibrationEffect.createWaveform(longArrayOf(0, 500, 500), 0),
+                )
+            }
+        }
     }
 
     override fun onDestroy() {

@@ -4,8 +4,10 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
 import com.amuka.alarm.core.data.EventStore
+import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.data.repository.RunRepository
+import kotlinx.coroutines.flow.first
 import timber.log.Timber
 
 /**
@@ -21,6 +23,7 @@ class Watchdog(private val context: Context) {
     private val db get() = AmukaDatabase.getInstance(context)
 
     suspend fun resumeIfNeeded(now: Long = System.currentTimeMillis()) {
+        if (!SettingsStore(context).watchdogEnabled.first()) return
         val active = db.alarmRunDao().active() ?: return
         if (now - active.startedAt > STALE_MS) {
             closeStale(active.alarmId, active.runId, now - active.startedAt)

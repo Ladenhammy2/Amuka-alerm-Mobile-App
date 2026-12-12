@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.NextTrigger
+import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AlarmEntity
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.data.repository.AlarmRepository
@@ -53,6 +54,7 @@ import com.amuka.alarm.feature.alarm.AlarmScheduler
 import com.amuka.alarm.feature.alarm.PipelineSelfCheck
 import java.time.DayOfWeek
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -79,6 +81,8 @@ fun AlarmEditScreen(
     var loaded by remember { mutableStateOf(false) }
     var existing by remember { mutableStateOf<AlarmEntity?>(null) }
     var routineSummary by remember { mutableStateOf("") }
+    var defaultEmergencyMin by remember { mutableStateOf(10) }
+    var defaultRampSec by remember { mutableStateOf(30) }
 
     val timeState = rememberTimePickerState(7, 0, is24Hour = true)
     var days by remember { mutableStateOf(setOf<DayOfWeek>()) }
@@ -105,6 +109,11 @@ fun AlarmEditScreen(
             }
         } else {
             // New alarm defaults: every day, "Wake up" routine (3 math problems).
+            // Tone/timeout/ramp seed from Settings (T-1101).
+            val prefs = SettingsStore(context)
+            defaultEmergencyMin = prefs.defaultEmergencyOffMinutes.first()
+            defaultRampSec = prefs.defaultVolumeRampSec.first()
+            toneUri = prefs.defaultToneUri.first()
             days = DayOfWeek.entries.toSet()
             label = "Wake up"
             routineSummary = "Wake up — 1 step(s): math ×3"
@@ -140,11 +149,11 @@ fun AlarmEditScreen(
 
     // Created after `loaded` so edits seed from the stored alarm (post-gate).
     val emergencySlider = rememberSliderState(
-        value = (existing?.emergencyOffMinutes ?: 10).toFloat(),
+        value = (existing?.emergencyOffMinutes ?: defaultEmergencyMin).toFloat(),
         trackRange = 1f..120f,
     )
     val rampSlider = rememberSliderState(
-        value = (existing?.volumeRampSeconds ?: 30).toFloat(),
+        value = (existing?.volumeRampSeconds ?: defaultRampSec).toFloat(),
         trackRange = 0f..300f,
     )
 

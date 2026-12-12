@@ -33,6 +33,20 @@ class SettingsStore(private val context: Context) {
     val lastSelfCheckAt: Flow<Long> =
         context.settingsStore.data.map { it[KEY_LAST_SELF_CHECK_MS] ?: 0L }
 
+    val defaultVolumeRampSec: Flow<Int> =
+        context.settingsStore.data.map { it[KEY_VOLUME_RAMP_SEC] ?: 30 }
+
+    val defaultToneUri: Flow<String?> =
+        context.settingsStore.data.map { it[KEY_DEFAULT_TONE] }
+
+    /** Master switch for the foreground resume watchdog (T-1101). */
+    val watchdogEnabled: Flow<Boolean> =
+        context.settingsStore.data.map { it[KEY_WATCHDOG] ?: true }
+
+    /** Vibrate while ringing (accessibility/data-control, T-1101). */
+    val hapticsOnRing: Flow<Boolean> =
+        context.settingsStore.data.map { it[KEY_HAPTICS_RING] ?: true }
+
     /** Alarm parked by the overlap policy (D-06): pending ring after the active run ends. */
     val queuedAlarmId: Flow<Long> =
         context.settingsStore.data.map { it[KEY_QUEUED_ALARM_ID] ?: -1L }
@@ -64,6 +78,29 @@ class SettingsStore(private val context: Context) {
         context.settingsStore.edit { it[KEY_LAST_SELF_CHECK_MS] = ms }
     }
 
+    suspend fun setDefaultVolumeRampSec(sec: Int) {
+        context.settingsStore.edit { it[KEY_VOLUME_RAMP_SEC] = sec.coerceIn(0, 300) }
+    }
+
+    suspend fun setDefaultToneUri(uri: String?) {
+        context.settingsStore.edit { prefs ->
+            if (uri == null) prefs.remove(KEY_DEFAULT_TONE) else prefs[KEY_DEFAULT_TONE] = uri
+        }
+    }
+
+    suspend fun setWatchdogEnabled(enabled: Boolean) {
+        context.settingsStore.edit { it[KEY_WATCHDOG] = enabled }
+    }
+
+    suspend fun setHapticsOnRing(enabled: Boolean) {
+        context.settingsStore.edit { it[KEY_HAPTICS_RING] = enabled }
+    }
+
+    /** Wipes every preference — paired with Room clearAllTables() for delete-all-data. */
+    suspend fun clearAll() {
+        context.settingsStore.edit { it.clear() }
+    }
+
     suspend fun enqueueAlarm(alarmId: Long, atMs: Long = System.currentTimeMillis()) {
         context.settingsStore.edit { prefs ->
             prefs[KEY_QUEUED_ALARM_ID] = alarmId
@@ -84,6 +121,10 @@ class SettingsStore(private val context: Context) {
         val KEY_EMERGENCY_OFF_MIN = intPreferencesKey("default_emergency_off_min")
         val KEY_LANGUAGE = stringPreferencesKey("default_language")
         val KEY_LAST_SELF_CHECK_MS = longPreferencesKey("last_self_check_ms")
+        val KEY_VOLUME_RAMP_SEC = intPreferencesKey("default_volume_ramp_sec")
+        val KEY_DEFAULT_TONE = stringPreferencesKey("default_tone_uri")
+        val KEY_WATCHDOG = booleanPreferencesKey("watchdog_enabled")
+        val KEY_HAPTICS_RING = booleanPreferencesKey("haptics_on_ring")
         val KEY_QUEUED_ALARM_ID = longPreferencesKey("queued_alarm_id")
         val KEY_QUEUED_ALARM_AT_MS = longPreferencesKey("queued_alarm_at_ms")
     }

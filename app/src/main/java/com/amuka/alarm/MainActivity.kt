@@ -28,6 +28,7 @@ import com.amuka.alarm.feature.alarm.ui.AlarmListScreen
 import com.amuka.alarm.feature.history.ui.HistoryScreen
 import com.amuka.alarm.feature.missions.vision.qr.QrSpotsScreen
 import com.amuka.alarm.feature.routine.ui.RoutineBuilderScreen
+import com.amuka.alarm.feature.settings.ui.SettingsScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -55,6 +56,7 @@ class MainActivity : ComponentActivity() {
                                     onEdit = { id -> nav.navigate("edit/$id") },
                                     onAdd = { nav.navigate("edit/0") },
                                     onHistory = { nav.navigate("history") },
+                                    onSettings = { nav.navigate("settings") },
                                 )
                                 if (BuildConfig.DEBUG) {
                                     OutlinedButton(
@@ -93,6 +95,9 @@ class MainActivity : ComponentActivity() {
                         }
                         composable("history") {
                             HistoryScreen(db = db, onBack = { nav.popBackStack() })
+                        }
+                        composable("settings") {
+                            SettingsScreen(onBack = { nav.popBackStack() })
                         }
                         composable(
                             "routine/{routineId}",
