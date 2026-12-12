@@ -36,4 +36,6 @@
     <string name="dance_arms_legs">حرّك ذراعيك وساقيك معًا</string>
     <string name="dance_arms">حرّك ذراعيك</string>
     <string name="dance_progress">%1$ds / %2$ds</string>
+    <string name="qr_registered_spot">الموقع المسجّل: %1$s</string>
+    <string name="camera_needed">هذه المهمة تحتاج إلى إذن الكاميرا</string>
 </resources>

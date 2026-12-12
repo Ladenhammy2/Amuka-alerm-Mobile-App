@@ -56,4 +56,26 @@
     <string name="notif_channel_alarms">闹钟</string>
     <string name="notif_title">Amuka 闹钟</string>
     <string name="notif_ringing">闹钟响铃中</string>
+    <string name="next_alarm_banner">下一个闹钟</string>
+    <string name="next_alarm_today">今天</string>
+    <string name="next_alarm_tomorrow">明天</string>
+    <string name="next_alarm_in_hm">%1$d小时%2$d分后</string>
+    <string name="next_alarm_in_m">%1$d分钟后</string>
+    <string name="step_math">数学题</string>
+    <string name="step_steps">步数</string>
+    <string name="step_qr">水槽二维码</string>
+    <string name="step_face">面部检查</string>
+    <string name="step_dance">跳舞</string>
+    <string name="step_seated">坐姿动作</string>
+    <string name="step_sub_math">%1$d 道题</string>
+    <string name="step_sub_steps">%1$d 步</string>
+    <string name="step_sub_qr_any">任意已注册地点</string>
+    <string name="step_sub_qr_spot">地点：%1$s</string>
+    <string name="step_sub_face">%1$d 个挑战</string>
+    <string name="step_sub_movement">%1$d 秒动作</string>
+    <string name="add_step">+ 添加步骤</string>
+    <string name="add_step_title">添加步骤</string>
+    <string name="exertion_title">身体活动</string>
+    <string name="exertion_warning">“%1$s”步骤需要你活动身体。如果运动对你不安全请跳过此类型 — 坐姿和非体力任务也能叫醒你。</string>
+    <string name="got_it">知道了</string>
 </resources>

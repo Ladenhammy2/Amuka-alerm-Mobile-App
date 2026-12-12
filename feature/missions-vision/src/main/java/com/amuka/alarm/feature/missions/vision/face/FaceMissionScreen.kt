@@ -1,5 +1,8 @@
 package com.amuka.alarm.feature.missions.vision.face
 
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -12,7 +15,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -20,6 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,6 +55,11 @@ fun FaceMissionScreen(
     val state = ui as? FaceUiState
     val owner = LocalLifecycleOwner.current
     val activity = LocalContext.current as? ComponentActivity
+
+    var granted by remember { mutableStateOf(controller.permissionGranted) }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted = controller.permissionGranted }
 
     // Low-light helper (REQ-055): max screen brightness while too dark,
     // restore when it clears or we leave.
@@ -79,15 +92,47 @@ fun FaceMissionScreen(
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            AndroidView(
-                factory = { context ->
-                    PreviewView(context).apply {
-                        scaleType = PreviewView.ScaleType.FILL_CENTER
-                        controller.bind(owner, surfaceProvider)
-                    }
-                },
-                modifier = Modifier.fillMaxSize(),
-            )
+            if (granted) {
+                AndroidView(
+                    factory = { context ->
+                        PreviewView(context).apply {
+                            scaleType = PreviewView.ScaleType.FILL_CENTER
+                            controller.bind(owner, surfaceProvider)
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            } else {
+                Column(
+                    Modifier.align(Alignment.Center),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        stringResource(R.string.camera_needed),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(onClick = {
+                        permissionLauncher.launch(Manifest.permission.CAMERA)
+                    }) { Text(stringResource(R.string.grant_camera)) }
+                }
+            }
+            // Dashed oval face frame (mock: "put your face here").
+            androidx.compose.foundation.Canvas(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .size(220.dp, 290.dp),
+            ) {
+                drawOval(
+                    color = Color(0xFFF5A623),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(
+                        width = 3.dp.toPx(),
+                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(
+                            floatArrayOf(20f, 14f),
+                        ),
+                    ),
+                )
+            }
             // White fill border — adds light on the face in dim rooms (REQ-055).
             if (state?.tooDark == true) {
                 Box(

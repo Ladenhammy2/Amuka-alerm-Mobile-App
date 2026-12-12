@@ -36,4 +36,6 @@
     <string name="dance_arms_legs">بازو اور ٹانگیں دونوں ہلائیں</string>
     <string name="dance_arms">اپنے بازو ہلائیں</string>
     <string name="dance_progress">%1$ds / %2$ds</string>
+    <string name="qr_registered_spot">رجسٹرڈ مقام: %1$s</string>
+    <string name="camera_needed">اس مشن کو کیمرے کی اجازت درکار ہے</string>
 </resources>

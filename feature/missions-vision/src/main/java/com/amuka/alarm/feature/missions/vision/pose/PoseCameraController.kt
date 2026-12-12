@@ -2,6 +2,9 @@ package com.amuka.alarm.feature.missions.vision.pose
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
@@ -31,6 +34,9 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
 
     private var provider: ProcessCameraProvider? = null
     private var detector: PoseDetector? = null
+    private var active = false
+    private var bindAttempts = 0
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     val cameraPresent: Boolean
         get() = context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT)
@@ -41,32 +47,48 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
         ) == PackageManager.PERMISSION_GRANTED
 
     fun bind(owner: LifecycleOwner, surfaceProvider: Preview.SurfaceProvider) {
+        if (!permissionGranted) {
+            Log.w(TAG, "bind skipped — camera permission not granted")
+            return
+        }
+        active = true
         val future = ProcessCameraProvider.getInstance(context)
         future.addListener(
             {
-                val provider = future.get()
-                this.provider = provider
-                val detector = PoseDetection.getClient(
-                    PoseDetectorOptions.Builder()
-                        .setDetectorMode(PoseDetectorOptions.STREAM_MODE)
-                        .build(),
-                )
-                this.detector = detector
+                runCatching {
+                    val provider = future.get()
+                    this.provider = provider
 
-                val analysis = ImageAnalysis.Builder()
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .build()
-                analysis.setAnalyzer(ContextCompat.getMainExecutor(context)) { proxy ->
-                    val media = proxy.image
-                    if (media == null) {
-                        proxy.close()
-                        return@setAnalyzer
-                    }
-                    val w = media.width.toFloat()
-                    val h = media.height.toFloat()
-                    detector.process(
-                        InputImage.fromMediaImage(media, proxy.imageInfo.rotationDegrees),
-                    ).addOnSuccessListener { pose ->
+                    // Preview + analysis bind FIRST so the feed shows immediately;
+                    // the detector is created lazily per frame below.
+                    val analysis = ImageAnalysis.Builder()
+                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                        .build()
+                    analysis.setAnalyzer(ContextCompat.getMainExecutor(context)) { proxy ->
+                        val media = proxy.image
+                        if (media == null) {
+                            proxy.close()
+                            return@setAnalyzer
+                        }
+                        val d = detector ?: runCatching {
+                            PoseDetection.getClient(
+                                PoseDetectorOptions.Builder()
+                                    .setDetectorMode(PoseDetectorOptions.STREAM_MODE)
+                                    .build(),
+                            ).also { detector = it }
+                        }.onFailure {
+                            Log.w(TAG, "pose detector not ready: ${it.message}")
+                        }.getOrNull()
+                        if (d == null) {
+                            proxy.close()
+                            return@setAnalyzer
+                        }
+                        val w = media.width.toFloat()
+                        val h = media.height.toFloat()
+                        runCatching {
+                            d.process(
+                                InputImage.fromMediaImage(media, proxy.imageInfo.rotationDegrees),
+                            ).addOnSuccessListener { pose ->
                         val marks = mutableMapOf<String, PosePoint>()
                         JOINT_MAP.forEach { (key, type) ->
                             pose.getPoseLandmark(type)?.let { lm ->
@@ -80,21 +102,39 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
                         _poses.tryEmit(
                             PoseFrame(System.currentTimeMillis(), marks),
                         )
-                    }.addOnCompleteListener { proxy.close() }
-                }
+                            }.addOnCompleteListener { proxy.close() }
+                        }.onFailure {
+                            Log.w(TAG, "pose scan failed: ${it.message}")
+                            proxy.close()
+                        }
+                    }
 
-                val preview = Preview.Builder().build()
-                    .also { it.surfaceProvider = surfaceProvider }
-                provider.unbindAll()
-                provider.bindToLifecycle(
-                    owner, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis,
-                )
+                    val preview = Preview.Builder().build()
+                        .also { it.surfaceProvider = surfaceProvider }
+                    provider.unbindAll()
+                    provider.bindToLifecycle(
+                        owner, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis,
+                    )
+                    bindAttempts = 0
+                }.onFailure {
+                    Log.e(TAG, "camera bind failed", it)
+                    if (active && bindAttempts < MAX_BIND_ATTEMPTS) {
+                        bindAttempts++
+                        mainHandler.postDelayed(
+                            { bind(owner, surfaceProvider) },
+                            BIND_RETRY_MS,
+                        )
+                    }
+                }
             },
             ContextCompat.getMainExecutor(context),
         )
     }
 
     fun unbind() {
+        active = false
+        bindAttempts = 0
+        mainHandler.removeCallbacksAndMessages(null)
         provider?.unbindAll()
         provider = null
         detector?.close()
@@ -102,6 +142,9 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
     }
 
     private companion object {
+        const val TAG = "PoseCameraController"
+        const val MAX_BIND_ATTEMPTS = 3
+        const val BIND_RETRY_MS = 700L
         val JOINT_MAP: Map<String, Int> = mapOf(
             PoseJoints.LEFT_SHOULDER to PoseLandmark.LEFT_SHOULDER,
             PoseJoints.RIGHT_SHOULDER to PoseLandmark.RIGHT_SHOULDER,

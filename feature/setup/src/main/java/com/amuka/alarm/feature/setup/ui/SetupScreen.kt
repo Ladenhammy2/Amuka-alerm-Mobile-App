@@ -54,7 +54,8 @@ fun SetupScreen(
     onDone: () -> Unit,
     onBack: () -> Unit,
 ) {
-    val context = LocalContext.current.applicationContext
+    val activityContext = LocalContext.current
+    val context = activityContext.applicationContext
     val scope = rememberCoroutineScope()
 
     var items by remember { mutableStateOf(SetupChecklist.evaluate(context)) }
@@ -117,7 +118,7 @@ fun SetupScreen(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items.forEach { item ->
                     ChecklistRow(item) {
-                        item.fixIntent?.let { context.startActivity(it) }
+                        item.fixIntent?.let { runCatching { activityContext.startActivity(it) } }
                         item.runtimePermissions?.let {
                             pendingRequest = item.id
                             permLauncher.launch(it.toTypedArray())

@@ -36,4 +36,6 @@
     <string name="dance_arms_legs">同时活动手臂和腿</string>
     <string name="dance_arms">活动你的手臂</string>
     <string name="dance_progress">%1$ds / %2$ds</string>
+    <string name="qr_registered_spot">已注册地点：%1$s</string>
+    <string name="camera_needed">此任务需要相机权限</string>
 </resources>

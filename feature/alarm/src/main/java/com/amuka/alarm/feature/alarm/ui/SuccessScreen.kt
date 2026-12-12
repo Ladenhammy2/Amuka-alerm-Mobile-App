@@ -65,8 +65,18 @@ fun SuccessScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("✓", style = MaterialTheme.typography.displayLarge,
-                color = MaterialTheme.colorScheme.primary)
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(96.dp),
+            ) {
+                Text(
+                    "✓",
+                    style = MaterialTheme.typography.displayMedium,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.padding(16.dp),
+                )
+            }
             Spacer(Modifier.height(8.dp))
             Text(stringResource(R.string.success_header), style = MaterialTheme.typography.headlineMedium)
             event?.let { e ->

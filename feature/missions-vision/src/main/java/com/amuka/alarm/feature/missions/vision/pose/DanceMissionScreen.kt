@@ -1,5 +1,8 @@
 package com.amuka.alarm.feature.missions.vision.pose
 
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -20,6 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -47,6 +54,11 @@ fun DanceMissionScreen(
     val state = ui as? DanceUiState
     val owner = LocalLifecycleOwner.current
 
+    var granted by remember { mutableStateOf(controller.permissionGranted) }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted = controller.permissionGranted }
+
     DisposableEffect(Unit) {
         onDispose { controller.unbind() }
     }
@@ -69,16 +81,29 @@ fun DanceMissionScreen(
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            AndroidView(
-                factory = { context ->
-                    PreviewView(context).apply {
-                        scaleType = PreviewView.ScaleType.FILL_CENTER
-                        controller.bind(owner, surfaceProvider)
-                    }
-                },
-                modifier = Modifier.fillMaxSize(),
-            )
-            state?.landmarks?.let { SkeletonOverlay(it, Modifier.fillMaxSize()) }
+            if (granted) {
+                AndroidView(
+                    factory = { context ->
+                        PreviewView(context).apply {
+                            scaleType = PreviewView.ScaleType.FILL_CENTER
+                            controller.bind(owner, surfaceProvider)
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+                state?.landmarks?.let { SkeletonOverlay(it, Modifier.fillMaxSize()) }
+            } else {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        stringResource(R.string.camera_needed),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Button(onClick = {
+                        permissionLauncher.launch(Manifest.permission.CAMERA)
+                    }) { Text(stringResource(R.string.grant_camera)) }
+                }
+            }
         }
         Spacer(Modifier.height(12.dp))
 

@@ -194,7 +194,7 @@ private fun StepPreviewHeader(
             )
             Spacer(Modifier.weight(1f))
             if (time.isNotEmpty()) {
-                Text(time, style = MaterialTheme.typography.headlineSmall)
+                Text(time, style = MaterialTheme.typography.displaySmall)
             }
         }
         Spacer(Modifier.height(4.dp))

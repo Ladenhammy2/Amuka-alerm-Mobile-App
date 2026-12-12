@@ -2,6 +2,9 @@ package com.amuka.alarm.feature.missions.vision.face
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
@@ -30,6 +33,9 @@ class FaceCameraController(private val context: Context) : FaceScanSource {
 
     private var provider: ProcessCameraProvider? = null
     private var detector: FaceDetector? = null
+    private var active = false
+    private var bindAttempts = 0
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     val cameraPresent: Boolean
         get() = context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT)
@@ -40,32 +46,48 @@ class FaceCameraController(private val context: Context) : FaceScanSource {
         ) == PackageManager.PERMISSION_GRANTED
 
     fun bind(owner: LifecycleOwner, surfaceProvider: Preview.SurfaceProvider) {
+        if (!permissionGranted) {
+            Log.w(TAG, "bind skipped — camera permission not granted")
+            return
+        }
+        active = true
         val future = ProcessCameraProvider.getInstance(context)
         future.addListener(
             {
-                val provider = future.get()
-                this.provider = provider
-                val detector = FaceDetection.getClient(
-                    FaceDetectorOptions.Builder()
-                        .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
-                        .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
-                        .build(),
-                )
-                this.detector = detector
+                runCatching {
+                    val provider = future.get()
+                    this.provider = provider
 
-                val analysis = ImageAnalysis.Builder()
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .build()
-                analysis.setAnalyzer(ContextCompat.getMainExecutor(context)) { proxy ->
-                    val media = proxy.image
-                    if (media == null) {
-                        proxy.close()
-                        return@setAnalyzer
-                    }
-                    val luma = sampleLuminance(media.planes[0].buffer)
-                    val rotation = proxy.imageInfo.rotationDegrees
-                    detector.process(InputImage.fromMediaImage(media, rotation))
-                        .addOnSuccessListener { faces ->
+                    // Preview + analysis bind FIRST — the feed must appear even
+                    // while Play Services is still delivering the thin model.
+                    val analysis = ImageAnalysis.Builder()
+                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                        .build()
+                    analysis.setAnalyzer(ContextCompat.getMainExecutor(context)) { proxy ->
+                        val media = proxy.image
+                        if (media == null) {
+                            proxy.close()
+                            return@setAnalyzer
+                        }
+                        val d = detector ?: runCatching {
+                            FaceDetection.getClient(
+                                FaceDetectorOptions.Builder()
+                                    .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_FAST)
+                                    .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
+                                    .build(),
+                            ).also { detector = it }
+                        }.onFailure {
+                            Log.w(TAG, "face detector not ready: ${it.message}")
+                        }.getOrNull()
+                        if (d == null) {
+                            proxy.close()
+                            return@setAnalyzer
+                        }
+                        val luma = sampleLuminance(media.planes[0].buffer)
+                        val rotation = proxy.imageInfo.rotationDegrees
+                        runCatching {
+                            d.process(InputImage.fromMediaImage(media, rotation))
+                                .addOnSuccessListener { faces ->
                             val face = faces.firstOrNull()
                             _frames.tryEmit(
                                 FaceFrame(
@@ -78,26 +100,50 @@ class FaceCameraController(private val context: Context) : FaceScanSource {
                                     timestampMs = System.currentTimeMillis(),
                                 ),
                             )
+                                }
+                                .addOnCompleteListener { proxy.close() }
+                        }.onFailure {
+                            Log.w(TAG, "face scan failed: ${it.message}")
+                            proxy.close()
                         }
-                        .addOnCompleteListener { proxy.close() }
-                }
+                    }
 
-                val preview = Preview.Builder().build()
-                    .also { it.surfaceProvider = surfaceProvider }
-                provider.unbindAll()
-                provider.bindToLifecycle(
-                    owner, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis,
-                )
+                    val preview = Preview.Builder().build()
+                        .also { it.surfaceProvider = surfaceProvider }
+                    provider.unbindAll()
+                    provider.bindToLifecycle(
+                        owner, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis,
+                    )
+                    bindAttempts = 0
+                }.onFailure {
+                    Log.e(TAG, "camera bind failed", it)
+                    if (active && bindAttempts < MAX_BIND_ATTEMPTS) {
+                        bindAttempts++
+                        mainHandler.postDelayed(
+                            { bind(owner, surfaceProvider) },
+                            BIND_RETRY_MS,
+                        )
+                    }
+                }
             },
             ContextCompat.getMainExecutor(context),
         )
     }
 
     fun unbind() {
+        active = false
+        bindAttempts = 0
+        mainHandler.removeCallbacksAndMessages(null)
         provider?.unbindAll()
         provider = null
         detector?.close()
         detector = null
+    }
+
+    private companion object {
+        const val TAG = "FaceCameraController"
+        const val MAX_BIND_ATTEMPTS = 3
+        const val BIND_RETRY_MS = 700L
     }
 }
 

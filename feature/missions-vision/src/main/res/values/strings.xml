@@ -9,6 +9,7 @@
     <string name="qr_matched">Matched: %1$s</string>
     <string name="qr_wrong">That\'s not the registered code — try your QR spot</string>
     <string name="qr_point">Point the camera at the QR code you registered</string>
+    <string name="qr_registered_spot">Registered spot: %1$s</string>
 
     <string name="qr_spots_title">QR spots</string>
     <string name="camera_perm_section">Camera permission</string>
@@ -36,4 +37,5 @@
     <string name="dance_arms_legs">Move arms AND legs</string>
     <string name="dance_arms">Move your arms</string>
     <string name="dance_progress">%1$ds / %2$ds</string>
+    <string name="camera_needed">Camera access is needed for this mission</string>
 </resources>

@@ -36,4 +36,6 @@
     <string name="dance_arms_legs">Mueve brazos Y piernas</string>
     <string name="dance_arms">Mueve los brazos</string>
     <string name="dance_progress">%1$ds / %2$ds</string>
+    <string name="qr_registered_spot">Punto registrado: %1$s</string>
+    <string name="camera_needed">Esta misión necesita acceso a la cámara</string>
 </resources>

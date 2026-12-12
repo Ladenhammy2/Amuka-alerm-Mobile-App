@@ -36,4 +36,6 @@
     <string name="dance_arms_legs">Gacmaha IYO lugaha isu dhaqaaq</string>
     <string name="dance_arms">Gacmahaaga dhaqaaq</string>
     <string name="dance_progress">%1$ds / %2$ds</string>
+    <string name="qr_registered_spot">Meel diiwaangashan: %1$s</string>
+    <string name="camera_needed">Hawshan waxay u baahan tahay ogolaanshaha kamaradda</string>
 </resources>
