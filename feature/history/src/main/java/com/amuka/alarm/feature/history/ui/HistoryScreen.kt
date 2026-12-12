@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.Streaks
@@ -34,6 +35,7 @@ import com.amuka.alarm.core.data.local.AlarmEventEntity
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.designsystem.components.SectionCard
 import com.amuka.alarm.feature.history.HistoryStats
+import com.amuka.alarm.feature.history.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -48,12 +50,8 @@ import kotlinx.coroutines.flow.first
  */
 private const val WINDOW_DAYS = 90L
 
-private val FILTERS = listOf(
-    null to "All",
-    "COMPLETED" to "Done",
-    "FALLBACK" to "Fallback",
-    "EMERGENCY_OFF" to "Emergency",
-    "MISSED" to "Missed",
+private val FILTER_KEYS = listOf<String?>(
+    null, "COMPLETED", "FALLBACK", "EMERGENCY_OFF", "MISSED",
 )
 
 @Composable
@@ -83,18 +81,22 @@ fun HistoryScreen(db: AmukaDatabase, onBack: () -> Unit) {
 
     Column(Modifier.fillMaxSize().padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text("‹ Back") }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
             Spacer(Modifier.weight(1f))
-            Text("History", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.history_title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.weight(1f))
         }
 
         if (!loaded) return@Column
 
-        SectionCard(title = "Streak") {
+        SectionCard(title = stringResource(R.string.streak_section)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (streak == 1) "1 day" else "$streak days",
+                    if (streak == 1) {
+                        stringResource(R.string.streak_one_day)
+                    } else {
+                        stringResource(R.string.streak_days, streak)
+                    },
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 Spacer(Modifier.weight(1f))
@@ -113,30 +115,39 @@ fun HistoryScreen(db: AmukaDatabase, onBack: () -> Unit) {
         Spacer(Modifier.height(12.dp))
 
         stats?.takeIf { it.total > 0 }?.let { s ->
-            SectionCard(title = "Last $WINDOW_DAYS days") {
+            SectionCard(title = stringResource(R.string.stats_window_title, WINDOW_DAYS)) {
                 StatRow(
-                    "On-time", s.onTimeRate?.let { "${(it * 100).toInt()}%" } ?: "no data",
+                    stringResource(R.string.stat_on_time),
+                    s.onTimeRate?.let { "${(it * 100).toInt()}%" }
+                        ?: stringResource(R.string.stat_no_data),
                 )
-                StatRow("Completed", "${s.completed} (${(s.completionRate * 100).toInt()}%)")
-                StatRow("Fallback", "${s.fallback} (${(s.fallbackRate * 100).toInt()}%)")
-                StatRow("Emergency off", "${s.emergencyOff} (${(s.emergencyRate * 100).toInt()}%)")
+                StatRow(
+                    stringResource(R.string.stat_completed),
+                    "${s.completed} (${(s.completionRate * 100).toInt()}%)",
+                )
+                StatRow(
+                    stringResource(R.string.stat_fallback),
+                    "${s.fallback} (${(s.fallbackRate * 100).toInt()}%)",
+                )
+                StatRow(
+                    stringResource(R.string.stat_emergency_off),
+                    "${s.emergencyOff} (${(s.emergencyRate * 100).toInt()}%)",
+                )
                 if (s.missed > 0 || s.dismissed > 0 || s.pending > 0) {
                     StatRow(
-                        "Other",
+                        stringResource(R.string.stat_other),
                         listOfNotNull(
-                            if (s.missed > 0) "${s.missed} missed" else null,
-                            if (s.dismissed > 0) "${s.dismissed} dismissed" else null,
-                            if (s.pending > 0) "${s.pending} pending" else null,
+                            if (s.missed > 0) stringResource(R.string.stat_missed_count, s.missed) else null,
+                            if (s.dismissed > 0) stringResource(R.string.stat_dismissed_count, s.dismissed) else null,
+                            if (s.pending > 0) stringResource(R.string.stat_pending_count, s.pending) else null,
                         ).joinToString(" · "),
                     )
                 }
                 if (s.dropOffByStep.size > 1) {
-                    StatRow(
-                        "Drop-off",
-                        s.dropOffByStep.entries.joinToString(" · ") {
-                            "step ${it.key + 1}: ${it.value}"
-                        },
-                    )
+                    val dropoff = s.dropOffByStep.entries
+                        .map { stringResource(R.string.stat_dropoff_step, it.key + 1, it.value) }
+                        .joinToString(" · ")
+                    StatRow(stringResource(R.string.stat_dropoff), dropoff)
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -146,11 +157,11 @@ fun HistoryScreen(db: AmukaDatabase, onBack: () -> Unit) {
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            FILTERS.forEach { (key, label) ->
+            FILTER_KEYS.forEach { key ->
                 FilterChip(
                     selected = filter == key,
                     onClick = { filter = key },
-                    label = { Text(label) },
+                    label = { Text(outcomeLabel(key)) },
                 )
             }
         }
@@ -167,7 +178,7 @@ fun HistoryScreen(db: AmukaDatabase, onBack: () -> Unit) {
                     item(key = "h$day") { DayHeader(day) }
                 }
                 item(key = event.eventId) {
-                    EventRow(event, labels[event.alarmId] ?: "Alarm")
+                    EventRow(event, labels[event.alarmId] ?: stringResource(R.string.default_alarm_label))
                 }
             }
         }
@@ -187,8 +198,8 @@ private fun StatRow(label: String, value: String) {
 @Composable
 private fun DayHeader(day: LocalDate) {
     val text = when (day) {
-        LocalDate.now() -> "Today"
-        LocalDate.now().minusDays(1) -> "Yesterday"
+        LocalDate.now() -> stringResource(R.string.today)
+        LocalDate.now().minusDays(1) -> stringResource(R.string.yesterday)
         else -> "${day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())}, " +
             day.format(DateTimeFormatter.ofPattern("MMM d"))
     }
@@ -215,7 +226,7 @@ private fun EventRow(event: AlarmEventEntity, label: String) {
             Text("$time · $label", style = MaterialTheme.typography.bodyLarge)
             event.durationMs?.let {
                 Text(
-                    "took ${it / 1000}s · ${event.stepsDone} step(s) done",
+                    stringResource(R.string.event_row_detail, it / 1000, event.stepsDone),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -226,35 +237,33 @@ private fun EventRow(event: AlarmEventEntity, label: String) {
 }
 
 @Composable
+private fun outcomeLabel(outcome: String?): String = when (outcome) {
+    null -> stringResource(R.string.filter_all)
+    "COMPLETED" -> stringResource(R.string.outcome_done)
+    "FALLBACK" -> stringResource(R.string.outcome_fallback)
+    "EMERGENCY_OFF" -> stringResource(R.string.outcome_emergency)
+    "MISSED" -> stringResource(R.string.outcome_missed)
+    "DISMISSED" -> stringResource(R.string.outcome_dismissed)
+    else -> stringResource(R.string.outcome_ringing)
+}
+
+@Composable
 private fun OutcomeBadge(outcome: String?) {
-    val (text, fg, bg) = when (outcome) {
-        "COMPLETED" -> Triple(
-            "Done",
+    val text = outcomeLabel(outcome)
+    val (fg, bg) = when (outcome) {
+        "COMPLETED" -> Pair(
             MaterialTheme.colorScheme.onPrimaryContainer,
             MaterialTheme.colorScheme.primaryContainer,
         )
-        "FALLBACK" -> Triple(
-            "Fallback",
+        "FALLBACK" -> Pair(
             MaterialTheme.colorScheme.onTertiaryContainer,
             MaterialTheme.colorScheme.tertiaryContainer,
         )
-        "EMERGENCY_OFF" -> Triple(
-            "Emergency",
+        "EMERGENCY_OFF", "MISSED" -> Pair(
             MaterialTheme.colorScheme.onErrorContainer,
             MaterialTheme.colorScheme.errorContainer,
         )
-        "MISSED" -> Triple(
-            "Missed",
-            MaterialTheme.colorScheme.onErrorContainer,
-            MaterialTheme.colorScheme.errorContainer,
-        )
-        "DISMISSED" -> Triple(
-            "Dismissed",
-            MaterialTheme.colorScheme.onSurfaceVariant,
-            MaterialTheme.colorScheme.surfaceVariant,
-        )
-        else -> Triple(
-            "Ringing",
+        else -> Pair(
             MaterialTheme.colorScheme.onSurfaceVariant,
             MaterialTheme.colorScheme.surfaceVariant,
         )

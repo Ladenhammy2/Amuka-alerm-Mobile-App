@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">‹ Back</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="rescan">Rescan</string>
+
+    <string name="qr_scan_lead">Scan your registered QR spot</string>
+    <string name="qr_matched">Matched: %1$s</string>
+    <string name="qr_wrong">That\'s not the registered code — try your QR spot</string>
+    <string name="qr_point">Point the camera at the QR code you registered</string>
+
+    <string name="qr_spots_title">QR spots</string>
+    <string name="camera_perm_section">Camera permission</string>
+    <string name="camera_perm_body">Needed to scan your QR spot.</string>
+    <string name="grant_camera">Grant camera</string>
+    <string name="registered_spots">Registered spots</string>
+    <string name="no_spots">None yet — print a QR code, tape it by the sink, register it here.</string>
+    <string name="register_new">+ Register new spot</string>
+    <string name="scan_qr_section">Scan the QR code</string>
+    <string name="code_captured">Code captured — name this spot:</string>
+    <string name="spot_name_hint">e.g. bathroom sink</string>
+    <string name="save_spot">Save spot</string>
+
+    <string name="face_title">Face check</string>
+    <string name="face_too_dark">Too dark — move to a brighter spot</string>
+    <string name="face_hold">Hold each pose for a moment</string>
+    <string name="challenge_head_turn">Turn your head left or right</string>
+    <string name="challenge_smile">Smile at the camera</string>
+    <string name="challenge_eyes_open">Open your eyes wide</string>
+
+    <string name="dance_title">Dance!</string>
+    <string name="seated_title">Seated move</string>
+    <string name="dance_step_back">Step back — your whole body needs to fit in frame</string>
+    <string name="dance_energy">Energy</string>
+    <string name="dance_arms_legs">Move arms AND legs</string>
+    <string name="dance_arms">Move your arms</string>
+    <string name="dance_progress">%1$ds / %2$ds</string>
+</resources>

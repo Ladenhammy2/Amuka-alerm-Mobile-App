@@ -1,14 +1,16 @@
 package com.amuka.alarm.feature.missions.vision.face
 
+import androidx.annotation.StringRes
+import com.amuka.alarm.feature.missions.vision.R
 import kotlin.math.abs
 import kotlin.random.Random
 
 /** Per-frame challenge checks (REQ-051/052). Pure logic — unit-tested. */
-enum class FaceChallenge(val label: String, val motion: Boolean) {
+enum class FaceChallenge(@param:StringRes val labelRes: Int, val motion: Boolean) {
     /** Motion challenge: turn head left or right. */
-    HEAD_TURN("Turn your head left or right", motion = true),
-    SMILE("Smile at the camera", motion = false),
-    EYES_OPEN("Open your eyes wide", motion = false),
+    HEAD_TURN(R.string.challenge_head_turn, motion = true),
+    SMILE(R.string.challenge_smile, motion = false),
+    EYES_OPEN(R.string.challenge_eyes_open, motion = false),
 }
 
 object FaceChallengeEvaluator {

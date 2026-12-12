@@ -24,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
@@ -34,6 +35,7 @@ import com.amuka.alarm.core.designsystem.components.SecondaryButton
 import com.amuka.alarm.core.designsystem.components.SectionCard
 import com.amuka.alarm.feature.setup.Diagnostics
 import com.amuka.alarm.feature.setup.OemGuide
+import com.amuka.alarm.feature.setup.R
 import com.amuka.alarm.feature.setup.SetupChecklist
 import com.amuka.alarm.feature.setup.SetupChecklist.CheckItem
 import kotlinx.coroutines.launch
@@ -88,22 +90,22 @@ fun SetupScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text(
-            if (onboarding) "Make Amuka unmissable" else "Reliability setup",
+            stringResource(if (onboarding) R.string.setup_title_onboarding else R.string.setup_title),
             style = MaterialTheme.typography.headlineMedium,
         )
         Text(
-            "Alarms only work if the system lets them. Each row below is a real check — fix what shows red.",
+            stringResource(R.string.setup_intro),
             style = MaterialTheme.typography.bodyMedium,
         )
 
         hint?.let { h ->
-            SectionCard(title = "Diagnostics") {
+            SectionCard(title = stringResource(R.string.setup_diagnostics_section)) {
                 Text(
                     when (h) {
                         is Diagnostics.Hint.LateFire ->
-                            "Last alarm fired ${h.lateByMs / 1000}s late — battery optimization is the usual cause."
+                            stringResource(R.string.diag_late_fire, h.lateByMs / 1000)
                         Diagnostics.Hint.UnfinishedRun ->
-                            "Last alarm ended without a completed mission — check battery + autostart below."
+                            stringResource(R.string.diag_unfinished_run)
                     },
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.bodyMedium,
@@ -111,7 +113,7 @@ fun SetupScreen(
             }
         }
 
-        SectionCard(title = "Checklist") {
+        SectionCard(title = stringResource(R.string.checklist_section)) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 items.forEach { item ->
                     ChecklistRow(item) {
@@ -126,27 +128,29 @@ fun SetupScreen(
         }
 
         val guide = remember { OemGuide.guideFor(Build.MANUFACTURER, Build.BRAND) }
-        SectionCard(title = "This device: ${guide.vendor}") {
+        SectionCard(title = stringResource(R.string.oem_section_title, guide.vendor)) {
             Text(
-                "Vendor battery managers kill alarms even with everything above green:",
+                stringResource(R.string.oem_lead),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            guide.steps.forEach { step -> Text("• $step", style = MaterialTheme.typography.bodyMedium) }
+            guide.steps.forEach { step ->
+                Text("• ${stringResource(step)}", style = MaterialTheme.typography.bodyMedium)
+            }
         }
 
-        SectionCard(title = "Self-check") {
-            Text("Schedule a real alarm ~1 minute out to prove the chain end-to-end.")
+        SectionCard(title = stringResource(R.string.self_check_section)) {
+            Text(stringResource(R.string.self_check_lead))
             testStatus?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-            SecondaryButton(text = "Test alarm in 1 minute", onClick = {
+            SecondaryButton(text = stringResource(R.string.test_alarm_button), onClick = {
                 onTestAlarm()
-                testStatus = "Scheduled — it will ring shortly. Result appears in History."
+                testStatus = context.getString(R.string.test_alarm_scheduled)
             })
         }
 
         if (onboarding) {
-            PrimaryButton(text = "Done", onClick = onDone)
+            PrimaryButton(text = stringResource(R.string.done), onClick = onDone)
         } else {
-            TextButton(onClick = onBack) { Text("Back") }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
         }
     }
 }
@@ -159,9 +163,15 @@ private fun ChecklistRow(item: CheckItem, onFix: () -> Unit) {
             Text(item.rationale, style = MaterialTheme.typography.bodySmall)
         }
         if (item.ok) {
-            Text("OK", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(R.string.check_ok),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleSmall,
+            )
         } else {
-            TextButton(onClick = onFix) { Text("Fix", color = MaterialTheme.colorScheme.error) }
+            TextButton(onClick = onFix) {
+                Text(stringResource(R.string.check_fix), color = MaterialTheme.colorScheme.error)
+            }
         }
     }
 }

@@ -59,21 +59,23 @@ fun MissionHost(
     val haptics = LocalHapticFeedback.current
     var confirmEmergency by remember { mutableStateOf(false) }
 
-    // T-1401: announce step changes (TTS hook) + haptic on transitions.
+    // T-1401: haptic on transitions + announce step changes (TTS hook).
+    // Announcement text is resolved in composition so step names localize.
+    val announcement: String? = when (val s = state) {
+        is MissionRunner.State.AtStep -> stringResource(
+            R.string.tts_step_fmt, s.index + 1, s.total, stepTypeName(s.type),
+        )
+        is MissionRunner.State.Fallback -> stringResource(R.string.tts_switching)
+        is MissionRunner.State.Failed -> stringResource(R.string.tts_failed)
+        else -> null
+    }
+    LaunchedEffect(announcement) { announcement?.let { announce(it) } }
     LaunchedEffect(state) {
-        when (val s = state) {
-            is MissionRunner.State.AtStep -> {
+        when (state) {
+            is MissionRunner.State.AtStep ->
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                announce("Step ${s.index + 1} of ${s.total}: ${s.type}")
-            }
-            is MissionRunner.State.Fallback -> {
+            is MissionRunner.State.Fallback, is MissionRunner.State.Failed ->
                 haptics.performHapticFeedback(HapticFeedbackType.Reject)
-                announce("Switching to backup task")
-            }
-            is MissionRunner.State.Failed -> {
-                haptics.performHapticFeedback(HapticFeedbackType.Reject)
-                announce("Mission failed")
-            }
             else -> {}
         }
     }
@@ -223,7 +225,7 @@ private fun StepPreviewHeader(
                         modifier = Modifier.semantics { stateDescription = stepState },
                     ) {
                         Text(
-                            text = "${i + 1}. $type",
+                            text = stringResource(R.string.step_row_fmt, i + 1, stepTypeName(type)),
                             style = MaterialTheme.typography.labelSmall,
                             color = fg,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -249,11 +251,22 @@ private fun BailBar(onFallback: () -> Unit, onEmergency: () -> Unit) {
             modifier = Modifier.weight(1f),
         )
         SecondaryButton(
-            "Emergency",
+            stringResource(R.string.ring_emergency_dismiss),
             onClick = onEmergency,
             modifier = Modifier.weight(1f),
         )
     }
+}
+
+@Composable
+private fun stepTypeName(type: String): String = when (type) {
+    "math" -> stringResource(R.string.step_type_math)
+    "steps" -> stringResource(R.string.step_type_steps)
+    "qr" -> stringResource(R.string.step_type_qr)
+    "face" -> stringResource(R.string.step_type_face)
+    "dance" -> stringResource(R.string.step_type_dance)
+    "seated" -> stringResource(R.string.step_type_seated)
+    else -> type
 }
 
 @Composable

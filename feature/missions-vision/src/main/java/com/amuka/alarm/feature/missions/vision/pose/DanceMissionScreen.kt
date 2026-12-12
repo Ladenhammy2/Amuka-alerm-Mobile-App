@@ -25,9 +25,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.amuka.alarm.feature.missions.MissionContext
+import com.amuka.alarm.feature.missions.vision.R
 
 /**
  * Mission screen for the dance step (T-0706): camera preview + skeleton
@@ -39,6 +41,7 @@ fun DanceMissionScreen(
     ctx: MissionContext,
     controller: PoseCameraController,
     modifier: Modifier = Modifier,
+    seated: Boolean = false,
 ) {
     val ui by ctx.uiState.collectAsState()
     val state = ui as? DanceUiState
@@ -54,7 +57,10 @@ fun DanceMissionScreen(
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Dance!", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            stringResource(if (seated) R.string.seated_title else R.string.dance_title),
+            style = MaterialTheme.typography.headlineMedium,
+        )
         Spacer(Modifier.height(12.dp))
 
         Box(
@@ -83,7 +89,7 @@ fun DanceMissionScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    "Step back — your whole body needs to fit in frame",
+                    stringResource(R.string.dance_step_back),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.padding(12.dp),
@@ -93,7 +99,7 @@ fun DanceMissionScreen(
         }
 
         Text(
-            "Energy",
+            stringResource(R.string.dance_energy),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -106,13 +112,17 @@ fun DanceMissionScreen(
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth()) {
             Text(
-                "Move arms AND legs",
+                stringResource(if (seated) R.string.dance_arms else R.string.dance_arms_legs),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.weight(1f))
             Text(
-                "${(state?.activeMs ?: 0) / 1000}s / ${(state?.needMs ?: 0) / 1000}s",
+                stringResource(
+                    R.string.dance_progress,
+                    (state?.activeMs ?: 0) / 1000,
+                    (state?.needMs ?: 0) / 1000,
+                ),
                 style = MaterialTheme.typography.bodyMedium,
             )
         }

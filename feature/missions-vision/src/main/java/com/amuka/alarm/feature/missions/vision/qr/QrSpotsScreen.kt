@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -49,6 +50,7 @@ import com.amuka.alarm.core.data.repository.QrSpotRepository
 import com.amuka.alarm.core.designsystem.components.PrimaryButton
 import com.amuka.alarm.core.designsystem.components.SectionCard
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
+import com.amuka.alarm.feature.missions.vision.R
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.flow.first
@@ -105,30 +107,30 @@ fun QrSpotsScreen(db: AmukaDatabase, onBack: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) { Text("‹ Back") }
+                TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
                 Spacer(Modifier.weight(1f))
-                Text("QR spots", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.qr_spots_title), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.weight(1f))
             }
 
             if (!cameraGranted) {
-                SectionCard(title = "Camera permission") {
+                SectionCard(title = stringResource(R.string.camera_perm_section)) {
                     Text(
-                        "Needed to scan your QR spot.",
+                        stringResource(R.string.camera_perm_body),
                         style = MaterialTheme.typography.bodyLarge,
                     )
                     Spacer(Modifier.height(8.dp))
                     SecondaryButton(
-                        "Grant camera",
+                        stringResource(R.string.grant_camera),
                         onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
                     )
                 }
             }
 
-            SectionCard(title = "Registered spots") {
+            SectionCard(title = stringResource(R.string.registered_spots)) {
                 if (spots.isEmpty()) {
                     Text(
-                        "None yet — print a QR code, tape it by the sink, register it here.",
+                        stringResource(R.string.no_spots),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -148,14 +150,14 @@ fun QrSpotsScreen(db: AmukaDatabase, onBack: () -> Unit) {
                         }
                         TextButton(
                             onClick = { scope.launch { repo.delete(spot.regId); refresh() } },
-                        ) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                        ) { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) }
                     }
                 }
             }
 
             if (!registering) {
                 PrimaryButton(
-                    text = "+ Register new spot",
+                    text = stringResource(R.string.register_new),
                     enabled = cameraGranted,
                     onClick = {
                         scannedPayload = null
@@ -164,7 +166,7 @@ fun QrSpotsScreen(db: AmukaDatabase, onBack: () -> Unit) {
                     },
                 )
             } else {
-                SectionCard(title = "Scan the QR code") {
+                SectionCard(title = stringResource(R.string.scan_qr_section)) {
                     if (scannedPayload == null) {
                         Box(
                             Modifier
@@ -189,7 +191,7 @@ fun QrSpotsScreen(db: AmukaDatabase, onBack: () -> Unit) {
                         }
                         Spacer(Modifier.height(8.dp))
                         SecondaryButton(
-                            "Cancel",
+                            stringResource(R.string.cancel),
                             onClick = {
                                 controller.unbind()
                                 registering = false
@@ -197,7 +199,7 @@ fun QrSpotsScreen(db: AmukaDatabase, onBack: () -> Unit) {
                         )
                     } else {
                         Text(
-                            "Code captured — name this spot:",
+                            stringResource(R.string.code_captured),
                             style = MaterialTheme.typography.bodyLarge,
                         )
                         Spacer(Modifier.height(8.dp))
@@ -205,12 +207,12 @@ fun QrSpotsScreen(db: AmukaDatabase, onBack: () -> Unit) {
                             value = label,
                             onValueChange = { label = it.take(40) },
                             singleLine = true,
-                            placeholder = { Text("e.g. bathroom sink") },
+                            placeholder = { Text(stringResource(R.string.spot_name_hint)) },
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Spacer(Modifier.height(8.dp))
                         PrimaryButton(
-                            text = "Save spot",
+                            text = stringResource(R.string.save_spot),
                             enabled = label.isNotBlank(),
                             onClick = {
                                 scope.launch {
@@ -223,7 +225,7 @@ fun QrSpotsScreen(db: AmukaDatabase, onBack: () -> Unit) {
                         )
                         Spacer(Modifier.height(8.dp))
                         SecondaryButton(
-                            "Rescan",
+                            stringResource(R.string.rescan),
                             onClick = { scannedPayload = null },
                         )
                     }

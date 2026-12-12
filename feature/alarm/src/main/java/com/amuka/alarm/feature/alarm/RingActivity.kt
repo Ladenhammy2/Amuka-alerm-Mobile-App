@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.amuka.alarm.core.data.SettingsStore
@@ -196,7 +197,7 @@ class RingActivity : ComponentActivity() {
                             "qr" to { ctx, m -> QrMissionScreen(ctx, qrController, m) },
                             "face" to { ctx, m -> FaceMissionScreen(ctx, faceController, m) },
                             "dance" to { ctx, m -> DanceMissionScreen(ctx, poseController, m) },
-                            "seated" to { ctx, m -> DanceMissionScreen(ctx, poseController, m) },
+                            "seated" to { ctx, m -> DanceMissionScreen(ctx, poseController, m, seated = true) },
                         ),
                         announce = { msg -> if (voiceOn) announcer?.speak(msg) },
                     )
@@ -250,15 +251,18 @@ private fun RingScreen(label: String, time: String, onStop: () -> Unit, onEmerge
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text("ALARM – $label", style = MaterialTheme.typography.headlineMedium)
+            Text(
+                stringResource(R.string.ring_fallback_header, label),
+                style = MaterialTheme.typography.headlineMedium,
+            )
             if (time.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
                 Text(time, style = MaterialTheme.typography.displayMedium)
             }
             Spacer(Modifier.height(48.dp))
-            Button(onClick = onStop) { Text("Stop alarm") }
+            Button(onClick = onStop) { Text(stringResource(R.string.ring_fallback_stop)) }
             Spacer(Modifier.height(16.dp))
-            TextButton(onClick = onEmergency) { Text("Emergency dismiss") }
+            TextButton(onClick = onEmergency) { Text(stringResource(R.string.ring_fallback_emergency)) }
         }
     }
 }

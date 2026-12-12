@@ -33,6 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.data.SettingsStore
@@ -45,6 +46,7 @@ import com.amuka.alarm.core.designsystem.components.SectionCard
 import com.amuka.alarm.feature.settings.BackupCodec
 import com.amuka.alarm.feature.settings.BackupCodec.BackupAlarm
 import com.amuka.alarm.feature.settings.BackupCodec.BackupStep
+import com.amuka.alarm.feature.settings.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -87,13 +89,19 @@ fun SettingsScreen(onBack: () -> Unit) {
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) scope.launch {
             status = runCatching { exportAlarms(context, uri) }
-                .fold({ "Exported $it alarms" }, { "Export failed: ${it.message}" })
+                .fold(
+                    { context.getString(R.string.exported_fmt, it) },
+                    { context.getString(R.string.export_failed, it.message) },
+                )
         }
     }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
             status = runCatching { importAlarms(context, uri) }
-                .fold({ "Imported $it alarms" }, { "Import failed: ${it.message}" })
+                .fold(
+                    { context.getString(R.string.imported_fmt, it) },
+                    { context.getString(R.string.import_failed, it.message) },
+                )
         }
     }
 
@@ -104,13 +112,15 @@ fun SettingsScreen(onBack: () -> Unit) {
             .padding(horizontal = 20.dp, vertical = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Settings", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
         status?.let { Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodyMedium) }
 
-        SectionCard(title = "New alarm defaults") {
-            Text("Tone", style = MaterialTheme.typography.titleSmall)
+        SectionCard(title = stringResource(R.string.new_alarm_defaults)) {
+            Text(stringResource(R.string.tone_label), style = MaterialTheme.typography.titleSmall)
             SecondaryButton(
-                text = if (toneUri == null) "Pick default tone (system default)" else "Change default tone",
+                text = stringResource(
+                    if (toneUri == null) R.string.pick_default_tone else R.string.change_default_tone,
+                ),
                 onClick = {
                     tonePicker.launch(
                         Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
@@ -121,13 +131,16 @@ fun SettingsScreen(onBack: () -> Unit) {
             )
             if (toneUri != null) {
                 TextButton(onClick = { scope.launch { settings.setDefaultToneUri(null) } }) {
-                    Text("Reset to system default")
+                    Text(stringResource(R.string.reset_system_default))
                 }
             }
 
             emergencyMin?.let { seed ->
                 val emergency = rememberSliderState(value = seed.toFloat())
-                Text("Auto-dismiss after ${emergency.value.roundToInt()} min", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.auto_dismiss_min, emergency.value.roundToInt()),
+                    style = MaterialTheme.typography.titleSmall,
+                )
                 Slider(
                     state = emergency,
                     onValueChange = {
@@ -138,7 +151,10 @@ fun SettingsScreen(onBack: () -> Unit) {
             }
             rampSec?.let { seed ->
                 val ramp = rememberSliderState(value = seed.toFloat())
-                Text("Volume ramp ${ramp.value.roundToInt()} s", style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.volume_ramp_s, ramp.value.roundToInt()),
+                    style = MaterialTheme.typography.titleSmall,
+                )
                 Slider(
                     state = ramp,
                     onValueChange = {
@@ -149,67 +165,70 @@ fun SettingsScreen(onBack: () -> Unit) {
             }
         }
 
-        SectionCard(title = "Reliability") {
+        SectionCard(title = stringResource(R.string.reliability_section)) {
             SettingSwitch(
-                title = "Ring watchdog",
-                subtitle = "Resume ringing if the app is killed during an alarm",
+                title = stringResource(R.string.watchdog_title),
+                subtitle = stringResource(R.string.watchdog_subtitle),
                 checked = watchdog,
             ) { scope.launch { settings.setWatchdogEnabled(it) } }
 
             val fallback by settings.fallbackType.collectAsState(initial = SettingsStore.FALLBACK_MATH)
-            Text("When a mission can't run", style = MaterialTheme.typography.titleSmall)
-            Text("Pick the backup task that still forces you up.", style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.fallback_title), style = MaterialTheme.typography.titleSmall)
+            Text(stringResource(R.string.fallback_subtitle), style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(
                     selected = fallback == SettingsStore.FALLBACK_MATH,
                     onClick = { scope.launch { settings.setFallbackType(SettingsStore.FALLBACK_MATH) } },
-                    label = { Text("Math ×3") },
+                    label = { Text(stringResource(R.string.fallback_math)) },
                 )
                 FilterChip(
                     selected = fallback == SettingsStore.FALLBACK_STEPS,
                     onClick = { scope.launch { settings.setFallbackType(SettingsStore.FALLBACK_STEPS) } },
-                    label = { Text("100 steps") },
+                    label = { Text(stringResource(R.string.fallback_steps)) },
                 )
             }
         }
 
-        SectionCard(title = "Accessibility") {
+        SectionCard(title = stringResource(R.string.accessibility_section)) {
             SettingSwitch(
-                title = "Vibrate while ringing",
-                subtitle = "Haptic pattern on the alarm stream",
+                title = stringResource(R.string.vibrate_title),
+                subtitle = stringResource(R.string.vibrate_subtitle),
                 checked = haptics,
             ) { scope.launch { settings.setHapticsOnRing(it) } }
             val voice by settings.voicePrompts.collectAsState(initial = true)
             SettingSwitch(
-                title = "Voice prompts",
-                subtitle = "Speak step announcements during missions",
+                title = stringResource(R.string.voice_title),
+                subtitle = stringResource(R.string.voice_subtitle),
                 checked = voice,
             ) { scope.launch { settings.setVoicePrompts(it) } }
         }
 
-        SectionCard(title = "Data") {
+        SectionCard(title = stringResource(R.string.data_section)) {
             SettingSwitch(
-                title = "Share diagnostics",
-                subtitle = "Anonymous crash + reliability reports",
+                title = stringResource(R.string.share_diagnostics_title),
+                subtitle = stringResource(R.string.share_diagnostics_subtitle),
                 checked = diagnostics,
             ) { scope.launch { settings.setDiagnosticsOptIn(it) } }
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                SecondaryButton(text = "Export", onClick = { exporter.launch("amuka-alarms.json") })
-                SecondaryButton(text = "Import", onClick = { importer.launch(arrayOf("application/json", "text/*", "*/*")) })
+                SecondaryButton(text = stringResource(R.string.export), onClick = { exporter.launch("amuka-alarms.json") })
+                SecondaryButton(
+                    text = stringResource(R.string.action_import),
+                    onClick = { importer.launch(arrayOf("application/json", "text/*", "*/*")) },
+                )
             }
             TextButton(onClick = { confirmDelete = true }) {
-                Text("Delete all local data", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.delete_all_data), color = MaterialTheme.colorScheme.error)
             }
         }
 
-        TextButton(onClick = onBack) { Text("Back") }
+        TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
     }
 
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete all local data?") },
-            text = { Text("Alarms, routines, QR spots, history and settings are permanently removed. This cannot be undone.") },
+            title = { Text(stringResource(R.string.delete_all_title)) },
+            text = { Text(stringResource(R.string.delete_all_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
@@ -218,11 +237,15 @@ fun SettingsScreen(onBack: () -> Unit) {
                             AmukaDatabase.getInstance(context).clearAllTables()
                             settings.clearAll()
                         }
-                        status = "All local data deleted"
+                        status = context.getString(R.string.data_deleted)
                     }
-                }) { Text("Delete everything", color = MaterialTheme.colorScheme.error) }
+                }) {
+                    Text(stringResource(R.string.delete_everything), color = MaterialTheme.colorScheme.error)
+                }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
+            dismissButton = {
+                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) }
+            },
         )
     }
 }
@@ -250,7 +273,7 @@ private suspend fun exportAlarms(context: android.content.Context, uri: Uri): In
             label = alarm.label, toneUri = alarm.toneUri, enabled = alarm.enabled,
             emergencyOffMinutes = alarm.emergencyOffMinutes,
             volumeRampSeconds = alarm.volumeRampSeconds,
-            routineName = r?.routine?.name ?: "Wake up",
+            routineName = r?.routine?.name ?: context.getString(R.string.default_routine_name),
             steps = r?.steps?.map { BackupStep(it.type, it.paramsJson) } ?: emptyList(),
         )
     }

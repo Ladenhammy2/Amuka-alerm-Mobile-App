@@ -10,8 +10,11 @@ class SetupLogicTest {
     @Test fun `transsion brands map to phone master guide`() {
         listOf("TECNO", "Infinix", "itel").forEach { brand ->
             val g = OemGuide.guideFor(brand, brand)
-            assertTrue("$brand missing Phone Master step", g.steps.any { "Phone Master" in it })
-            assertTrue("$brand missing battery step", g.steps.any { "Battery" in it || "battery" in it })
+            assertTrue(
+                "$brand missing autostart step",
+                g.steps.any { it == R.string.oem_step_phone_master_toolbox || it == R.string.oem_step_phone_master_autostart },
+            )
+            assertTrue("$brand missing battery step", R.string.oem_step_battery_management in g.steps)
         }
     }
 

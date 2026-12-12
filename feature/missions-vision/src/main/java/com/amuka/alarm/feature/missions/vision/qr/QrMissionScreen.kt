@@ -21,10 +21,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.amuka.alarm.feature.missions.MissionContext
+import com.amuka.alarm.feature.missions.vision.R
 
 /**
  * Mission screen for the QR step (T-0704): camera preview with a reticle
@@ -52,7 +54,7 @@ fun QrMissionScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
-            "Scan your registered QR spot",
+            stringResource(R.string.qr_scan_lead),
             style = MaterialTheme.typography.headlineMedium,
         )
         Spacer(Modifier.height(16.dp))
@@ -80,17 +82,17 @@ fun QrMissionScreen(
         Spacer(Modifier.height(16.dp))
         when {
             state?.matchedLabel != null -> Text(
-                "Matched: ${state.matchedLabel}",
+                stringResource(R.string.qr_matched, state.matchedLabel),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
             state?.wrongCode == true -> Text(
-                "That's not the registered code — try your QR spot",
+                stringResource(R.string.qr_wrong),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.error,
             )
             else -> Text(
-                "Point the camera at the QR code you registered",
+                stringResource(R.string.qr_point),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

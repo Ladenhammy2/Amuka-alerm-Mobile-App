@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title_onboarding">Make Amuka unmissable</string>
+    <string name="setup_title">Reliability setup</string>
+    <string name="setup_intro">Alarms only work if the system lets them. Each row below is a real check — fix what shows red.</string>
+    <string name="setup_diagnostics_section">Diagnostics</string>
+    <string name="diag_late_fire">Last alarm fired %1$ds late — battery optimization is the usual cause.</string>
+    <string name="diag_unfinished_run">Last alarm ended without a completed mission — check battery + autostart below.</string>
+    <string name="checklist_section">Checklist</string>
+    <string name="oem_section_title">This device: %1$s</string>
+    <string name="oem_lead">Vendor battery managers kill alarms even with everything above green:</string>
+    <string name="self_check_section">Self-check</string>
+    <string name="self_check_lead">Schedule a real alarm ~1 minute out to prove the chain end-to-end.</string>
+    <string name="test_alarm_button">Test alarm in 1 minute</string>
+    <string name="test_alarm_scheduled">Scheduled — it will ring shortly. Result appears in History.</string>
+    <string name="done">Done</string>
+    <string name="back">Back</string>
+    <string name="check_ok">OK</string>
+    <string name="check_fix">Fix</string>
+
+    <string name="check_exact_alarm_title">Exact alarms</string>
+    <string name="check_exact_alarm_rationale">Without this, wake-up times are approximate.</string>
+    <string name="check_fsi_title">Full-screen alerts</string>
+    <string name="check_fsi_rationale">Shows the mission screen over the lock screen.</string>
+    <string name="check_notifications_title">Notifications</string>
+    <string name="check_notifications_rationale">Ring alert channel — required to show the alarm.</string>
+    <string name="check_camera_title">Camera (QR, face missions)</string>
+    <string name="check_camera_rationale">Only needed if a routine uses scan-or-face steps.</string>
+    <string name="check_activity_title">Activity recognition (steps mission)</string>
+    <string name="check_activity_rationale">Only needed if a routine uses walk steps.</string>
+    <string name="check_battery_title">Battery optimization off</string>
+    <string name="check_battery_rationale">Doze can delay or kill the ring on some devices.</string>
+
+    <string name="oem_step_phone_master_toolbox">Open Phone Master → Toolbox → Auto-start management → allow Amuka.</string>
+    <string name="oem_step_phone_master_autostart">Open Phone Master → Auto-start management → allow Amuka.</string>
+    <string name="oem_step_battery_management">Settings → Battery → App battery management → Amuka → No restrictions.</string>
+    <string name="oem_step_lock_padlock">Recent apps → lock Amuka (padlock icon) so it survives memory cleanup.</string>
+    <string name="oem_step_lock_recent">Recent apps → lock Amuka so it survives memory cleanup.</string>
+    <string name="oem_step_miui_autostart">Settings → Apps → Manage apps → Amuka → Autostart → on.</string>
+    <string name="oem_step_miui_battery_saver">Same screen → Battery saver → No restrictions.</string>
+    <string name="oem_step_miui_security">Security → Battery → App battery saver → Amuka → No restrictions.</string>
+    <string name="oem_step_samsung_sleeping">Settings → Battery → Background usage limits → Never sleeping apps → add Amuka.</string>
+    <string name="oem_step_samsung_battery">Settings → Apps → Amuka → Battery → Unrestricted.</string>
+    <string name="oem_step_generic_battery">Settings → Apps → Amuka → Battery → Unrestricted (if offered).</string>
+    <string name="oem_step_generic_saver">Disable any vendor "battery saver" that kills background apps for Amuka.</string>
+</resources>

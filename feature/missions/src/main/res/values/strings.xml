@@ -17,4 +17,24 @@
     <string name="ring_step_state_current">current</string>
     <string name="ring_step_state_upcoming">upcoming</string>
     <string name="mission_generic">Mission: %1$s</string>
+    <string name="step_row_fmt">%1$d. %2$s</string>
+
+    <string name="step_type_math">Math problems</string>
+    <string name="step_type_steps">Walk steps</string>
+    <string name="step_type_qr">Scan QR spot</string>
+    <string name="step_type_face">Face check</string>
+    <string name="step_type_dance">Dance</string>
+    <string name="step_type_seated">Seated move</string>
+
+    <string name="math_problem_count">Problem %1$d of %2$d</string>
+    <string name="math_tries_left">%1$d tries left</string>
+    <string name="math_last_try">Last try</string>
+
+    <string name="steps_title">Walk to dismiss</string>
+    <string name="steps_of">of %1$s steps</string>
+    <string name="steps_hint">Get up and move — the sensor counts real steps.</string>
+
+    <string name="tts_step_fmt">Step %1$d of %2$d: %3$s</string>
+    <string name="tts_switching">Switching to backup task</string>
+    <string name="tts_failed">Mission failed</string>
 </resources>

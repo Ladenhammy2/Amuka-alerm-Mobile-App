@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="new_alarm_defaults">New alarm defaults</string>
+    <string name="tone_label">Tone</string>
+    <string name="pick_default_tone">Pick default tone (system default)</string>
+    <string name="change_default_tone">Change default tone</string>
+    <string name="reset_system_default">Reset to system default</string>
+    <string name="auto_dismiss_min">Auto-dismiss after %1$d min</string>
+    <string name="volume_ramp_s">Volume ramp %1$d s</string>
+    <string name="reliability_section">Reliability</string>
+    <string name="watchdog_title">Ring watchdog</string>
+    <string name="watchdog_subtitle">Resume ringing if the app is killed during an alarm</string>
+    <string name="fallback_title">When a mission can\'t run</string>
+    <string name="fallback_subtitle">Pick the backup task that still forces you up.</string>
+    <string name="fallback_math">Math ×3</string>
+    <string name="fallback_steps">100 steps</string>
+    <string name="accessibility_section">Accessibility</string>
+    <string name="vibrate_title">Vibrate while ringing</string>
+    <string name="vibrate_subtitle">Haptic pattern on the alarm stream</string>
+    <string name="voice_title">Voice prompts</string>
+    <string name="voice_subtitle">Speak step announcements during missions</string>
+    <string name="data_section">Data</string>
+    <string name="share_diagnostics_title">Share diagnostics</string>
+    <string name="share_diagnostics_subtitle">Anonymous crash + reliability reports</string>
+    <string name="export">Export</string>
+    <string name="action_import">Import</string>
+    <string name="delete_all_data">Delete all local data</string>
+    <string name="delete_all_title">Delete all local data?</string>
+    <string name="delete_all_body">Alarms, routines, QR spots, history and settings are permanently removed. This cannot be undone.</string>
+    <string name="delete_everything">Delete everything</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="exported_fmt">Exported %1$d alarms</string>
+    <string name="export_failed">Export failed: %1$s</string>
+    <string name="imported_fmt">Imported %1$d alarms</string>
+    <string name="import_failed">Import failed: %1$s</string>
+    <string name="data_deleted">All local data deleted</string>
+    <string name="default_routine_name">Wake up</string>
+</resources>

@@ -24,11 +24,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.app.ComponentActivity
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.amuka.alarm.feature.missions.MissionContext
+import com.amuka.alarm.feature.missions.vision.R
 
 /**
  * Mission screen for the face step (T-0705): camera preview + checklist
@@ -68,7 +70,7 @@ fun FaceMissionScreen(
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Face check", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.face_title), style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
 
         Box(
@@ -104,7 +106,7 @@ fun FaceMissionScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(
-                    "Too dark — move to a brighter spot",
+                    stringResource(R.string.face_too_dark),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.padding(12.dp),
@@ -115,7 +117,7 @@ fun FaceMissionScreen(
 
         state?.challenges?.forEachIndexed { i, challenge ->
             ChallengeRow(
-                label = challenge.label,
+                label = stringResource(challenge.labelRes),
                 status = when {
                     i < state.currentIndex -> ChallengeStatus.DONE
                     i == state.currentIndex -> if (state.streak > 0) {
@@ -128,7 +130,7 @@ fun FaceMissionScreen(
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            "Hold each pose for a moment",
+            stringResource(R.string.face_hold),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -39,8 +39,8 @@ object SetupChecklist {
             add(
                 CheckItem(
                     id = "exact_alarm",
-                    title = "Exact alarms",
-                    rationale = "Without this, wake-up times are approximate.",
+                    title = context.getString(R.string.check_exact_alarm_title),
+                    rationale = context.getString(R.string.check_exact_alarm_rationale),
                     ok = Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms(),
                     fixIntent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$pkg")),
                     runtimePermissions = null,
@@ -49,8 +49,8 @@ object SetupChecklist {
             add(
                 CheckItem(
                     id = "full_screen_intent",
-                    title = "Full-screen alerts",
-                    rationale = "Shows the mission screen over the lock screen.",
+                    title = context.getString(R.string.check_fsi_title),
+                    rationale = context.getString(R.string.check_fsi_rationale),
                     ok = Build.VERSION.SDK_INT < 34 || nm.canUseFullScreenIntent(),
                     fixIntent = if (Build.VERSION.SDK_INT >= 34) {
                         Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$pkg"))
@@ -63,8 +63,8 @@ object SetupChecklist {
             add(
                 CheckItem(
                     id = "notifications",
-                    title = "Notifications",
-                    rationale = "Ring alert channel — required to show the alarm.",
+                    title = context.getString(R.string.check_notifications_title),
+                    rationale = context.getString(R.string.check_notifications_rationale),
                     ok = Build.VERSION.SDK_INT < 33 || granted(context, android.Manifest.permission.POST_NOTIFICATIONS),
                     fixIntent = null,
                     runtimePermissions = if (Build.VERSION.SDK_INT >= 33) {
@@ -77,8 +77,8 @@ object SetupChecklist {
             add(
                 CheckItem(
                     id = "camera",
-                    title = "Camera (QR, face missions)",
-                    rationale = "Only needed if a routine uses scan-or-face steps.",
+                    title = context.getString(R.string.check_camera_title),
+                    rationale = context.getString(R.string.check_camera_rationale),
                     ok = granted(context, android.Manifest.permission.CAMERA),
                     fixIntent = null,
                     runtimePermissions = listOf(android.Manifest.permission.CAMERA),
@@ -87,8 +87,8 @@ object SetupChecklist {
             add(
                 CheckItem(
                     id = "activity_recognition",
-                    title = "Activity recognition (steps mission)",
-                    rationale = "Only needed if a routine uses walk steps.",
+                    title = context.getString(R.string.check_activity_title),
+                    rationale = context.getString(R.string.check_activity_rationale),
                     ok = granted(context, android.Manifest.permission.ACTIVITY_RECOGNITION),
                     fixIntent = null,
                     runtimePermissions = listOf(android.Manifest.permission.ACTIVITY_RECOGNITION),
@@ -97,8 +97,8 @@ object SetupChecklist {
             add(
                 CheckItem(
                     id = "battery",
-                    title = "Battery optimization off",
-                    rationale = "Doze can delay or kill the ring on some devices.",
+                    title = context.getString(R.string.check_battery_title),
+                    rationale = context.getString(R.string.check_battery_rationale),
                     ok = pm.isIgnoringBatteryOptimizations(pkg),
                     fixIntent = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS),
                     runtimePermissions = null,

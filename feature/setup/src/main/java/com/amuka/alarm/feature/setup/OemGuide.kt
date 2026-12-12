@@ -1,13 +1,16 @@
 package com.amuka.alarm.feature.setup
 
+import androidx.annotation.StringRes
+
 /**
  * Per-manufacturer autostart/battery instructions (T-0903, REQ-102).
  * Transsion brands (Tecno, Infinix, itel) share the same paths. Pure function
- * so guide coverage stays unit-tested.
+ * so guide coverage stays unit-tested; steps are string-resource IDs resolved
+ * by the UI layer.
  */
 object OemGuide {
 
-    data class Guide(val vendor: String, val steps: List<String>)
+    data class Guide(val vendor: String, @param:StringRes val steps: List<Int>)
 
     fun guideFor(manufacturer: String, brand: String): Guide {
         val key = "$manufacturer $brand".lowercase()
@@ -15,52 +18,52 @@ object OemGuide {
             "tecno" in key -> Guide(
                 "Tecno",
                 listOf(
-                    "Open Phone Master → Toolbox → Auto-start management → allow Amuka.",
-                    "Settings → Battery → App battery management → Amuka → No restrictions.",
-                    "Recent apps → lock Amuka (padlock icon) so it survives memory cleanup.",
+                    R.string.oem_step_phone_master_toolbox,
+                    R.string.oem_step_battery_management,
+                    R.string.oem_step_lock_padlock,
                 ),
             )
 
             "infinix" in key -> Guide(
                 "Infinix",
                 listOf(
-                    "Open Phone Master → Toolbox → Auto-start management → allow Amuka.",
-                    "Settings → Battery → App battery management → Amuka → No restrictions.",
-                    "Recent apps → lock Amuka so it survives memory cleanup.",
+                    R.string.oem_step_phone_master_toolbox,
+                    R.string.oem_step_battery_management,
+                    R.string.oem_step_lock_recent,
                 ),
             )
 
             "itel" in key -> Guide(
                 "itel",
                 listOf(
-                    "Open Phone Master → Auto-start management → allow Amuka.",
-                    "Settings → Battery → App battery management → Amuka → No restrictions.",
-                    "Recent apps → lock Amuka so it survives memory cleanup.",
+                    R.string.oem_step_phone_master_autostart,
+                    R.string.oem_step_battery_management,
+                    R.string.oem_step_lock_recent,
                 ),
             )
 
             "xiaomi" in key || "redmi" in key || "poco" in key -> Guide(
                 "Xiaomi",
                 listOf(
-                    "Settings → Apps → Manage apps → Amuka → Autostart → on.",
-                    "Same screen → Battery saver → No restrictions.",
-                    "Security → Battery → App battery saver → Amuka → No restrictions.",
+                    R.string.oem_step_miui_autostart,
+                    R.string.oem_step_miui_battery_saver,
+                    R.string.oem_step_miui_security,
                 ),
             )
 
             "samsung" in key -> Guide(
                 "Samsung",
                 listOf(
-                    "Settings → Battery → Background usage limits → Never sleeping apps → add Amuka.",
-                    "Settings → Apps → Amuka → Battery → Unrestricted.",
+                    R.string.oem_step_samsung_sleeping,
+                    R.string.oem_step_samsung_battery,
                 ),
             )
 
             else -> Guide(
                 "Android",
                 listOf(
-                    "Settings → Apps → Amuka → Battery → Unrestricted (if offered).",
-                    "Disable any vendor \"battery saver\" that kills background apps for Amuka.",
+                    R.string.oem_step_generic_battery,
+                    R.string.oem_step_generic_saver,
                 ),
             )
         }

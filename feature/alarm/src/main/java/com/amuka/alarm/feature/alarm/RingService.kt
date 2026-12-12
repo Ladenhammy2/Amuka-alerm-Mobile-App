@@ -198,7 +198,11 @@ class RingService : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL_ID) == null) {
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "Alarms", NotificationManager.IMPORTANCE_HIGH),
+                NotificationChannel(
+                    CHANNEL_ID,
+                    getString(R.string.notif_channel_alarms),
+                    NotificationManager.IMPORTANCE_HIGH,
+                ),
             )
         }
     }
@@ -213,8 +217,8 @@ class RingService : Service() {
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle("Amuka alarm")
-            .setContentText("Alarm ringing")
+            .setContentTitle(getString(R.string.notif_title))
+            .setContentText(getString(R.string.notif_ringing))
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setOngoing(true)

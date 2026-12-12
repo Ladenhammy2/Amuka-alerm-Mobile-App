@@ -34,6 +34,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.EntitlementProvider
 import com.amuka.alarm.core.common.AllUnlockedProvider
@@ -46,6 +49,7 @@ import com.amuka.alarm.core.designsystem.components.PrimaryButton
 import com.amuka.alarm.core.designsystem.components.SectionCard
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
 import com.amuka.alarm.feature.missions.MissionParams
+import com.amuka.alarm.feature.routine.R
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -126,14 +130,8 @@ fun RoutineBuilderScreen(
                 addStep(type)
                 showAddStep = false
             },
-            title = { Text("Physical movement") },
-            text = {
-                Text(
-                    "\"${stepTypeLabel(type)}\" steps ask your body to move. " +
-                        "Skip this type if exertion isn't safe for you — the " +
-                        "seated and non-physical missions still get you up.",
-                )
-            },
+            title = { Text(stringResource(R.string.exertion_title)) },
+            text = { Text(stringResource(R.string.exertion_warning, stepTypeLabel(type))) },
             confirmButton = {
                 TextButton(onClick = {
                     pendingExertion = null
@@ -143,7 +141,7 @@ fun RoutineBuilderScreen(
                     }
                     addStep(type)
                     showAddStep = false
-                }) { Text("Got it") }
+                }) { Text(stringResource(R.string.got_it)) }
             },
         )
     }
@@ -156,7 +154,7 @@ fun RoutineBuilderScreen(
     if (showAddStep) {
         AlertDialog(
             onDismissRequest = { showAddStep = false },
-            title = { Text("Add step") },
+            title = { Text(stringResource(R.string.add_step_title)) },
             text = {
                 Column {
                     STEP_TYPES.forEach { type ->
@@ -188,16 +186,16 @@ fun RoutineBuilderScreen(
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) { Text("‹ Back") }
+                TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
                 Spacer(Modifier.weight(1f))
-                Text("Edit routine", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.edit_routine_title), style = MaterialTheme.typography.titleLarge)
                 Spacer(Modifier.weight(1f))
             }
 
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it.take(40) },
-                label = { Text("Routine name") },
+                label = { Text(stringResource(R.string.routine_name_label)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -214,7 +212,7 @@ fun RoutineBuilderScreen(
                         ) {
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    "${i + 1}. ${stepTypeLabel(step.type)}",
+                                    stringResource(R.string.step_row_fmt, i + 1, stepTypeLabel(step.type)),
                                     style = MaterialTheme.typography.bodyLarge,
                                 )
                                 Text(
@@ -223,19 +221,25 @@ fun RoutineBuilderScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
+                            val upDesc = stringResource(R.string.step_move_up)
+                            val downDesc = stringResource(R.string.step_move_down)
+                            val removeDesc = stringResource(R.string.step_remove)
                             Column {
                                 TextButton(
                                     onClick = { if (i > 0) steps.move(i, i - 1) },
                                     enabled = i > 0,
+                                    modifier = Modifier.semantics { contentDescription = upDesc },
                                 ) { Text("↑") }
                                 TextButton(
                                     onClick = { if (i < steps.lastIndex) steps.move(i, i + 1) },
                                     enabled = i < steps.lastIndex,
+                                    modifier = Modifier.semantics { contentDescription = downDesc },
                                 ) { Text("↓") }
                             }
                             TextButton(
                                 onClick = { steps.removeAt(i) },
                                 enabled = steps.size > 1,
+                                modifier = Modifier.semantics { contentDescription = removeDesc },
                             ) { Text("✕", color = MaterialTheme.colorScheme.error) }
                         }
                     }
@@ -243,13 +247,13 @@ fun RoutineBuilderScreen(
             }
 
             SecondaryButton(
-                "+ Add step",
+                stringResource(R.string.add_step),
                 onClick = { showAddStep = true },
                 enabled = entitlements.isUnlocked("extra_step"),
             )
             Spacer(Modifier.height(8.dp))
             PrimaryButton(
-                text = "Save routine",
+                text = stringResource(R.string.save_routine),
                 enabled = !saving && name.isNotBlank() && steps.isNotEmpty(),
                 onClick = {
                     scope.launch {
@@ -273,26 +277,47 @@ private fun MutableList<EditableStep>.move(from: Int, to: Int) {
     add(to, removeAt(from))
 }
 
+@Composable
 private fun stepTypeLabel(type: String): String = when (type) {
-    "math" -> "Math problems"
-    "steps" -> "Walk steps"
-    "qr" -> "Scan QR spot"
-    "face" -> "Face check"
-    "dance" -> "Dance"
-    "seated" -> "Seated move"
+    "math" -> stringResource(R.string.step_math)
+    "steps" -> stringResource(R.string.step_steps)
+    "qr" -> stringResource(R.string.step_qr)
+    "face" -> stringResource(R.string.step_face)
+    "dance" -> stringResource(R.string.step_dance)
+    "seated" -> stringResource(R.string.step_seated)
     else -> type
 }
 
+@Composable
 private fun stepSummary(step: EditableStep): String {
     val p = MissionParams(step.params)
     return when (step.type) {
-        "math" -> "${p.int("problems", 3)} problems · ${p.str("difficulty", "medium")}"
-        "steps" -> "${p.int("steps", 30)} steps · ${p.int("timeoutSec", 300)}s limit"
-        "qr" -> p.str("spot", "").ifBlank { "any registered spot" }
-        "face" -> "${p.int("challenges", 2)} challenges · ${p.int("consecFrames", 8)}-frame hold"
-        "dance", "seated" -> "${p.int("durationSec", 30)}s of movement · ${p.int("timeoutSec", 300)}s limit"
+        "math" -> stringResource(
+            R.string.summary_math,
+            p.int("problems", 3),
+            difficultyLabel(p.str("difficulty", "medium")),
+        )
+        "steps" -> stringResource(R.string.summary_steps, p.int("steps", 30), p.int("timeoutSec", 300))
+        "qr" -> p.str("spot", "").ifBlank { null } ?: stringResource(R.string.summary_qr_any)
+        "face" -> stringResource(
+            R.string.summary_face,
+            p.int("challenges", 2),
+            p.int("consecFrames", 8),
+        )
+        "dance", "seated" -> stringResource(
+            R.string.summary_movement,
+            p.int("durationSec", 30),
+            p.int("timeoutSec", 300),
+        )
         else -> step.params.entries.joinToString { "${it.key}=${it.value}" }
     }
+}
+
+@Composable
+private fun difficultyLabel(key: String): String = when (key) {
+    "easy" -> stringResource(R.string.diff_easy)
+    "hard" -> stringResource(R.string.diff_hard)
+    else -> stringResource(R.string.diff_medium)
 }
 
 private fun defaultParams(type: String): Map<String, Any?> = when (type) {
@@ -335,18 +360,18 @@ private fun StepConfigDialog(
                         LaunchedEffect(problems.value) {
                             step.params["problems"] = problems.value.roundToInt()
                         }
-                        Text("Problems: ${problems.value.roundToInt()}")
+                        Text(stringResource(R.string.cfg_problems, problems.value.roundToInt()))
                         Slider(
                             state = problems,
                             onValueChange = { problems.value = it.roundToInt().toFloat() },
                         )
-                        Text("Difficulty")
+                        Text(stringResource(R.string.cfg_difficulty))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf("easy", "medium", "hard").forEach { d ->
                                 FilterChip(
                                     selected = step.params["difficulty"] == d,
                                     onClick = { step.params["difficulty"] = d },
-                                    label = { Text(d.replaceFirstChar { it.uppercase() }) },
+                                    label = { Text(difficultyLabel(d)) },
                                 )
                             }
                         }
@@ -366,12 +391,12 @@ private fun StepConfigDialog(
                         LaunchedEffect(timeout.value) {
                             step.params["timeoutSec"] = timeout.value.roundToInt()
                         }
-                        Text("Steps: ${count.value.roundToInt()}")
+                        Text(stringResource(R.string.cfg_steps, count.value.roundToInt()))
                         Slider(
                             state = count,
                             onValueChange = { count.value = it.roundToInt().toFloat() },
                         )
-                        Text("Time limit: ${timeout.value.roundToInt()}s")
+                        Text(stringResource(R.string.cfg_time_limit, timeout.value.roundToInt()))
                         Slider(
                             state = timeout,
                             onValueChange = { timeout.value = it.roundToInt().toFloat() },
@@ -379,12 +404,12 @@ private fun StepConfigDialog(
                     }
                     "qr" -> {
                         val current = step.params["spot"] as? String ?: ""
-                        Text("Target spot")
+                        Text(stringResource(R.string.cfg_target_spot))
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             FilterChip(
                                 selected = current.isBlank(),
                                 onClick = { step.params.remove("spot") },
-                                label = { Text("Any registered spot") },
+                                label = { Text(stringResource(R.string.cfg_any_spot)) },
                             )
                             spotLabels.forEach { spot ->
                                 FilterChip(
@@ -396,7 +421,7 @@ private fun StepConfigDialog(
                         }
                         if (spotLabels.isEmpty()) {
                             Text(
-                                "No QR spots registered yet — any code you scan will be rejected.",
+                                stringResource(R.string.cfg_no_spots),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.error,
                             )
@@ -417,18 +442,18 @@ private fun StepConfigDialog(
                         LaunchedEffect(consec.value) {
                             step.params["consecFrames"] = consec.value.roundToInt()
                         }
-                        Text("Challenges: ${count.value.roundToInt()}")
+                        Text(stringResource(R.string.cfg_challenges, count.value.roundToInt()))
                         Slider(
                             state = count,
                             onValueChange = { count.value = it.roundToInt().toFloat() },
                         )
-                        Text("Hold frames per challenge: ${consec.value.roundToInt()}")
+                        Text(stringResource(R.string.cfg_hold_frames, consec.value.roundToInt()))
                         Slider(
                             state = consec,
                             onValueChange = { consec.value = it.roundToInt().toFloat() },
                         )
                     }
-                    "dance" -> {
+                    "dance", "seated" -> {
                         val duration = rememberSliderState(
                             value = (step.params["durationSec"] as? Number)?.toFloat() ?: 30f,
                             trackRange = 10f..120f,
@@ -443,23 +468,23 @@ private fun StepConfigDialog(
                         LaunchedEffect(timeout.value) {
                             step.params["timeoutSec"] = timeout.value.roundToInt()
                         }
-                        Text("Movement required: ${duration.value.roundToInt()}s")
+                        Text(stringResource(R.string.cfg_movement_required, duration.value.roundToInt()))
                         Slider(
                             state = duration,
                             onValueChange = { duration.value = it.roundToInt().toFloat() },
                         )
-                        Text("Time limit: ${timeout.value.roundToInt()}s")
+                        Text(stringResource(R.string.cfg_time_limit, timeout.value.roundToInt()))
                         Slider(
                             state = timeout,
                             onValueChange = { timeout.value = it.roundToInt().toFloat() },
                         )
                     }
-                    else -> Text("No options for this step type.")
+                    else -> Text(stringResource(R.string.cfg_no_options))
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Done") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.done)) }
         },
     )
 }

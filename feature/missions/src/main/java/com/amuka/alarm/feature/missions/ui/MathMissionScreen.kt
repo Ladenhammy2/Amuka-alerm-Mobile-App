@@ -20,9 +20,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.feature.missions.MissionContext
+import com.amuka.alarm.feature.missions.R
 import com.amuka.alarm.feature.missions.math.MathUiState
 
 /** Math mission screen: problem + numeric keypad, submits answers to the mission. */
@@ -40,7 +42,7 @@ fun MathMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
     ) {
         if (state != null) {
             Text(
-                "Problem ${state.index + 1} of ${state.total}",
+                stringResource(R.string.math_problem_count, state.index + 1, state.total),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -48,8 +50,11 @@ fun MathMissionScreen(ctx: MissionContext, modifier: Modifier = Modifier) {
             Text(state.problem.display, style = MaterialTheme.typography.displayMedium)
             Spacer(Modifier.height(8.dp))
             Text(
-                if (state.attemptsLeft > 1) "${state.attemptsLeft} tries left"
-                else "Last try",
+                if (state.attemptsLeft > 1) {
+                    stringResource(R.string.math_tries_left, state.attemptsLeft)
+                } else {
+                    stringResource(R.string.math_last_try)
+                },
                 style = MaterialTheme.typography.bodyLarge,
                 color = if (state.attemptsLeft > 1) {
                     MaterialTheme.colorScheme.onSurfaceVariant

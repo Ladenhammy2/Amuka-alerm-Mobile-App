@@ -40,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.NextTrigger
 import com.amuka.alarm.core.data.SettingsStore
@@ -52,7 +53,10 @@ import com.amuka.alarm.core.designsystem.components.SectionCard
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
 import com.amuka.alarm.feature.alarm.AlarmScheduler
 import com.amuka.alarm.feature.alarm.PipelineSelfCheck
+import com.amuka.alarm.feature.alarm.R
 import java.time.DayOfWeek
+import java.time.format.TextStyle
+import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -102,9 +106,12 @@ fun AlarmEditScreen(
                 toneUri = a.toneUri
                 enabled = a.enabled
                 routineRepo.withSteps(a.routineId)?.let { rws ->
-                    routineSummary =
-                        "${rws.routine.name} — ${rws.steps.size} step(s): " +
-                            rws.steps.joinToString(" → ") { it.type }
+                    routineSummary = context.getString(
+                        R.string.routine_summary_fmt,
+                        rws.routine.name,
+                        rws.steps.size,
+                        rws.steps.joinToString(" → ") { it.type },
+                    )
                 }
             }
         } else {
@@ -115,8 +122,13 @@ fun AlarmEditScreen(
             defaultRampSec = prefs.defaultVolumeRampSec.first()
             toneUri = prefs.defaultToneUri.first()
             days = DayOfWeek.entries.toSet()
-            label = "Wake up"
-            routineSummary = "Wake up — 1 step(s): math ×3"
+            label = context.getString(R.string.default_routine_name)
+            routineSummary = context.getString(
+                R.string.routine_summary_fmt,
+                context.getString(R.string.default_routine_name),
+                1,
+                context.getString(R.string.math_times_3),
+            )
         }
         loaded = true
     }
@@ -126,7 +138,7 @@ fun AlarmEditScreen(
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("Delete this alarm?") },
+            title = { Text(stringResource(R.string.alarm_delete_title)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false
@@ -134,10 +146,10 @@ fun AlarmEditScreen(
                         existing?.let { alarmRepo.delete(it); scheduler.cancel(it.alarmId) }
                         onBack()
                     }
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.delete)) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmDelete = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.cancel)) }
             },
         )
     }
@@ -175,16 +187,16 @@ fun AlarmEditScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack) { Text("‹ Back") }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.back)) }
             Spacer(Modifier.weight(1f))
             Text(
-                if (existing == null) "New alarm" else "Edit alarm",
+                stringResource(if (existing == null) R.string.alarm_new_title else R.string.alarm_edit_title),
                 style = MaterialTheme.typography.titleLarge,
             )
             Spacer(Modifier.weight(1f))
             if (existing != null) {
                 TextButton(onClick = { confirmDelete = true }) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
                 }
             }
         }
@@ -192,13 +204,13 @@ fun AlarmEditScreen(
         if (!canSchedule) {
             SectionCard {
                 Text(
-                    "Exact-alarm permission is off — alarms can't fire precisely.",
+                    stringResource(R.string.exact_alarm_off_banner),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.error,
                 )
                 Spacer(Modifier.height(8.dp))
                 SecondaryButton(
-                    "Open settings",
+                    stringResource(R.string.open_settings),
                     onClick = {
                         context.startActivity(
                             PipelineSelfCheck.settingsIntent("exact_alarm", context),
@@ -212,7 +224,7 @@ fun AlarmEditScreen(
             TimePicker(state = timeState, modifier = Modifier.align(Alignment.CenterHorizontally))
         }
 
-        SectionCard(title = "Repeat") {
+        SectionCard(title = stringResource(R.string.repeat_section)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DayOfWeek.entries.forEach { day ->
                     FilterChip(
@@ -220,19 +232,23 @@ fun AlarmEditScreen(
                         onClick = {
                             days = if (day in days) days - day else days + day
                         },
-                        label = { Text(day.name.take(3)) },
+                        label = { Text(day.getDisplayName(TextStyle.SHORT, Locale.getDefault())) },
                     )
                 }
             }
             Text(
-                if (days.isEmpty()) "Rings once" else "Rings ${days.size} day(s)/week",
+                if (days.isEmpty()) {
+                    stringResource(R.string.rings_once)
+                } else {
+                    stringResource(R.string.rings_days, days.size)
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 8.dp),
             )
         }
 
-        SectionCard(title = "Label") {
+        SectionCard(title = stringResource(R.string.label_section)) {
             OutlinedTextField(
                 value = label,
                 onValueChange = { label = it.take(60) },
@@ -241,14 +257,14 @@ fun AlarmEditScreen(
             )
         }
 
-        SectionCard(title = "Alarm sound") {
+        SectionCard(title = stringResource(R.string.alarm_sound_section)) {
             Text(
                 remember(toneUri) { toneTitle(context, toneUri) },
                 style = MaterialTheme.typography.bodyLarge,
             )
             Spacer(Modifier.height(8.dp))
             SecondaryButton(
-                "Choose sound",
+                stringResource(R.string.choose_sound),
                 onClick = {
                     tonePicker.launch(
                         Intent(RingtoneManager.ACTION_RINGTONE_PICKER).apply {
@@ -256,7 +272,10 @@ fun AlarmEditScreen(
                                 RingtoneManager.EXTRA_RINGTONE_TYPE,
                                 RingtoneManager.TYPE_ALARM,
                             )
-                            putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, "Alarm sound")
+                            putExtra(
+                                RingtoneManager.EXTRA_RINGTONE_TITLE,
+                                context.getString(R.string.alarm_sound_section),
+                            )
                             putExtra(
                                 RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
                                 toneUri?.let(Uri::parse)
@@ -268,9 +287,9 @@ fun AlarmEditScreen(
             )
         }
 
-        SectionCard(title = "Emergency off") {
+        SectionCard(title = stringResource(R.string.emergency_off_section)) {
             Text(
-                "Auto-dismiss after ${emergencySlider.value.roundToInt()} min",
+                stringResource(R.string.auto_dismiss_min, emergencySlider.value.roundToInt()),
                 style = MaterialTheme.typography.bodyLarge,
             )
             Slider(
@@ -278,7 +297,7 @@ fun AlarmEditScreen(
                 onValueChange = { emergencySlider.value = it.roundToInt().toFloat() },
             )
             Text(
-                "Volume ramps over ${rampSlider.value.roundToInt()} s",
+                stringResource(R.string.volume_ramp_s, rampSlider.value.roundToInt()),
                 style = MaterialTheme.typography.bodyLarge,
             )
             Slider(
@@ -288,25 +307,25 @@ fun AlarmEditScreen(
         }
 
         if (routineSummary.isNotEmpty()) {
-            SectionCard(title = "Wake-up routine") {
+            SectionCard(title = stringResource(R.string.routine_section)) {
                 Text(routineSummary, style = MaterialTheme.typography.bodyLarge)
                 Spacer(Modifier.height(8.dp))
                 existing?.let { a ->
-                    SecondaryButton("Edit routine", onClick = { onEditRoutine(a.routineId) })
+                    SecondaryButton(stringResource(R.string.edit_routine), onClick = { onEditRoutine(a.routineId) })
                     Spacer(Modifier.height(8.dp))
                 }
-                SecondaryButton("Manage QR spots", onClick = onManageSpots)
+                SecondaryButton(stringResource(R.string.manage_qr_spots), onClick = onManageSpots)
             }
         }
 
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("Enabled", style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.enabled_label), style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.weight(1f))
             Switch(checked = enabled, onCheckedChange = { enabled = it })
         }
 
         PrimaryButton(
-            text = "Save alarm",
+            text = stringResource(R.string.save_alarm),
             enabled = !saving && (!enabled || canSchedule),
             onClick = {
                 scope.launch {
@@ -314,7 +333,7 @@ fun AlarmEditScreen(
                     val routineId = existing?.routineId
                         ?: routineRepo.withSteps(1)?.routine?.routineId
                         ?: routineRepo.create(
-                            "Wake up",
+                            context.getString(R.string.default_routine_name),
                             listOf(
                                 RoutineRepository.StepSpec(
                                     "math",
@@ -327,7 +346,7 @@ fun AlarmEditScreen(
                         hour = timeState.hour,
                         minute = timeState.minute,
                         daysMask = NextTrigger.maskOf(days),
-                        label = label.ifBlank { "Alarm" },
+                        label = label.ifBlank { context.getString(R.string.default_alarm_label) },
                         toneUri = toneUri,
                         enabled = enabled,
                         routineId = routineId,
@@ -356,8 +375,8 @@ fun AlarmEditScreen(
 private fun toneTitle(context: android.content.Context, toneUri: String?): String {
     val uri = toneUri?.let(Uri::parse)
         ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-        ?: return "Default"
+        ?: return context.getString(R.string.tone_default)
     return runCatching {
         RingtoneManager.getRingtone(context, uri)?.getTitle(context)
-    }.getOrNull() ?: "Default"
+    }.getOrNull() ?: context.getString(R.string.tone_default)
 }
