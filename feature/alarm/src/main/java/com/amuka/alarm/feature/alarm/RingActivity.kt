@@ -67,6 +67,16 @@ class RingActivity : ComponentActivity() {
     private lateinit var faceController: FaceCameraController
     private lateinit var poseController: PoseCameraController
 
+    override fun onResume() {
+        super.onResume()
+        RingUiState.onUiVisible()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        RingUiState.onUiHidden()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         setShowWhenLocked(true)
         setTurnScreenOn(true)

@@ -33,6 +33,7 @@ import com.amuka.alarm.feature.alarm.Watchdog
 import com.amuka.alarm.feature.alarm.ui.AlarmEditScreen
 import com.amuka.alarm.feature.alarm.ui.AlarmListScreen
 import com.amuka.alarm.feature.history.ui.HistoryScreen
+import com.amuka.alarm.feature.missions.vision.ModelWarmup
 import com.amuka.alarm.feature.missions.vision.qr.QrSpotsScreen
 import com.amuka.alarm.feature.routine.ui.RoutineBuilderScreen
 import com.amuka.alarm.feature.settings.ui.SettingsScreen
@@ -148,6 +149,9 @@ class MainActivity : ComponentActivity() {
                                 onDone = {
                                     lifecycleScope.launch {
                                         settings.setOnboardingDone(true)
+                                        // REQ-105: warm bundled ML models off the
+                                        // critical path before the first ring.
+                                        launch { runCatching { ModelWarmup.run() } }
                                         nav.navigate("alarms") { popUpTo(0) { inclusive = true } }
                                     }
                                 },

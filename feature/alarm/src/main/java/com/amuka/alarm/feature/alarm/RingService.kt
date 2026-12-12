@@ -31,9 +31,9 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import timber.log.Timber
 
 /**
  * mediaPlayback FGS: the ringing authority. Posts the FSI to RingActivity,
@@ -54,6 +54,7 @@ class RingService : Service() {
     private var vibrator: Vibrator? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var ceilingJob: Job? = null
+    private var tickerJob: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -82,7 +83,9 @@ class RingService : Service() {
         )
         startAudio()
         startVibration()
+        RingUiState.onServiceStarted()
         ceilingJob = scope.launch { guardThenCeiling(alarmId) }
+        tickerJob = scope.launch { repostLoop(alarmId) }
         return START_STICKY
     }
 
@@ -124,6 +127,30 @@ class RingService : Service() {
         if (wait > 0) delay(wait)
         writeEmergencyOff(alarmId)
         withContext(Dispatchers.Main) { stopSelf() }
+    }
+
+    /**
+     * T-0503: 15 s ticker. If the ring UI stays absent past 45 s (dismissed,
+     * killed, or FSI suppressed), re-post the notification to re-fire its
+     * full-screen intent and make sure audio is still looping — cooldown one
+     * re-post per 60 s so a determined suppressor doesn't get spammed.
+     */
+    private var lastRepostAt = 0L
+
+    private suspend fun repostLoop(alarmId: Long) {
+        while (true) {
+            delay(TICK_MS)
+            val absent = RingUiState.absentFor() ?: continue
+            if (absent > RingUiState.ABSENT_REPOST_MS &&
+                System.currentTimeMillis() - lastRepostAt > RingUiState.REPOST_COOLDOWN_MS
+            ) {
+                lastRepostAt = System.currentTimeMillis()
+                getSystemService(NotificationManager::class.java)
+                    .notify(NOTIFICATION_ID, buildNotification(alarmId))
+                if (player?.isPlaying != true) startAudio()
+                Timber.w("re-posted ring FSI (UI absent %d ms)", absent)
+            }
+        }
     }
 
     private suspend fun writeEmergencyOff(alarmId: Long) = withContext(Dispatchers.IO) {
@@ -232,6 +259,7 @@ class RingService : Service() {
 
     override fun onDestroy() {
         ceilingJob?.cancel()
+        tickerJob?.cancel()
         player?.runCatching { stop(); release() }
         player = null
         vibrator?.cancel()
@@ -249,5 +277,6 @@ class RingService : Service() {
         private const val CHANNEL_ID = "alarm_channel"
         private const val NOTIFICATION_ID = 1
         private const val DEFAULT_EMERGENCY_MIN = 10
+        private const val TICK_MS = 15_000L
     }
 }
