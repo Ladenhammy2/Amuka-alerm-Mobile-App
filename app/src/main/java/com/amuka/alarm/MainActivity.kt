@@ -21,6 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import com.amuka.alarm.core.data.EventStore
 import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AlarmEntity
 import com.amuka.alarm.core.data.local.AmukaDatabase
@@ -48,10 +49,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Foreground-safe resume: an unfinished alarm_run means the ring or
         // mission chain was interrupted — relaunch it over whatever the user sees.
+        val db = AmukaDatabase.getInstance(this)
         lifecycleScope.launch {
             runCatching { Watchdog(this@MainActivity).resumeIfNeeded() }
+            // GAP-20: purge diagnostics + history older than 90 days on open.
+            runCatching {
+                EventStore(db.localEventDao()).purge()
+                db.alarmEventDao().purgeBefore(
+                    System.currentTimeMillis() - EventStore.RETENTION_DAYS * 86_400_000L,
+                )
+            }
         }
-        val db = AmukaDatabase.getInstance(this)
         val scheduler = AlarmScheduler(this)
         val settings = SettingsStore(this)
         setContent {

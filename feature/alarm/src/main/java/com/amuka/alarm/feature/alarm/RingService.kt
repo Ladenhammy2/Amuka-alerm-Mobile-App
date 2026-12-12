@@ -18,6 +18,7 @@ import android.os.VibratorManager
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.amuka.alarm.core.data.EventNames
 import com.amuka.alarm.core.data.EventStore
 import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AlarmOutcome
@@ -114,7 +115,7 @@ class RingService : Service() {
         if (active != null && active.alarmId != alarmId) {
             SettingsStore(this@RingService).enqueueAlarm(alarmId)
             EventStore(db.localEventDao()).log(
-                "alarm_queued",
+                EventNames.ALARM_QUEUED,
                 """{"alarmId":$alarmId,"activeAlarmId":${active.alarmId}}""",
             )
             withContext(Dispatchers.Main) { stopSelf() }
@@ -161,7 +162,7 @@ class RingService : Service() {
         db.alarmRunDao().active()
             ?.takeIf { it.alarmId == alarmId }
             ?.let { RunRepository(db.alarmRunDao()).finish(it.runId) }
-        EventStore(db.localEventDao()).log("emergency_off", """{"alarmId":$alarmId}""")
+        EventStore(db.localEventDao()).log(EventNames.EMERGENCY_OFF, """{"alarmId":$alarmId}""")
     }
 
     /**
@@ -179,7 +180,7 @@ class RingService : Service() {
         val events = EventStore(db.localEventDao())
         val windowMs = (queued?.emergencyOffMinutes ?: DEFAULT_EMERGENCY_MIN) * 60_000L
         if (queued != null && System.currentTimeMillis() - queuedAt <= windowMs) {
-            events.log("alarm_dequeued", """{"alarmId":$queuedId}""")
+            events.log(EventNames.ALARM_DEQUEUED, """{"alarmId":$queuedId}""")
             ContextCompat.startForegroundService(
                 this,
                 Intent(this, RingService::class.java)
@@ -189,7 +190,7 @@ class RingService : Service() {
         } else {
             AlarmRepository(db.alarmDao(), db.alarmEventDao())
                 .completeLatest(queuedId, AlarmOutcome.MISSED)
-            events.log("alarm_missed_overlap", """{"alarmId":$queuedId}""")
+            events.log(EventNames.ALARM_MISSED_OVERLAP, """{"alarmId":$queuedId}""")
         }
     }
 

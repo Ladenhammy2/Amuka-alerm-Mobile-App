@@ -24,6 +24,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.NextTrigger
@@ -125,7 +127,17 @@ fun AlarmListScreen(
 
 @Composable
 private fun AlarmCard(alarm: AlarmEntity, onClick: () -> Unit, onToggle: (Boolean) -> Unit) {
-    SectionCard(modifier = Modifier.clickable(onClick = onClick)) {
+    val time = "%02d:%02d".format(alarm.hour, alarm.minute)
+    SectionCard(
+        modifier = Modifier
+            .clickable(onClick = onClick)
+            .semantics {
+                contentDescription =
+                    "Alarm $time, ${alarmDays(alarm.daysMask)}" +
+                    (if (alarm.label.isNotBlank()) ", ${alarm.label}" else "") +
+                    ". Double-tap to edit."
+            },
+    ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(
@@ -145,7 +157,11 @@ private fun AlarmCard(alarm: AlarmEntity, onClick: () -> Unit, onToggle: (Boolea
                     )
                 }
             }
-            Switch(checked = alarm.enabled, onCheckedChange = { onToggle(it) })
+            Switch(
+                checked = alarm.enabled,
+                onCheckedChange = { onToggle(it) },
+                modifier = Modifier.semantics { contentDescription = "Enable alarm $time" },
+            )
         }
     }
 }

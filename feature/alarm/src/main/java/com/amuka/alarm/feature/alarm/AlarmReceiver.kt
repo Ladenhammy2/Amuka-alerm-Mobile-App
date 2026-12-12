@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import com.amuka.alarm.core.data.EventNames
 import com.amuka.alarm.core.data.EventStore
 import com.amuka.alarm.core.data.local.AlarmEventEntity
 import com.amuka.alarm.core.data.local.AmukaDatabase
@@ -47,7 +48,7 @@ class AlarmReceiver : BroadcastReceiver() {
                     }
                 }
                 EventStore(db.localEventDao()).log(
-                    "alarm_fired",
+                    EventNames.ALARM_FIRED,
                     """{"alarmId":$alarmId,"expectedAt":$expectedAt,"lateByMs":${firedAt - expectedAt}}""",
                 )
             } catch (t: Throwable) {

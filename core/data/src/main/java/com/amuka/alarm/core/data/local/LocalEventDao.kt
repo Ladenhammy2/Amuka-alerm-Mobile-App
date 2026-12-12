@@ -14,4 +14,7 @@ interface LocalEventDao {
 
     @Query("SELECT COUNT(*) FROM local_event")
     suspend fun count(): Long
+
+    @Query("DELETE FROM local_event WHERE timestampMs < :beforeMs")
+    suspend fun purgeBefore(beforeMs: Long)
 }

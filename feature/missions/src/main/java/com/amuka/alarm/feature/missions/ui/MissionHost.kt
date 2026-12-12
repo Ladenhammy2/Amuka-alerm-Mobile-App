@@ -23,6 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
 import com.amuka.alarm.feature.missions.MissionContext
@@ -188,6 +190,13 @@ private fun StepPreviewHeader(
                     Surface(
                         color = bg,
                         shape = MaterialTheme.shapes.small,
+                        modifier = Modifier.semantics {
+                            stateDescription = when {
+                                i < index -> "done"
+                                i == index -> "current"
+                                else -> "upcoming"
+                            }
+                        },
                     ) {
                         Text(
                             text = "${i + 1}. $type",

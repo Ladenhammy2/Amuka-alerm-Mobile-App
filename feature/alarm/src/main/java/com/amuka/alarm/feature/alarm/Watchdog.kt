@@ -3,6 +3,7 @@ package com.amuka.alarm.feature.alarm
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import com.amuka.alarm.core.data.EventNames
 import com.amuka.alarm.core.data.EventStore
 import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AmukaDatabase
@@ -50,7 +51,7 @@ class Watchdog(private val context: Context) {
             // Fresh run but we can't re-ring from background — the user's next
             // alarm or app open will trigger resumeIfNeeded. Log for diagnostics.
             EventStore(db.localEventDao()).log(
-                "watchdog_boot_active_run",
+                EventNames.WATCHDOG_BOOT_ACTIVE_RUN,
                 """{"alarmId":${active.alarmId},"ageMs":${now - active.startedAt}}""",
             )
         }
@@ -59,7 +60,7 @@ class Watchdog(private val context: Context) {
     private suspend fun closeStale(alarmId: Long, runId: Long, ageMs: Long) {
         RunRepository(db.alarmRunDao()).finish(runId)
         EventStore(db.localEventDao()).log(
-            "watchdog_stale_run",
+            EventNames.WATCHDOG_STALE_RUN,
             """{"alarmId":$alarmId,"ageMs":$ageMs}""",
         )
         Timber.w("watchdog: closed stale run %d (alarm %d, age %dms)", runId, alarmId, ageMs)

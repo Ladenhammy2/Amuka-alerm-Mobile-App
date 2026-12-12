@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -154,6 +155,22 @@ fun SettingsScreen(onBack: () -> Unit) {
                 subtitle = "Resume ringing if the app is killed during an alarm",
                 checked = watchdog,
             ) { scope.launch { settings.setWatchdogEnabled(it) } }
+
+            val fallback by settings.fallbackType.collectAsState(initial = SettingsStore.FALLBACK_MATH)
+            Text("When a mission can't run", style = MaterialTheme.typography.titleSmall)
+            Text("Pick the backup task that still forces you up.", style = MaterialTheme.typography.bodySmall)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = fallback == SettingsStore.FALLBACK_MATH,
+                    onClick = { scope.launch { settings.setFallbackType(SettingsStore.FALLBACK_MATH) } },
+                    label = { Text("Math ×3") },
+                )
+                FilterChip(
+                    selected = fallback == SettingsStore.FALLBACK_STEPS,
+                    onClick = { scope.launch { settings.setFallbackType(SettingsStore.FALLBACK_STEPS) } },
+                    label = { Text("100 steps") },
+                )
+            }
         }
 
         SectionCard(title = "Accessibility") {

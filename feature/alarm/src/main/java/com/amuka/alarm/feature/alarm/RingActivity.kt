@@ -25,8 +25,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AlarmOutcome
 import com.amuka.alarm.core.data.local.AmukaDatabase
+import com.amuka.alarm.core.data.local.RoutineStepEntity
 import com.amuka.alarm.core.data.repository.AlarmRepository
 import com.amuka.alarm.core.data.repository.RunRepository
 import com.amuka.alarm.core.data.repository.QrSpotRepository
@@ -48,6 +50,7 @@ import com.amuka.alarm.feature.missions.vision.pose.PoseCameraController
 import com.amuka.alarm.feature.missions.vision.pose.DanceMission
 import com.amuka.alarm.feature.missions.vision.pose.DanceMissionScreen
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -141,8 +144,21 @@ class RingActivity : ComponentActivity() {
                 ?: runs.byId(runId)?.startedAt
                 ?: System.currentTimeMillis()
             val ceilingDeadline = startedAt + ceilingMin * 60_000L
+            // User-chosen backup task (T-0209 fallback chooser).
+            val fallbackSteps = when (SettingsStore(this@RingActivity).fallbackType.first()) {
+                SettingsStore.FALLBACK_STEPS -> listOf(
+                    RoutineStepEntity(
+                        routineId = -1, position = 0, type = "steps",
+                        paramsJson = """{"steps":100,"timeoutSec":180}""",
+                    ),
+                )
+                else -> MissionRunner.DEFAULT_FALLBACK_STEPS
+            }
             launch(Dispatchers.Default) {
-                r.run(runId, remaining, alarmId = alarmId, ceilingDeadlineMs = ceilingDeadline)
+                r.run(
+                    runId, remaining, alarmId = alarmId,
+                    ceilingDeadlineMs = ceilingDeadline, fallbackSteps = fallbackSteps,
+                )
             }
         }
 

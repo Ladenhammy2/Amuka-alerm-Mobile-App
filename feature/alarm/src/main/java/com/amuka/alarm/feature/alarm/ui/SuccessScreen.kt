@@ -21,6 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.Streaks
 import com.amuka.alarm.core.data.local.AlarmEventEntity
@@ -84,7 +86,12 @@ fun SuccessScreen(
                 style = MaterialTheme.typography.headlineSmall,
             )
             Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                modifier = Modifier.semantics {
+                    contentDescription = "Last 7 days: ${dots.count { it }} days completed"
+                },
+            ) {
                 dots.forEach { counted ->
                     Surface(
                         modifier = Modifier.size(12.dp),
