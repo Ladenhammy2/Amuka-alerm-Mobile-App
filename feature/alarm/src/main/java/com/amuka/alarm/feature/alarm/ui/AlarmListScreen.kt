@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -44,6 +45,7 @@ fun AlarmListScreen(
     modifier: Modifier = Modifier,
     onEdit: (Long) -> Unit = {},
     onAdd: () -> Unit = {},
+    onHistory: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val alarms by db.alarmDao().observeAll().collectAsState(initial = emptyList())
@@ -52,7 +54,11 @@ fun AlarmListScreen(
     var showExactAlarmHint by remember { mutableStateOf(false) }
 
     Column(modifier.fillMaxSize().padding(16.dp)) {
-        Text("Alarms", style = MaterialTheme.typography.headlineMedium)
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text("Alarms", style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = onHistory) { Text("History") }
+        }
         Spacer(Modifier.height(8.dp))
 
         if (showExactAlarmHint) {

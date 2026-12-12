@@ -25,6 +25,7 @@ import com.amuka.alarm.feature.alarm.AlarmScheduler
 import com.amuka.alarm.feature.alarm.Watchdog
 import com.amuka.alarm.feature.alarm.ui.AlarmEditScreen
 import com.amuka.alarm.feature.alarm.ui.AlarmListScreen
+import com.amuka.alarm.feature.history.ui.HistoryScreen
 import com.amuka.alarm.feature.missions.vision.qr.QrSpotsScreen
 import com.amuka.alarm.feature.routine.ui.RoutineBuilderScreen
 import kotlinx.coroutines.launch
@@ -53,6 +54,7 @@ class MainActivity : ComponentActivity() {
                                     Modifier.weight(1f),
                                     onEdit = { id -> nav.navigate("edit/$id") },
                                     onAdd = { nav.navigate("edit/0") },
+                                    onHistory = { nav.navigate("history") },
                                 )
                                 if (BuildConfig.DEBUG) {
                                     OutlinedButton(
@@ -88,6 +90,9 @@ class MainActivity : ComponentActivity() {
                         }
                         composable("qr_spots") {
                             QrSpotsScreen(db = db, onBack = { nav.popBackStack() })
+                        }
+                        composable("history") {
+                            HistoryScreen(db = db, onBack = { nav.popBackStack() })
                         }
                         composable(
                             "routine/{routineId}",

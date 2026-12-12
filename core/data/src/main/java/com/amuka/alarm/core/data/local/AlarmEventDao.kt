@@ -15,6 +15,9 @@ interface AlarmEventDao {
     @Query("SELECT * FROM alarm_event ORDER BY firedAt DESC LIMIT :limit")
     suspend fun recent(limit: Int): List<AlarmEventEntity>
 
+    @Query("SELECT * FROM alarm_event WHERE firedAt >= :sinceMs ORDER BY firedAt DESC")
+    suspend fun since(sinceMs: Long): List<AlarmEventEntity>
+
     @Query("SELECT * FROM alarm_event WHERE alarmId = :alarmId ORDER BY firedAt DESC LIMIT 1")
     suspend fun latestFor(alarmId: Long): AlarmEventEntity?
 
