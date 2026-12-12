@@ -48,6 +48,7 @@ import com.amuka.alarm.feature.missions.vision.face.FaceMission
 import com.amuka.alarm.feature.missions.vision.face.FaceMissionScreen
 import com.amuka.alarm.feature.missions.vision.pose.PoseCameraController
 import com.amuka.alarm.feature.missions.vision.pose.DanceMission
+import com.amuka.alarm.feature.missions.vision.pose.DanceScorer
 import com.amuka.alarm.feature.missions.vision.pose.DanceMissionScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -130,6 +131,15 @@ class RingActivity : ComponentActivity() {
                         hasPermission = { poseController.permissionGranted },
                     ),
                 )
+                // Seated alternative (T-1402): upper-body movement only.
+                .register(
+                    DanceMission(
+                        source = poseController,
+                        hasPermission = { poseController.permissionGranted },
+                        scorerFactory = { DanceScorer(requireLegs = false) },
+                        typeName = "seated",
+                    ),
+                )
             val r = MissionRunner(
                 registry,
                 runs,
@@ -186,6 +196,7 @@ class RingActivity : ComponentActivity() {
                             "qr" to { ctx, m -> QrMissionScreen(ctx, qrController, m) },
                             "face" to { ctx, m -> FaceMissionScreen(ctx, faceController, m) },
                             "dance" to { ctx, m -> DanceMissionScreen(ctx, poseController, m) },
+                            "seated" to { ctx, m -> DanceMissionScreen(ctx, poseController, m) },
                         ),
                         announce = { msg -> if (voiceOn) announcer?.speak(msg) },
                     )

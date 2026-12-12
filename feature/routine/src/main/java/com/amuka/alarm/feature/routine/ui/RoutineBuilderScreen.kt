@@ -37,6 +37,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.common.EntitlementProvider
 import com.amuka.alarm.core.common.AllUnlockedProvider
+import androidx.compose.ui.platform.LocalContext
+import com.amuka.alarm.core.data.SettingsStore
 import com.amuka.alarm.core.data.local.AmukaDatabase
 import com.amuka.alarm.core.data.repository.QrSpotRepository
 import com.amuka.alarm.core.data.repository.RoutineRepository
@@ -45,6 +47,7 @@ import com.amuka.alarm.core.designsystem.components.SectionCard
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
 import com.amuka.alarm.feature.missions.MissionParams
 import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -59,7 +62,10 @@ private data class EditableStep(
     val params: SnapshotStateMap<String, Any?>,
 )
 
-private val STEP_TYPES = listOf("math", "steps", "qr", "face", "dance")
+private val STEP_TYPES = listOf("math", "steps", "qr", "face", "dance", "seated")
+
+/** Physical-exertion types — adding one surfaces the health warning (T-1402). */
+private val EXERTION_TYPES = setOf("steps", "dance", "seated")
 
 @Composable
 fun RoutineBuilderScreen(
@@ -69,6 +75,7 @@ fun RoutineBuilderScreen(
     entitlements: EntitlementProvider = AllUnlockedProvider,
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val repo = remember { RoutineRepository(db.routineDao()) }
     val qrSpots = remember { QrSpotRepository(db.qrRegistrationDao()) }
 
@@ -78,6 +85,8 @@ fun RoutineBuilderScreen(
     var spotLabels by remember { mutableStateOf<List<String>>(emptyList()) }
     var editingIndex by remember { mutableIntStateOf(-1) }
     var showAddStep by remember { mutableStateOf(false) }
+    var pendingExertion by remember { mutableStateOf<String?>(null) }
+    var exertionSeen by remember { mutableStateOf(true) }
     var saving by remember { mutableStateOf(false) }
 
     LaunchedEffect(routineId) {
@@ -96,7 +105,47 @@ fun RoutineBuilderScreen(
             )
         }
         spotLabels = qrSpots.all().map { it.label }
+        exertionSeen = SettingsStore(context).exertionWarningSeen.first()
         loaded = true
+    }
+
+    fun addStep(type: String) {
+        steps.add(
+            EditableStep(
+                type,
+                mutableStateMapOf<String, Any?>().apply { putAll(defaultParams(type)) },
+            ),
+        )
+    }
+
+    // T-1402: first exertion step surfaces the health warning once.
+    pendingExertion?.let { type ->
+        AlertDialog(
+            onDismissRequest = {
+                pendingExertion = null
+                addStep(type)
+                showAddStep = false
+            },
+            title = { Text("Physical movement") },
+            text = {
+                Text(
+                    "\"${stepTypeLabel(type)}\" steps ask your body to move. " +
+                        "Skip this type if exertion isn't safe for you — the " +
+                        "seated and non-physical missions still get you up.",
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    pendingExertion = null
+                    scope.launch {
+                        SettingsStore(context).setExertionWarningSeen()
+                        exertionSeen = true
+                    }
+                    addStep(type)
+                    showAddStep = false
+                }) { Text("Got it") }
+            },
+        )
     }
 
     if (!loaded) {
@@ -113,15 +162,12 @@ fun RoutineBuilderScreen(
                     STEP_TYPES.forEach { type ->
                         TextButton(
                             onClick = {
-                                steps.add(
-                                    EditableStep(
-                                        type,
-                                        mutableStateMapOf<String, Any?>().apply {
-                                            putAll(defaultParams(type))
-                                        },
-                                    ),
-                                )
-                                showAddStep = false
+                                if (type in EXERTION_TYPES && !exertionSeen) {
+                                    pendingExertion = type
+                                } else {
+                                    addStep(type)
+                                    showAddStep = false
+                                }
                             },
                         ) { Text(stepTypeLabel(type)) }
                     }
@@ -233,6 +279,7 @@ private fun stepTypeLabel(type: String): String = when (type) {
     "qr" -> "Scan QR spot"
     "face" -> "Face check"
     "dance" -> "Dance"
+    "seated" -> "Seated move"
     else -> type
 }
 
@@ -243,7 +290,7 @@ private fun stepSummary(step: EditableStep): String {
         "steps" -> "${p.int("steps", 30)} steps · ${p.int("timeoutSec", 300)}s limit"
         "qr" -> p.str("spot", "").ifBlank { "any registered spot" }
         "face" -> "${p.int("challenges", 2)} challenges · ${p.int("consecFrames", 8)}-frame hold"
-        "dance" -> "${p.int("durationSec", 30)}s of movement · ${p.int("timeoutSec", 300)}s limit"
+        "dance", "seated" -> "${p.int("durationSec", 30)}s of movement · ${p.int("timeoutSec", 300)}s limit"
         else -> step.params.entries.joinToString { "${it.key}=${it.value}" }
     }
 }
@@ -253,7 +300,7 @@ private fun defaultParams(type: String): Map<String, Any?> = when (type) {
     "steps" -> mapOf("steps" to 30, "timeoutSec" to 300)
     "qr" -> mapOf("timeoutSec" to 180)
     "face" -> mapOf("challenges" to 2, "consecFrames" to 8, "timeoutSec" to 180)
-    "dance" -> mapOf("durationSec" to 30, "timeoutSec" to 300)
+    "dance", "seated" -> mapOf("durationSec" to 30, "timeoutSec" to 300)
     else -> emptyMap()
 }
 

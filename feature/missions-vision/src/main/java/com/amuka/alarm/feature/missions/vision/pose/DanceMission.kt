@@ -37,9 +37,10 @@ class DanceMission(
     private val source: PoseScanSource,
     private val hasPermission: () -> Boolean = { true },
     private val scorerFactory: () -> DanceScorer = ::DanceScorer,
+    private val typeName: String = "dance",
 ) : Mission {
 
-    override val type = "dance"
+    override val type = typeName
 
     override suspend fun run(ctx: MissionContext): MissionResult = coroutineScope {
         if (!hasPermission()) return@coroutineScope MissionResult.Unavailable("camera_permission")

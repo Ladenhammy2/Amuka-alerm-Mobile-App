@@ -17,7 +17,12 @@ import kotlin.math.hypot
 class DanceScorer(
     val energyMin: Float = ENERGY_MIN,
     private val windowMs: Long = 1000L,
+    /** Seated variant (T-1402): legs excluded from the gate and limb floor. */
+    private val requireLegs: Boolean = true,
 ) {
+
+    private val requiredJoints =
+        if (requireLegs) PoseJoints.TRACKED else PoseJoints.ARMS + PoseJoints.TORSO
 
     companion object {
         /** Normalized movement-energy floor for an "active" frame (REQ-062). */
@@ -64,12 +69,12 @@ class DanceScorer(
         // its own group's mean. Whole-frame translation moves every joint
         // together → per-group residuals cancel (anti-shake, REQ-064); and
         // moving one limb can't leak into another group's energy.
-        val disp = PoseJoints.TRACKED.mapNotNull { j ->
+        val disp = requiredJoints.mapNotNull { j ->
             val a = prev.landmarks[j]
             val b = frame.landmarks[j]
             if (a != null && b != null) j to (b.x - a.x to b.y - a.y) else null
         }.toMap()
-        if (disp.size < PoseJoints.TRACKED.size) {
+        if (disp.size < requiredJoints.size) {
             return Tick(0f, 0f, 0f, true, false, activeMs)
         }
 
@@ -80,7 +85,7 @@ class DanceScorer(
             return sx / group.size to sy / group.size
         }
         val armMean = groupMean(PoseJoints.ARMS)
-        val legMean = groupMean(PoseJoints.LEGS)
+        val legMean = if (requireLegs) groupMean(PoseJoints.LEGS) else 0f to 0f
         val torsoMean = groupMean(PoseJoints.TORSO)
 
         fun residual(joint: String, mean: Pair<Float, Float>): Float {
@@ -89,7 +94,11 @@ class DanceScorer(
         }
 
         val arm = PoseJoints.ARMS.sumOf { residual(it, armMean).toDouble() }.toFloat()
-        val leg = PoseJoints.LEGS.sumOf { residual(it, legMean).toDouble() }.toFloat()
+        val leg = if (requireLegs) {
+            PoseJoints.LEGS.sumOf { residual(it, legMean).toDouble() }.toFloat()
+        } else {
+            0f
+        }
         val torsoE = PoseJoints.TORSO.sumOf { residual(it, torsoMean).toDouble() }.toFloat()
 
         residuals.addLast(frame.timestampMs to Triple(arm, leg, torsoE))
@@ -113,14 +122,14 @@ class DanceScorer(
         // Rate estimate is only meaningful once the rolling 1s window is
         // full — earlier, scale > 1 inflates residuals and double-counts.
         val saturated = spanMs >= windowMs
-        val active = saturated && energy >= energyMin &&
-            armE >= limbFloor && legE >= limbFloor
+        val active = saturated && energy >= energyMin && armE >= limbFloor &&
+            (!requireLegs || legE >= limbFloor)
         if (active) activeMs += dtMs
         return Tick(energy, armE, legE, true, active, activeMs)
     }
 
     private fun fullBody(frame: PoseFrame): Boolean =
-        PoseJoints.TRACKED.all { (frame.landmarks[it]?.likelihood ?: 0f) > FULL_BODY_LIKELIHOOD }
+        requiredJoints.all { (frame.landmarks[it]?.likelihood ?: 0f) > FULL_BODY_LIKELIHOOD }
 
     private fun torsoLength(frame: PoseFrame): Float {
         val l = frame.landmarks
