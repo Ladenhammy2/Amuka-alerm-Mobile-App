@@ -1,0 +1,35 @@
+Calculating task graph as configuration cache cannot be reused because file 'gradle\libs.versions.toml' has changed.
+
+1 problem was found storing the configuration cache.
+- Task `:app:mergeReleaseNativeLibs` of type `com.android.build.gradle.internal.tasks.MergeNativeLibsTask`: error writing value of type 'org.gradle.api.internal.artifacts.configurations.ResolutionBackedFileCollection'
+
+See the complete report at file:///C:/xampp/htdocs/alarm/build/reports/configuration-cache/2f90nyasa7frlagsed139z9i/9aj8mn7tmbfhmgbf9cyx5musz/configuration-cache-report.html
+
+[Incubating] Problems report is available at: file:///C:/xampp/htdocs/alarm/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Configuration cache state could not be cached: field `collection` of `org.gradle.internal.serialize.codecs.core.FilteredFileCollectionSpec` bean found in field `__externalLibNativeLibs__` of task `:app:mergeReleaseNativeLibs` of type `com.android.build.gradle.internal.tasks.MergeNativeLibsTask`: error writing value of type 'org.gradle.api.internal.artifacts.configurations.ResolutionBackedFileCollection'
+> Could not resolve all files for configuration ':app:releaseRuntimeClasspath'.
+   > Could not find com.google.android.gms:play-services-mlkit-pose-detection:18.0.0-beta5.
+     Searched in the following locations:
+       - https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-mlkit-pose-detection/18.0.0-beta5/play-services-mlkit-pose-detection-18.0.0-beta5.pom
+       - https://repo.maven.apache.org/maven2/com/google/android/gms/play-services-mlkit-pose-detection/18.0.0-beta5/play-services-mlkit-pose-detection-18.0.0-beta5.pom
+     Required by:
+         project ':app' > project ':feature:missions-vision'
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 38s
+Configuration cache entry discarded due to serialization error.

@@ -56,4 +56,26 @@
     <string name="notif_channel_alarms">المنبهات</string>
     <string name="notif_title">منبه Amuka</string>
     <string name="notif_ringing">المنبه يرن</string>
+    <string name="next_alarm_banner">التنبيه التالي</string>
+    <string name="next_alarm_today">اليوم</string>
+    <string name="next_alarm_tomorrow">غدًا</string>
+    <string name="next_alarm_in_hm">بعد %1$d س %2$d د</string>
+    <string name="next_alarm_in_m">بعد %1$d د</string>
+    <string name="step_math">رياضيات</string>
+    <string name="step_steps">خطوات</string>
+    <string name="step_qr">رمز الحوض</string>
+    <string name="step_face">فحص الوجه</string>
+    <string name="step_dance">رقصة</string>
+    <string name="step_seated">حركات جالسة</string>
+    <string name="step_sub_math">%1$d مسائل</string>
+    <string name="step_sub_steps">%1$d خطوة</string>
+    <string name="step_sub_qr_any">أي موقع مسجّل</string>
+    <string name="step_sub_qr_spot">الموقع: %1$s</string>
+    <string name="step_sub_face">%1$d تحديات</string>
+    <string name="step_sub_movement">%1$d ث من الحركة</string>
+    <string name="add_step">+ إضافة خطوة</string>
+    <string name="add_step_title">إضافة خطوة</string>
+    <string name="exertion_title">حركة بدنية</string>
+    <string name="exertion_warning">خطوات "%1$s" تطلب من جسمك التحرك. تخطَّ هذا النوع إن لم يكن الجهد آمنًا لك — مهام الجلوس وغير البدنية تُنهضك أيضًا.</string>
+    <string name="got_it">فهمت</string>
 </resources>

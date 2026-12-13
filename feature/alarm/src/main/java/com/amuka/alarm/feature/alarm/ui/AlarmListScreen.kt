@@ -89,6 +89,23 @@ fun AlarmListScreen(
             Spacer(Modifier.height(8.dp))
         }
 
+        nextAlarmBanner(alarms)?.let { banner ->
+            SectionCard {
+                Text(
+                    stringResource(R.string.next_alarm_banner),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                Text(banner.first, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    banner.second,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+
         if (alarms.isEmpty()) {
             Text(
                 stringResource(R.string.alarms_empty),
@@ -125,6 +142,33 @@ fun AlarmListScreen(
         }
         PrimaryButton(text = stringResource(R.string.alarms_new), onClick = onAdd)
     }
+}
+
+/** "Tomorrow 06:00" + "in 7h 20m" for the soonest enabled alarm; null if none. */
+@Composable
+private fun nextAlarmBanner(alarms: List<AlarmEntity>): Pair<String, String>? {
+    val now = java.time.ZonedDateTime.now()
+    val next = alarms.filter { it.enabled }
+        .map { NextTrigger.nextOccurrence(now, it.hour, it.minute, it.daysMask) }
+        .minOrNull() ?: return null
+    val dayLabel = when {
+        next.toLocalDate() == now.toLocalDate() -> stringResource(R.string.next_alarm_today)
+        next.toLocalDate() == now.toLocalDate().plusDays(1) ->
+            stringResource(R.string.next_alarm_tomorrow)
+        else -> next.dayOfWeek.getDisplayName(
+            java.time.format.TextStyle.FULL, java.util.Locale.getDefault(),
+        )
+    }
+    val until = java.time.Duration.between(now, next)
+    val h = until.toHours()
+    val m = until.toMinutes() % 60
+    val line1 = "%s %02d:%02d".format(dayLabel, next.hour, next.minute)
+    val line2 = if (h > 0) {
+        stringResource(R.string.next_alarm_in_hm, h, m)
+    } else {
+        stringResource(R.string.next_alarm_in_m, m)
+    }
+    return line1 to line2
 }
 
 @Composable

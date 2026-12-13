@@ -7,7 +7,7 @@
     <string name="ring_mission_failed_reason">%1$s: %2$s</string>
     <string name="ring_emergency_dismiss">تجاهل طارئ</string>
     <string name="ring_emergency_confirm_title">تجاهل طارئ؟</string>
-    <string name="ring_emergency_confirm_body">يوقف هذا المنبه دون إكمال الروتين. ويُحسب في إحصائياتك.</string>
+    <string name="ring_emergency_confirm_body">ستحل 5 مسائل رياضية لإيقافه. يُحتسب في إحصائياتك.</string>
     <string name="ring_dismiss_alarm">إيقاف المنبه</string>
     <string name="ring_keep_going">واصل</string>
     <string name="ring_cant_do">لا أستطيع الآن</string>
@@ -37,4 +37,8 @@
     <string name="tts_step_fmt">خطوة %1$d من %2$d: %3$s</string>
     <string name="tts_switching">التبديل إلى المهمة الاحتياطية</string>
     <string name="tts_failed">فشلت المهمة</string>
+    <string name="ring_emergency_math_title">حل 5 مسائل لإيقاف المنبه</string>
+    <string name="ring_emergency_math_failed">إجابات خاطئة كثيرة — حاول مجددًا أو عد إلى مهامك</string>
+    <string name="ring_emergency_try_again">حاول مجددًا</string>
+    <string name="ring_back_to_missions">العودة إلى المهام</string>
 </resources>

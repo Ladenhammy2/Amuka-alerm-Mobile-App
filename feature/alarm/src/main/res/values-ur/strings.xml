@@ -56,4 +56,26 @@
     <string name="notif_channel_alarms">الارم</string>
     <string name="notif_title">Amuka الارم</string>
     <string name="notif_ringing">الارم بج رہا ہے</string>
+    <string name="next_alarm_banner">اگلا الارم</string>
+    <string name="next_alarm_today">آج</string>
+    <string name="next_alarm_tomorrow">کل</string>
+    <string name="next_alarm_in_hm">%1$d گھنٹے %2$d منٹ بعد</string>
+    <string name="next_alarm_in_m">%1$d منٹ بعد</string>
+    <string name="step_math">حساب</string>
+    <string name="step_steps">قدم</string>
+    <string name="step_qr">سنک QR</string>
+    <string name="step_face">چہرہ جانچ</string>
+    <string name="step_dance">رقص</string>
+    <string name="step_seated">بیٹھ کر ورزش</string>
+    <string name="step_sub_math">%1$d سوالات</string>
+    <string name="step_sub_steps">%1$d قدم</string>
+    <string name="step_sub_qr_any">کوئی بھی مقام</string>
+    <string name="step_sub_qr_spot">مقام: %1$s</string>
+    <string name="step_sub_face">%1$d چیلنجز</string>
+    <string name="step_sub_movement">%1$d سیکنڈ حرکت</string>
+    <string name="add_step">+ مرحلہ شامل کریں</string>
+    <string name="add_step_title">مرحلہ شامل کریں</string>
+    <string name="exertion_title">جسمانی حرکت</string>
+    <string name="exertion_warning">"%1$s" مراحل آپ کے جسم سے حرکت مانگتے ہیں۔ اگر جسمانی محنت آپ کے لیے محفوظ نہیں تو یہ قسم چھوڑ دیں — بیٹھے اور غیر جسمانی مشن بھی آپ کو اٹھا دیتے ہیں۔</string>
+    <string name="got_it">سمجھ گیا</string>
 </resources>

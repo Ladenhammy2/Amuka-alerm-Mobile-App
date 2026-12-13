@@ -56,4 +56,26 @@
     <string name="notif_channel_alarms">Alaarmada</string>
     <string name="notif_title">Alaarmka Amuka</string>
     <string name="notif_ringing">Alaarmku waa garaacayaa</string>
+    <string name="next_alarm_banner">ALARMKA SOO KALADAGAAL</string>
+    <string name="next_alarm_today">Maanta</string>
+    <string name="next_alarm_tomorrow">Berri</string>
+    <string name="next_alarm_in_hm">kadib %1$d s %2$d d</string>
+    <string name="next_alarm_in_m">kadib %1$d d</string>
+    <string name="step_math">Xisaab</string>
+    <string name="step_steps">Tallaabo</string>
+    <string name="step_qr">QR-ka musqusha</string>
+    <string name="step_face">Baaritaan wejiga</string>
+    <string name="step_dance">Cayaar</string>
+    <string name="step_seated">Dhaqdhaqaaq fadhiya</string>
+    <string name="step_sub_math">%1$d masalo</string>
+    <string name="step_sub_steps">%1$d tallaabo</string>
+    <string name="step_sub_qr_any">meel kasta oo diiwaangashan</string>
+    <string name="step_sub_qr_spot">meel: %1$s</string>
+    <string name="step_sub_face">%1$d caqabad</string>
+    <string name="step_sub_movement">%1$d ilbiriqsi dhaqdhaqaaq</string>
+    <string name="add_step">+ Ku dar tallaabo</string>
+    <string name="add_step_title">Ku dar tallaabo</string>
+    <string name="exertion_title">Dhaqdhaqaaq jir</string>
+    <string name="exertion_warning">Tallaabooyinka "%1$s" waxay jirkaaga ka codsadaan inuu dhaqaaqo. Ka bood noocan haddii dadaal jir ah kugu habboonayn — hawshaha fadhi iyo kuwa aan jir lahayn waa ku toosiyaan.</string>
+    <string name="got_it">Waar</string>
 </resources>

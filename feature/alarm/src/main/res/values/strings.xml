@@ -11,6 +11,23 @@
     <string name="alarm_card_description_labeled">Alarm %1$s, %2$s, %3$s. Double-tap to edit.</string>
     <string name="alarm_enable_toggle">Enable alarm %1$s</string>
     <string name="alarm_days_once">Once</string>
+    <string name="next_alarm_banner">NEXT ALARM</string>
+    <string name="next_alarm_today">Today</string>
+    <string name="next_alarm_tomorrow">Tomorrow</string>
+    <string name="next_alarm_in_hm">in %1$dh %2$dm</string>
+    <string name="next_alarm_in_m">in %1$dm</string>
+    <string name="step_math">Math</string>
+    <string name="step_steps">Steps</string>
+    <string name="step_qr">Sink QR</string>
+    <string name="step_face">Face check</string>
+    <string name="step_dance">Dance</string>
+    <string name="step_seated">Seated moves</string>
+    <string name="step_sub_math">%1$d problems</string>
+    <string name="step_sub_steps">%1$d steps</string>
+    <string name="step_sub_qr_any">any registered spot</string>
+    <string name="step_sub_qr_spot">spot: %1$s</string>
+    <string name="step_sub_face">%1$d challenges</string>
+    <string name="step_sub_movement">%1$ds of movement</string>
 
     <string name="success_header">You\'re up</string>
     <string name="success_routine_duration">Routine took %1$s</string>
@@ -56,4 +73,9 @@
     <string name="notif_channel_alarms">Alarms</string>
     <string name="notif_title">Amuka alarm</string>
     <string name="notif_ringing">Alarm ringing</string>
+    <string name="add_step">+ Add step</string>
+    <string name="add_step_title">Add step</string>
+    <string name="exertion_title">Physical movement</string>
+    <string name="exertion_warning">"%1$s" steps ask your body to move. Skip this type if exertion isn\'t safe for you — the seated and non-physical missions still get you up.</string>
+    <string name="got_it">Got it</string>
 </resources>
