@@ -10,6 +10,7 @@ import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.os.VibrationEffect
@@ -57,6 +58,7 @@ class RingService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var ceilingJob: Job? = null
     private var tickerJob: Job? = null
+    private var rampJob: Job? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -83,7 +85,7 @@ class RingService : Service() {
             buildNotification(alarmId),
             ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
         )
-        startAudio()
+        startAudio(alarmId)
         startVibration()
         RingUiState.onServiceStarted()
         ceilingJob = scope.launch { guardThenCeiling(alarmId) }
@@ -149,7 +151,7 @@ class RingService : Service() {
                 lastRepostAt = System.currentTimeMillis()
                 getSystemService(NotificationManager::class.java)
                     .notify(NOTIFICATION_ID, buildNotification(alarmId))
-                if (player?.isPlaying != true) startAudio()
+                if (player?.isPlaying != true) startAudio(alarmId)
                 Timber.w("re-posted ring FSI (UI absent %d ms)", absent)
             }
         }
@@ -227,12 +229,54 @@ class RingService : Service() {
             .build()
     }
 
-    private fun startAudio() {
+    /**
+     * Plays the alarm's tone (per-alarm pick → settings default → system alarm
+     * tone) on USAGE_ALARM, looping. volumeRampSeconds ramps the player gain
+     * from RAMP_START_VOL to full over the configured seconds (0 = instant).
+     * Loudness itself rides on the STREAM_ALARM system volume — the settings
+     * slider writes that stream directly.
+     */
+    private fun startAudio(alarmId: Long) {
         if (player?.isPlaying == true) return
-        val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-            ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
-            ?: return
-        player = MediaPlayer().apply {
+        scope.launch {
+            val db = AmukaDatabase.getInstance(this@RingService)
+            val alarm = db.alarmDao().byId(alarmId)
+            val prefs = SettingsStore(this@RingService)
+            val uri = alarm?.toneUri?.let(Uri::parse)
+                ?: prefs.defaultToneUri.first()?.let(Uri::parse)
+                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+                ?: return@launch
+            val rampMs = ((alarm?.volumeRampSeconds
+                ?: prefs.defaultVolumeRampSec.first()) * 1000L).coerceAtLeast(0L)
+
+            val mp = buildPlayer(uri)
+                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                    ?.let(::buildPlayer)
+                ?: return@launch
+            player = mp
+            if (rampMs > 0) mp.setVolume(RAMP_START_VOL, RAMP_START_VOL)
+            mp.start()
+            rampJob?.cancel()
+            if (rampMs > 0) {
+                rampJob = launch {
+                    val t0 = System.currentTimeMillis()
+                    while (true) {
+                        val t = ((System.currentTimeMillis() - t0).toFloat() / rampMs)
+                            .coerceIn(0f, 1f)
+                        val v = RAMP_START_VOL + (1f - RAMP_START_VOL) * t
+                        runCatching { player?.setVolume(v, v) }
+                        if (t >= 1f) break
+                        delay(400)
+                    }
+                }
+            }
+        }
+    }
+
+    /** setDataSource throws on a dead/moved tone URI — null → caller falls back. */
+    private fun buildPlayer(uri: Uri): MediaPlayer? = runCatching {
+        MediaPlayer().apply {
             setDataSource(this@RingService, uri)
             setAudioAttributes(
                 AudioAttributes.Builder()
@@ -242,9 +286,8 @@ class RingService : Service() {
             )
             isLooping = true
             prepare()
-            start()
         }
-    }
+    }.getOrNull()
 
     private fun startVibration() {
         vibrator = if (Build.VERSION.SDK_INT >= 31) {
@@ -266,6 +309,7 @@ class RingService : Service() {
     override fun onDestroy() {
         ceilingJob?.cancel()
         tickerJob?.cancel()
+        rampJob?.cancel()
         player?.runCatching { stop(); release() }
         player = null
         vibrator?.cancel()
@@ -284,5 +328,6 @@ class RingService : Service() {
         private const val NOTIFICATION_ID = 1
         private const val DEFAULT_EMERGENCY_MIN = 10
         private const val TICK_MS = 15_000L
+        private const val RAMP_START_VOL = 0.05f
     }
 }

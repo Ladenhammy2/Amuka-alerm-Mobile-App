@@ -37,4 +37,5 @@
     <string name="import_failed">Soo dejintu way fashilantay: %1$s</string>
     <string name="data_deleted">Dhammaan xogta maxalliga ah waa la tirtiray</string>
     <string name="default_routine_name">Toosi</string>
+    <string name="alarm_volume_pct">Afcada alaarmiga: %1$d%%</string>
 </resources>

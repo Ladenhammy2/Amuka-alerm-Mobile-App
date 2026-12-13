@@ -37,4 +37,5 @@
     <string name="import_failed">امپورٹ ناکام: %1$s</string>
     <string name="data_deleted">تمام مقامی ڈیٹا حذف ہو گیا</string>
     <string name="default_routine_name">جاگ جاؤ</string>
+    <string name="alarm_volume_pct">الارم کی آواز: %1$d%%</string>
 </resources>

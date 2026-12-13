@@ -37,4 +37,5 @@
     <string name="import_failed">Import failed: %1$s</string>
     <string name="data_deleted">All local data deleted</string>
     <string name="default_routine_name">Wake up</string>
+    <string name="alarm_volume_pct">Alarm volume: %1$d%%</string>
 </resources>

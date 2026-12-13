@@ -37,4 +37,5 @@
     <string name="import_failed">فشل الاستيراد: %1$s</string>
     <string name="data_deleted">تم حذف كل البيانات المحلية</string>
     <string name="default_routine_name">استيقظ</string>
+    <string name="alarm_volume_pct">مستوى صوت المنبه: %1$d%%</string>
 </resources>

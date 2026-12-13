@@ -1,7 +1,9 @@
 package com.amuka.alarm.feature.settings.ui
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.media.RingtoneManager
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -67,9 +69,13 @@ fun SettingsScreen(onBack: () -> Unit) {
     // SliderState inside the non-null branch (same pattern as AlarmEditScreen).
     var emergencyMin by remember { mutableStateOf<Int?>(null) }
     var rampSec by remember { mutableStateOf<Int?>(null) }
+    var alarmVolume by remember { mutableStateOf<Int?>(null) }
+    val audioManager = remember { context.getSystemService(Context.AUDIO_SERVICE) as AudioManager }
+    val alarmStreamMax = remember { audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM).coerceAtLeast(1) }
     LaunchedEffect(Unit) {
         emergencyMin = settings.defaultEmergencyOffMinutes.first()
         rampSec = settings.defaultVolumeRampSec.first()
+        alarmVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
     }
     val toneUri by settings.defaultToneUri.collectAsState(initial = null)
     val watchdog by settings.watchdogEnabled.collectAsState(initial = true)
@@ -133,6 +139,31 @@ fun SettingsScreen(onBack: () -> Unit) {
                 TextButton(onClick = { scope.launch { settings.setDefaultToneUri(null) } }) {
                     Text(stringResource(R.string.reset_system_default))
                 }
+            }
+
+            alarmVolume?.let { seed ->
+                val volume = rememberSliderState(
+                    value = seed.toFloat(),
+                    trackRange = 0f..alarmStreamMax.toFloat(),
+                )
+                Text(
+                    stringResource(
+                        R.string.alarm_volume_pct,
+                        (volume.value / alarmStreamMax * 100).roundToInt(),
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Slider(
+                    state = volume,
+                    onValueChange = {
+                        volume.value = it.roundToInt().toFloat()
+                        audioManager.setStreamVolume(
+                            AudioManager.STREAM_ALARM,
+                            volume.value.roundToInt(),
+                            0,
+                        )
+                    },
+                )
             }
 
             emergencyMin?.let { seed ->
