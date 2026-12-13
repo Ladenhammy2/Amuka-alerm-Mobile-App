@@ -60,6 +60,8 @@ fun FaceMissionScreen(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted = controller.permissionGranted }
+    val scanReady by controller.scanReady.collectAsState()
+    val scanError by controller.scanError.collectAsState()
 
     // Low-light helper (REQ-055): max screen brightness while too dark,
     // restore when it clears or we leave.
@@ -143,6 +145,20 @@ fun FaceMissionScreen(
             }
         }
         Spacer(Modifier.height(12.dp))
+
+        if (granted && !scanReady) {
+            Text(
+                scanError?.let { stringResource(R.string.detector_error, it) }
+                    ?: stringResource(R.string.detector_preparing),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (scanError != null) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+            Spacer(Modifier.height(8.dp))
+        }
 
         if (state?.tooDark == true) {
             Surface(

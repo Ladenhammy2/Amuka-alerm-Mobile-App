@@ -7,7 +7,7 @@
     <string name="ring_mission_failed_reason">%1$s: %2$s</string>
     <string name="ring_emergency_dismiss">ہنگامی بند کریں</string>
     <string name="ring_emergency_confirm_title">ہنگامی بند کریں؟</string>
-    <string name="ring_emergency_confirm_body">یہ روٹین مکمل کیے بغیر الارم بند کرتا ہے۔ یہ آپ کے اعداد و شمار میں شمار ہوتا ہے۔</string>
+    <string name="ring_emergency_confirm_body">اسے بند کرنے کے لیے آپ 5 ریاضی سوالات حل کریں گے۔ یہ آپ کے اعداد و شمار میں شمار ہوتا ہے۔</string>
     <string name="ring_dismiss_alarm">الارم بند کریں</string>
     <string name="ring_keep_going">جاری رکھیں</string>
     <string name="ring_cant_do">میں ابھی نہیں کر سکتا</string>
@@ -37,4 +37,8 @@
     <string name="tts_step_fmt">مرحلہ %1$d از %2$d: %3$s</string>
     <string name="tts_switching">بیک اپ کام پر منتقل ہو رہا ہے</string>
     <string name="tts_failed">مشن ناکام</string>
+    <string name="ring_emergency_math_title">الارم بند کرنے کے لیے 5 سوالات حل کریں</string>
+    <string name="ring_emergency_math_failed">بہت زیادہ غلط جوابات — دوبارہ کوشش کریں یا اپنے مشنز پر واپس جائیں</string>
+    <string name="ring_emergency_try_again">دوبارہ کوشش کریں</string>
+    <string name="ring_back_to_missions">مشنز پر واپس جائیں</string>
 </resources>

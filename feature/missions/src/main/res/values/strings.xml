@@ -7,7 +7,7 @@
     <string name="ring_mission_failed_reason">%1$s: %2$s</string>
     <string name="ring_emergency_dismiss">Emergency dismiss</string>
     <string name="ring_emergency_confirm_title">Emergency dismiss?</string>
-    <string name="ring_emergency_confirm_body">This stops the alarm without finishing the routine. It\'s counted in your stats.</string>
+    <string name="ring_emergency_confirm_body">You\'ll solve 5 math problems to dismiss it. It\'s counted in your stats.</string>
     <string name="ring_dismiss_alarm">Dismiss alarm</string>
     <string name="ring_keep_going">Keep going</string>
     <string name="ring_cant_do">I can\'t do this now</string>
@@ -37,4 +37,8 @@
     <string name="tts_step_fmt">Step %1$d of %2$d: %3$s</string>
     <string name="tts_switching">Switching to backup task</string>
     <string name="tts_failed">Mission failed</string>
+    <string name="ring_emergency_math_title">Solve 5 problems to dismiss the alarm</string>
+    <string name="ring_emergency_math_failed">Too many wrong answers — try again or go back to your missions</string>
+    <string name="ring_emergency_try_again">Try again</string>
+    <string name="ring_back_to_missions">Back to missions</string>
 </resources>

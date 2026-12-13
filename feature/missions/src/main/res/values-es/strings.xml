@@ -7,7 +7,7 @@
     <string name="ring_mission_failed_reason">%1$s: %2$s</string>
     <string name="ring_emergency_dismiss">Descarte de emergencia</string>
     <string name="ring_emergency_confirm_title">¿Descarte de emergencia?</string>
-    <string name="ring_emergency_confirm_body">Detiene la alarma sin terminar la rutina. Se cuenta en tus estadísticas.</string>
+    <string name="ring_emergency_confirm_body">Resolverás 5 problemas de matemáticas para apagarla. Se cuenta en tus estadísticas.</string>
     <string name="ring_dismiss_alarm">Descartar alarma</string>
     <string name="ring_keep_going">Seguir</string>
     <string name="ring_cant_do">No puedo ahora</string>
@@ -37,4 +37,8 @@
     <string name="tts_step_fmt">Paso %1$d de %2$d: %3$s</string>
     <string name="tts_switching">Cambiando a la tarea de respaldo</string>
     <string name="tts_failed">Misión fallida</string>
+    <string name="ring_emergency_math_title">Resuelve 5 problemas para apagar la alarma</string>
+    <string name="ring_emergency_math_failed">Demasiadas respuestas incorrectas — inténtalo de nuevo o vuelve a tus misiones</string>
+    <string name="ring_emergency_try_again">Intentar de nuevo</string>
+    <string name="ring_back_to_missions">Volver a las misiones</string>
 </resources>

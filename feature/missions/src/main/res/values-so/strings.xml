@@ -7,7 +7,7 @@
     <string name="ring_mission_failed_reason">%1$s: %2$s</string>
     <string name="ring_emergency_dismiss">Ka bixid degdeg ah</string>
     <string name="ring_emergency_confirm_title">Ka bixid degdeg ah?</string>
-    <string name="ring_emergency_confirm_body">Wuxuu joojinayaa alaarmka iyadoo la dhammeeyin habka. Waxay ku tirsan doontaa tirakoobkaaga.</string>
+    <string name="ring_emergency_confirm_body">Waxaad xallin doontaa 5 su\'aal oo xisaab si aad u damis. Waxaa lagu daraa tirakoobkaaga.</string>
     <string name="ring_dismiss_alarm">Jooji alaarmka</string>
     <string name="ring_keep_going">Sii wad</string>
     <string name="ring_cant_do">Hadda ma awoodo</string>
@@ -37,4 +37,8 @@
     <string name="tts_step_fmt">Tallaabo %1$d ee %2$d: %3$s</string>
     <string name="tts_switching">Waxaa laga beddelaa shuqulka beddelka</string>
     <string name="tts_failed">Hawshu way fashilantay</string>
+    <string name="ring_emergency_math_title">Xallin 5 su\'aal si aad u damis digniinta</string>
+    <string name="ring_emergency_math_failed">Jawaabo khalad ah oo badan — isku day mar kale ama ku laabo hawshahaaga</string>
+    <string name="ring_emergency_try_again">Isku day mar kale</string>
+    <string name="ring_back_to_missions">Ku laabo hawshaha</string>
 </resources>

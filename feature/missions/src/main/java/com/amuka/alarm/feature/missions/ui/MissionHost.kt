@@ -20,6 +20,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,8 +32,12 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.amuka.alarm.core.designsystem.components.SecondaryButton
 import com.amuka.alarm.feature.missions.MissionContext
+import com.amuka.alarm.feature.missions.MissionParams
+import com.amuka.alarm.feature.missions.MissionResult
 import com.amuka.alarm.feature.missions.MissionRunner
 import com.amuka.alarm.feature.missions.R
+import com.amuka.alarm.feature.missions.math.MathMission
+import kotlinx.coroutines.launch
 
 /**
  * Routes MissionRunner.state to the right mission screen (T-0601 host).
@@ -57,7 +62,32 @@ fun MissionHost(
     val state by runner.state.collectAsState()
     val ctx = runner.currentContext
     val haptics = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
     var confirmEmergency by remember { mutableStateOf(false) }
+
+    // Emergency dismiss is gated behind 5 math problems — regardless of the
+    // alarm's own routine (per product ask). The challenge runs as a real
+    // MathMission so keypad/locale/attempts behave identically.
+    var emergencyCtx by remember { mutableStateOf<MissionContext?>(null) }
+    var emergencyFailed by remember { mutableStateOf(false) }
+    var emergencyJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+
+    fun startEmergencyMath() {
+        emergencyJob?.cancel()
+        val gate = MissionContext(
+            MissionParams(
+                mapOf("problems" to 5, "difficulty" to "medium", "maxAttempts" to 3),
+            ),
+        )
+        emergencyCtx = gate
+        emergencyFailed = false
+        emergencyJob = scope.launch {
+            when (MathMission().run(gate)) {
+                MissionResult.Passed -> onEmergency()
+                else -> emergencyFailed = true
+            }
+        }
+    }
 
     // T-1401: haptic on transitions + announce step changes (TTS hook).
     // Announcement text is resolved in composition so step names localize.
@@ -88,13 +118,55 @@ fun MissionHost(
             confirmButton = {
                 TextButton(onClick = {
                     confirmEmergency = false
-                    onEmergency()
+                    startEmergencyMath()
                 }) { Text(stringResource(R.string.ring_dismiss_alarm)) }
             },
             dismissButton = {
                 TextButton(onClick = { confirmEmergency = false }) { Text(stringResource(R.string.ring_keep_going)) }
             },
         )
+    }
+
+    // Math gate replaces the whole ring UI until solved or abandoned.
+    emergencyCtx?.let { gate ->
+        Surface(modifier = modifier.fillMaxSize()) {
+            Column(Modifier.fillMaxSize().padding(16.dp)) {
+                Text(
+                    stringResource(R.string.ring_emergency_math_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
+                if (emergencyFailed) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.ring_emergency_math_failed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                }
+                MathMissionScreen(gate, Modifier.weight(1f))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (emergencyFailed) {
+                        SecondaryButton(
+                            stringResource(R.string.ring_emergency_try_again),
+                            onClick = { startEmergencyMath() },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    SecondaryButton(
+                        stringResource(R.string.ring_back_to_missions),
+                        onClick = {
+                            emergencyJob?.cancel()
+                            emergencyCtx = null
+                            emergencyFailed = false
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+        return
     }
 
     Surface(modifier = modifier.fillMaxSize()) {

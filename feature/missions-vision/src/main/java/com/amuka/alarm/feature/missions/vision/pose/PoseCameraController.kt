@@ -17,8 +17,10 @@ import com.google.mlkit.vision.pose.PoseDetection
 import com.google.mlkit.vision.pose.PoseDetector
 import com.google.mlkit.vision.pose.PoseLandmark
 import com.google.mlkit.vision.pose.defaults.PoseDetectorOptions
+import java.util.concurrent.Executors
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
  * CameraX + ML Kit pose bridge (T-0706): binds Preview + ImageAnalysis on
@@ -37,6 +39,12 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
     private var active = false
     private var bindAttempts = 0
     private val mainHandler = Handler(Looper.getMainLooper())
+    private val analyzerExecutor = Executors.newSingleThreadExecutor()
+
+    /** True once the first frame scans without throwing — UI shows "preparing" until then. */
+    val scanReady = MutableStateFlow(false)
+    /** Last failure class while scanning — null when healthy. */
+    val scanError = MutableStateFlow<String?>(null)
 
     val cameraPresent: Boolean
         get() = context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FRONT)
@@ -64,8 +72,11 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
                     val analysis = ImageAnalysis.Builder()
                         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                         .build()
-                    analysis.setAnalyzer(ContextCompat.getMainExecutor(context)) { proxy ->
-                        val media = proxy.image
+                    analysis.setAnalyzer(analyzerExecutor) { proxy ->
+                        // proxy.image can throw (frame raced a close) — an
+                        // uncaught throw here kills the analyzer permanently,
+                        // so every access is guarded.
+                        val media = runCatching { proxy.image }.getOrNull()
                         if (media == null) {
                             proxy.close()
                             return@setAnalyzer
@@ -78,6 +89,7 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
                             ).also { detector = it }
                         }.onFailure {
                             Log.w(TAG, "pose detector not ready: ${it.message}")
+                            scanError.value = "detector: ${it.javaClass.simpleName}"
                         }.getOrNull()
                         if (d == null) {
                             proxy.close()
@@ -89,6 +101,8 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
                             d.process(
                                 InputImage.fromMediaImage(media, proxy.imageInfo.rotationDegrees),
                             ).addOnSuccessListener { pose ->
+                        scanReady.value = true
+                        scanError.value = null
                         val marks = mutableMapOf<String, PosePoint>()
                         JOINT_MAP.forEach { (key, type) ->
                             pose.getPoseLandmark(type)?.let { lm ->
@@ -105,6 +119,7 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
                             }.addOnCompleteListener { proxy.close() }
                         }.onFailure {
                             Log.w(TAG, "pose scan failed: ${it.message}")
+                            scanError.value = "scan: ${it.javaClass.simpleName}"
                             proxy.close()
                         }
                     }
@@ -134,6 +149,8 @@ class PoseCameraController(private val context: Context) : PoseScanSource {
     fun unbind() {
         active = false
         bindAttempts = 0
+        scanReady.value = false
+        scanError.value = null
         mainHandler.removeCallbacksAndMessages(null)
         provider?.unbindAll()
         provider = null

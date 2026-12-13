@@ -38,4 +38,6 @@
     <string name="dance_progress">%1$ds / %2$ds</string>
     <string name="qr_registered_spot">Meel diiwaangashan: %1$s</string>
     <string name="camera_needed">Hawshan waxay u baahan tahay ogolaanshaha kamaradda</string>
+    <string name="detector_preparing">Soo diyaarinta ogaanshaha…</string>
+    <string name="detector_error">Ogaanshaha lama heli karo (%1$s)</string>
 </resources>

@@ -54,6 +54,8 @@ fun QrMissionScreen(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted = controller.permissionGranted }
+    val scanReady by controller.scanReady.collectAsState()
+    val scanError by controller.scanError.collectAsState()
 
     DisposableEffect(Unit) {
         onDispose { controller.unbind() }
@@ -105,6 +107,19 @@ fun QrMissionScreen(
             }
         }
         Spacer(Modifier.height(16.dp))
+        if (granted && !scanReady) {
+            Text(
+                scanError?.let { stringResource(R.string.detector_error, it) }
+                    ?: stringResource(R.string.detector_preparing),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (scanError != null) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+            Spacer(Modifier.height(8.dp))
+        }
         ctx.params.str("spot", "").takeIf { it.isNotBlank() }?.let {
             Text(
                 stringResource(R.string.qr_registered_spot, it),

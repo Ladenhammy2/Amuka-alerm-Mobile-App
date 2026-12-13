@@ -58,6 +58,8 @@ fun DanceMissionScreen(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted = controller.permissionGranted }
+    val scanReady by controller.scanReady.collectAsState()
+    val scanError by controller.scanError.collectAsState()
 
     DisposableEffect(Unit) {
         onDispose { controller.unbind() }
@@ -106,6 +108,20 @@ fun DanceMissionScreen(
             }
         }
         Spacer(Modifier.height(12.dp))
+
+        if (granted && !scanReady) {
+            Text(
+                scanError?.let { stringResource(R.string.detector_error, it) }
+                    ?: stringResource(R.string.detector_preparing),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (scanError != null) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+            )
+            Spacer(Modifier.height(8.dp))
+        }
 
         if (state?.needFullBody == true) {
             Surface(

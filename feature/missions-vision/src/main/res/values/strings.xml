@@ -38,4 +38,6 @@
     <string name="dance_arms">Move your arms</string>
     <string name="dance_progress">%1$ds / %2$ds</string>
     <string name="camera_needed">Camera access is needed for this mission</string>
+    <string name="detector_preparing">Preparing detection…</string>
+    <string name="detector_error">Detection unavailable (%1$s)</string>
 </resources>
